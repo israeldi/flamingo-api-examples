@@ -1,16 +1,18 @@
-=== ShelfRelay for WooCommerce ===
+=== Idiego ONIX Book Feed Updates for WooCommerce ===
 Contributors: idiego612
 Tags: woocommerce, onix, books, catalog, import
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.3
+Stable tag: 0.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Preview and schedule supported ONIX book-feed updates for your existing WooCommerce store using ShelfRelay's paid normalization API.
+Preview and schedule supported ONIX book-feed updates for WooCommerce using the ShelfRelay service through RapidAPI.
 
 == Description ==
+
+Idiego ONIX Book Feed Updates is published by Israel Diego. ShelfRelay is the external normalization service used by this connector through RapidAPI. The plugin name identifies the Idiego connector and does not present it as an official ShelfRelay or WooCommerce product.
 
 Keep an existing bookstore current from a supplier feed you are authorized to use. The free connector owns the local queue, source history and product writes. ShelfRelay's external service interprets supported ONIX records, merges source blocks ephemerally and returns a documented, typed product projection.
 
@@ -62,8 +64,8 @@ The local connector does not include EDItEUR standards assets or a complete lice
 == Installation ==
 
 1. Install and activate WooCommerce. PHP 8.1+, XMLReader, DOM, OpenSSL and normal WordPress image/file support are required.
-2. Upload the ShelfRelay ZIP through Plugins → Add New → Upload Plugin, then activate it.
-3. Open WooCommerce → ShelfRelay. The official gateway https://shelfrelay-onix.p.rapidapi.com is preset; enter your RapidAPI application key.
+2. If you installed a pre-directory ShelfRelay for WooCommerce package, deactivate it first. Upload the Idiego ONIX Book Feed Updates ZIP through Plugins → Add New → Upload Plugin, then activate it. Do not activate both packages at once; the existing settings and source-history keys are retained.
+3. Open WooCommerce → Idiego ONIX. The official gateway https://shelfrelay-onix.p.rapidapi.com is preset; enter your RapidAPI application key.
 4. Enter an optional supplier HTTPS URL/authentication, market/currency/price selection and merchant-owned fields. The currency and entered-price tax convention must match WooCommerce.
 5. Read the service disclosure, authorize the data transfer and save. Upload a small representative XML or choose Preview HTTPS feed.
 6. Review products, prices, availability, proposed fields and diagnostics in Import receipts. Approve supported records to begin store changes.
@@ -106,6 +108,11 @@ No. This release applies to WooCommerce. It does not create a public Shopify app
 No. Products, cover attachments, source history and saved settings are retained. Export/back up and deliberately remove them when retiring the integration.
 
 == Changelog ==
+
+= 0.1.4 =
+* Rename the connector to Idiego ONIX Book Feed Updates for WooCommerce and request the matching directory slug.
+* Update the package folder, main plugin filename, text domain and visible connector labels.
+* Retain the 0.1.3 upload security changes, external-service disclosures, settings keys and source history.
 
 = 0.1.3 =
 * Use WordPress upload validation for ONIX XML while keeping supplier files in verified owner-only staging outside both web roots.

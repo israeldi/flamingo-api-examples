@@ -1,0 +1,27 @@
+[
+  {
+    "file": "idiego-onix-book-feed-updates-for-woocommerce.php",
+    "exit_code": 0,
+    "result": "No syntax errors detected"
+  },
+  {
+    "file": "includes/class-shelfrelay-api.php",
+    "exit_code": 0,
+    "result": "No syntax errors detected"
+  },
+  {
+    "file": "includes/class-shelfrelay-feed.php",
+    "exit_code": 0,
+    "result": "No syntax errors detected"
+  },
+  {
+    "file": "includes/class-shelfrelay-store.php",
+    "exit_code": 0,
+    "result": "No syntax errors detected"
+  },
+  {
+    "file": "includes/class-shelfrelay.php",
+    "exit_code": 0,
+    "result": "No syntax errors detected"
+  }
+]

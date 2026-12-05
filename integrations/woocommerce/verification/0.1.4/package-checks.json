@@ -1,0 +1,23 @@
+{
+  "name": "Idiego ONIX Book Feed Updates for WooCommerce",
+  "slug": "idiego-onix-book-feed-updates-for-woocommerce",
+  "version": "0.1.4",
+  "entry_point": "idiego-onix-book-feed-updates-for-woocommerce.php",
+  "metadata_consistent": true,
+  "php_files_linted": 5,
+  "native_upload_cases_passed": 25,
+  "native_upload_cases_total": 25,
+  "zip_crc_passed": true,
+  "zip_files_match_source": true,
+  "zip_members": 9,
+  "unchanged_source_files": [
+    "LICENSE.txt",
+    "assets/admin.css",
+    "assets/admin.js",
+    "includes/class-shelfrelay-api.php",
+    "includes/class-shelfrelay-feed.php",
+    "includes/class-shelfrelay-store.php"
+  ],
+  "other_php_changes": "Only documented display strings, translation domain and version constants; reverse-substitution matches original bytes.",
+  "original_zip_sha256_unchanged": "acab8fd59c403422054b8f8787ca4a84573ed320c7ddebf3bc79d57019dd029a"
+}
