@@ -1,20 +1,22 @@
 # ShelfRelay for WooCommerce
 
-Preview supported ONIX book-feed updates before applying them to a WooCommerce catalogue. The connector is free and licensed under GPLv2 or later. Processing requires a separate subscribed RapidAPI application key; a free Basic plan is available for an initial compatibility check.
+Preview supported ONIX book-feed updates before applying them to a WooCommerce catalogue. The connector is free and licensed under GPLv2 or later. Processing requires a separate subscribed RapidAPI application key; review the current plans before an initial compatibility check.
 
-**[Download the installable connector ZIP — 0.1.2](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.2.zip)**
+**[Download the installable review candidate — 0.1.3](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.3.zip)**
 
-- [Plugin source and license](shelfrelay-for-woocommerce/)
-- [Version, checksums and qualification](release-0.1.2.json)
+**Submitted review candidate — start on staging.** Version 0.1.3 was uploaded to the existing WordPress.org submission on November 24, 2026. Project/account verification and directory approval remain pending. [PR #1](https://github.com/israeldi/flamingo-api-examples/pull/1) remains a draft and is unmerged. The ZIP, source and qualification links below all point to the same frozen candidate commit. The [previous 0.1.2 ZIP](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.2.zip) is retained unchanged.
+
+- [Matching 0.1.3 plugin source and license](https://github.com/israeldi/flamingo-api-examples/tree/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/shelfrelay-for-woocommerce/)
+- [Version, checksums and qualification](https://github.com/israeldi/flamingo-api-examples/blob/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/release-0.1.3.json)
 - [Preview-first walkthrough](https://rapidapi.com/IsraelDiego/api/shelfrelay-onix/tutorials/import-onix-into-woocommerce%3A-a-preview-first-walkthrough)
 - [API plans and complete contract](https://rapidapi.com/IsraelDiego/api/shelfrelay-onix)
 - [Guide hub](https://flamingo-api-guides.flatemu1.chatgpt.site/onix-to-woocommerce/)
 - [55-second recorded example and workflow diagram](https://www.youtube.com/watch?v=FAHl9yr5u_o)
 
-The versioned ZIP is 41,316 bytes. Its SHA-256 is:
+The versioned ZIP is 42,841 bytes. Its SHA-256 is:
 
 ```text
-53facd8d6c206cb7ba0b58c27195cdfd9976b2160936e8b18bc030b53914ef06
+acab8fd59c403422054b8f8787ca4a84573ed320c7ddebf3bc79d57019dd029a
 ```
 
 ## Install and preview on staging
@@ -37,12 +39,15 @@ Connector feeds are plain XML, up to 25 MiB and 5,000 retained ISBN records. API
 
 Previews, scheduled date refreshes and retries consume allowance. Marketplace Requests and backend record/upload caps have separate accounting periods; platform bandwidth fees may also apply. Review current plans before scheduling a large catalogue.
 
-Supplier credentials stay on the WordPress host. Product XML, required previous source state and policy pass through RapidAPI and ShelfRelay. Keep application keys, supplier credentials and confidential catalogues out of public issues. See the included [plugin readme](shelfrelay-for-woocommerce/readme.txt) for retention, staging, scheduling and recovery details.
+Supplier credentials stay on the WordPress host. Product XML, required previous source state and policy pass through RapidAPI and ShelfRelay. Keep application keys, supplier credentials and confidential catalogues out of public issues. See the included [matching 0.1.3 plugin readme](https://github.com/israeldi/flamingo-api-examples/blob/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/shelfrelay-for-woocommerce/readme.txt) for retention, staging, scheduling and recovery details.
 
 ## Release and verification status
 
-Version 0.1.2 fixes private staging of downloaded XML, including directory containment, symlink and permission checks. Its source release passed 50 local WooCommerce web workflow checks, 16 private-staging checks, 31 connector contract checks and the official WordPress Plugin Check. The workflow uses an actual local API and WordPress/WooCommerce with owned fixtures. These checks do not establish arbitrary-feed compatibility or customer adoption.
+Version 0.1.3 replaces the direct file-upload move with WordPress upload handling while preserving private staging outside both web roots. It also identifies Israel Diego as the author and idiego612 as the WordPress.org contributor. The product name and slug are unchanged. See the versioned release record for focused verification and its limits.
 
-This is direct GitHub distribution. **WordPress.org received 0.1.2 on October 31, 2026. Its status is Awaiting Review; manual approval and directory publication remain pending.** Its automated scan passed. The historical NAS download and API runtime remain at 0.1.1. The connector ZIP and matching source in this directory are 0.1.2; installing them does not change the hosted API runtime.
+Historical qualification belongs to version 0.1.2: that source release passed 50 local WooCommerce web workflow checks, 16 private-staging checks, 31 connector contract checks and the official WordPress Plugin Check. Those results have not been rerun as a full suite for 0.1.3 and should not be read as new qualification of this candidate.
 
-IsraelDiego publishes the connector and processing service. This repository's introductory documentation was prepared with AI assistance.
+This is direct GitHub distribution. **WordPress.org received 0.1.2 on October 31, 2026. Its November 2 review requested WordPress upload handling and clarification of the author identity.** The corrected 0.1.3 ZIP was uploaded to that existing submission on November 24, 2026, and the author clarification/review reply was sent in the original thread. The November 25 response requested further project/account evidence; the [published maintainer statement](wordpressorg-verification.md) is available for review. Manual approval and directory publication remain pending. Installing this connector does not change the hosted API runtime.
+
+Israel Diego publishes the connector and processing service. This repository's introductory documentation was prepared with AI assistance.
+
