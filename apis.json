@@ -3,7 +3,7 @@
   "description": "An independent developer API portfolio by Israel Diego, published as IsraelDiego on RapidAPI. Six APIs with public workflow guides, Python examples and free WooCommerce connectors. Subscriptions and authenticated processing use RapidAPI.",
   "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/apis.json",
   "created": "2026-10-31",
-  "modified": "2026-11-01",
+  "modified": "2026-12-06",
   "specificationVersion": "0.24",
   "type": "Collection",
   "apis": [
@@ -235,6 +235,15 @@
         {
           "type": "Documentation",
           "url": "https://github.com/israeldi/flamingo-api-examples/blob/main/calcreceipt/CONTRACT.md"
+        },
+        {
+          "type": "PostmanCollection",
+          "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/postman/calcreceipt.postman_collection.json"
+        },
+        {
+          "name": "Public Postman quickstart",
+          "type": "GettingStarted",
+          "url": "https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/collection/59374683-6bc11098-b4ba-4715-9ce8-ebbb89c86754?sideView=agentMode"
         }
       ]
     },
@@ -271,6 +280,15 @@
         {
           "type": "Documentation",
           "url": "https://github.com/israeldi/flamingo-api-examples/blob/main/archiveproof/CONTRACT.md"
+        },
+        {
+          "type": "PostmanCollection",
+          "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/postman/archiveproof.postman_collection.json"
+        },
+        {
+          "name": "Public Postman quickstart",
+          "type": "GettingStarted",
+          "url": "https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/collection/74c66hf/archiveproof-fictional-pdf-a-comparison?sideView=agentMode"
         }
       ]
     }
