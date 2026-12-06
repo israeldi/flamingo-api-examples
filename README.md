@@ -17,6 +17,14 @@ Read the [Flamingo API guides](https://flamingo-api-guides.flatemu1.chatgpt.site
 
 The publisher of these APIs maintains this repository. Free plans are available; check current marketplace quotas and terms. Requests have hard monthly caps, and separate platform bandwidth fees may apply. A validation failure or deliberate retry can consume allowance. The Python examples make one request, refuse redirects, and do not automatically retry. Connector previews, scheduled checks and deliberate retries also consume allowance.
 
+## Review invoice and payment CSVs locally
+
+[Reconcile](https://idiego612.itch.io/reconcile-csv-review) is a standalone desktop browser application for comparing invoice and payment exports that share exact reference IDs. Review missing records, amount or currency differences, duplicate references and invalid values, inspect the source rows, and export a report.
+
+[Inspect the free read-only walkthrough and fictional CSVs](https://idiego612.itch.io/reconcile-csv-review#demo) · [Get the full application for US$9 minimum](https://idiego612.itch.io/reconcile-csv-review)
+
+The application processes files locally, without runtime AI calls or a subscription. Matching preserves leading zeros, case and spaces. The prepared download includes source and documentation under Apache-2.0; see the product page for supported inputs and current limits. AI assistance was used in development and documentation.
+
 ## Check PowerPoint chart data with a standalone skill
 
 [ChartReceipt's quickstart and original fictional example](chartreceipt/) show how to compare supported native PowerPoint chart caches with their embedded XLSX stored values and receive HTML/JSON reports. ChartReceipt is a separate [**$9 one-time Agensi skill**](https://www.agensi.io/skills/chartreceipt-powerpoint-chart-data-checker). It uses Python 3.10+ in your authorized file-capable agent workspace and needs no RapidAPI key, API subscription, Office installation or pip package. Your agent/provider's permissions, data handling and any execution charges still apply.
