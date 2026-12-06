@@ -1,0 +1,51 @@
+# An XLSX formula is not the same as its stored result
+
+**Recorded CalcReceipt walkthrough · original fictional workbook · November 1, 2026**
+
+The source workbook contains `10` and `2`, and a formula that adds them. Its deliberately stale stored result is `999`. In the recorded CalcReceipt run, that cache becomes `12`, the original formula remains present, and the calculation report identifies the change.
+
+A values-only reader can encounter an old or missing stored result even when formula text exists. For example, the official openpyxl documentation explains that [`data_only` selects stored values](https://openpyxl.readthedocs.io/en/stable/tutorial.html#loading-from-a-file) and that [openpyxl does not evaluate formulas](https://openpyxl.readthedocs.io/en/stable/simple_formulae.html#using-formulae). This example was created by the [included standard-library generator](../generate_sample.py); it is not a recorded openpyxl test.
+
+## Inspect the existing files without a key
+
+- [Original fictional source workbook](../sample.xlsx): 1,822 bytes, with two stale caches and eight missing caches.
+- [Returned workbook](calculated.xlsx): 1,861 bytes, containing the recorded refreshed caches.
+- [Complete calculation report](report.json): typed before/after results, errors and preservation findings.
+- [Verification record](verification.json): the November 1 gateway run, original client identity and file hashes.
+
+These are already recorded artifacts. Reading or downloading them does not upload a workbook or call the API. The workbook contains no customer data or real financial model.
+
+## What changed in the ten formula cells?
+
+`Inputs!A1` is `10` and `Inputs!B1` is `2`. All cells below are on the `Results` sheet. Formula text comes from the original source generator; cache kinds and values come from the complete report. Numeric values are shown as the report's lexical strings.
+
+| Cell | Preserved formula | Original cache | Recorded calculated cache |
+| --- | --- | --- | --- |
+| A1 | `Inputs!A1+Inputs!B1` | number: `"999"` | number: `"12"` |
+| A2 | `A1*2` | number: `"999"` | number: `"24"` |
+| A3 | `IF(A1=12,"ready","wrong")` | missing | string: `"ready"` |
+| A4 | `A1=12` | missing | boolean: `"1"` (true) |
+| A5 | `""` | missing | string: `""` (empty string) |
+| A6 | `1/0` | missing | **error: `"#DIV/0!"`** |
+| A7 | `DATE(2026,11,1)` | missing | number: `"46327"` |
+| A8 | `ROUND(0.1+0.2,2)` | missing | number: `"0.3"` |
+| A9 | `"#REF!"` | missing | **string: `"#REF!"`** |
+| A10 | `"café"` | missing | string: `"café"` |
+
+Ten caches changed, but **the result still requires review**. `Results!A6` contains a genuine calculation error, so the report sets `review_required` to `true`. By contrast, A9 contains ordinary text that looks like an error; its kind is `string`. Missing cache, empty string, numeric zero and error are different states. The date expression's recorded cache is the number `46327`; the report retains workbook date conventions without inventing a timezone.
+
+## What the recorded checks establish
+
+The report identifies **LibreOffice Calc 7.4.7.2** as the calculation engine. For this fixture, it reports preserved original formulas, preserved non-formula cells, and byte-identical other package parts. The service calculates a scratch copy and patches supported formula caches into the source package.
+
+This is an earlier standalone-client run through the published RapidAPI gateway. It is not a new execution, customer result or Agensi-connected-agent run. The [verification record](verification.json) identifies the exact client revision used; the current setup/client documentation may describe a later revision.
+
+A successful response does not certify Microsoft Excel parity, business logic, financial correctness or rendered appearance. Charts and drawings can be preserved without their caches being refreshed. Numeric strings are engine results, not a promise of exact-decimal arithmetic. Review the error list, cache changes, preservation findings and any unrefreshed derived parts for each result.
+
+## Try an authorized workbook
+
+1. Read the [supported XLSX contract](../CONTRACT.md) before selecting a file. Limits include 4 MiB compressed input and 10,000 ordinary formula cells; macros, external data, tables/pivots and several special formula types are unsupported.
+2. Review the [current RapidAPI plan and terms](https://rapidapi.com/IsraelDiego/api/calcreceipt/pricing). Processing requires your own active subscription and private application key. Free example files do not include hosted-processing allowance; separate platform bandwidth fees may apply.
+3. Follow the [Postman or Python setup instructions](../README.md). Upload only a file you are authorized to process, make one deliberate request, and inspect the returned workbook and full report before using the results. Importing a collection does not call the API; sending a processing request can consume allowance.
+
+CalcReceipt's creator maintains this example. AI assistance was used in development and documentation. The original workbook and recorded result remain unchanged by this walkthrough.

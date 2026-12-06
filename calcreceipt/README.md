@@ -1,5 +1,7 @@
 # CalcReceipt standalone client and fictional sample
 
+[Inspect the recorded before/after walkthrough](demo/README.md) to see all ten typed cache changes, the intentional error and the original source/result files before configuring an API key.
+
 **API published:** [CalcReceipt on RapidAPI](https://rapidapi.com/IsraelDiego/api/calcreceipt). The public listing, anonymous pricing and subscription entry were verified on November 1, 2026. An earlier standalone-client revision completed the recorded gateway demonstration, whose free plan stopped the fourth request at its monthly hard cap. The [verification record](demo/verification.json) identifies that exact client and run. Read the [contract](CONTRACT.md) and current [Pricing](https://rapidapi.com/IsraelDiego/api/calcreceipt/pricing) before uploading a file.
 
 The creator supplies these standalone files for downloading, saving and running with the CalcReceipt API. This independent download is also available outside Agensi. The Agensi skill includes its own client for temporary execution by a capable connected agent; it does not install a local skill directory or include API access. Use this repository when you want independently supplied standalone files.
