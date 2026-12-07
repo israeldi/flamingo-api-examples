@@ -4,6 +4,8 @@ This free worked example shows the output of **GuideBranch — Support SOPs to I
 
 [Get GuideBranch on Agensi](https://www.agensi.io/skills/guidebranch-support-sops-to-interactive-guides) to build a guide from your own approved support procedure. Check the listing for current price, inputs and requirements.
 
+[Try the free interactive example in your browser](https://guidebranch-demo.idiego612.chatgpt.site). Choose a path, change an earlier answer, and save your current path as Markdown or JSON. No signup or local server is required; JavaScript must be enabled.
+
 ![GuideBranch example on a desktop browser](desktop.jpg)
 
 ## Watch the 45-second walkthrough
