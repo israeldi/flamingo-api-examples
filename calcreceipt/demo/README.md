@@ -4,6 +4,8 @@
 
 The source workbook contains `10` and `2`, and a formula that adds them. Its deliberately stale stored result is `999`. In the recorded CalcReceipt run, that cache becomes `12`, the original formula remains present, and the calculation report identifies the change.
 
+**Video:** [Watch the 47-second explanation](https://www.youtube.com/shorts/2sWUEiwyWHw). This silent, captioned visualization uses the existing fictional record and shows no new API run. Creator and AI assistance are disclosed in the video.
+
 A values-only reader can encounter an old or missing stored result even when formula text exists. For example, the official openpyxl documentation explains that [`data_only` selects stored values](https://openpyxl.readthedocs.io/en/stable/tutorial.html#loading-from-a-file) and that [openpyxl does not evaluate formulas](https://openpyxl.readthedocs.io/en/stable/simple_formulae.html#using-formulae). This example was created by the [included standard-library generator](../generate_sample.py); it is not a recorded openpyxl test.
 
 ## Inspect the existing files without a key
