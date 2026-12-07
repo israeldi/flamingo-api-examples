@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:05,000
+Fictional data. Recorded run.
+Chart cache: 20. Embedded workbook: 999.
+
+2
+00:00:05,000 --> 00:00:12,000
+The recorded finding is on slide 1,
+series 1, cell Sheet1!B3.
+
+3
+00:00:12,000 --> 00:00:21,000
+MISMATCH. Three references checked.
+Six stored entries agree; one differs.
+
+4
+00:00:21,000 --> 00:00:29,000
+Review the intended source.
+The deck stays unchanged.
+Check the appearance separately.
+
+5
+00:00:29,000 --> 00:00:34,000
+Channel profile:
+API examples and connectors
+Open the chartreceipt folder.
+
+6
+00:00:34,000 --> 00:00:40,000
+ChartReceipt: $9 one-time on Agensi.
+Connected agent + file access required.
+Permitted Python 3.10+ terminal execution.

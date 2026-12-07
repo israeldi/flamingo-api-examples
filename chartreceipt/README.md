@@ -4,6 +4,12 @@ A PowerPoint deck can contain two stored versions of a number: the chart cache a
 
 [Get ChartReceipt on Agensi — $9 one-time](https://www.agensi.io/skills/chartreceipt-powerpoint-chart-data-checker). Check the listing for current price, purchase terms and supported scope.
 
+## 40-second recorded example
+
+[View or download the caption-led demonstration (MP4)](media/chartreceipt-recorded-evidence-40s.mp4) · [English subtitles (SRT)](media/chartreceipt-recorded-evidence.en.srt)
+
+This original video visualizes the recorded fictional 20-versus-999 finding below. It has no audio and does not show a new checker run or a PowerPoint rendering test. AI assisted the demonstration. The source files and full receipt remain linked below.
+
 ## First check
 
 1. Use your Agensi buyer account and an Agensi-connected agent that can access your purchased skill. The agent needs permitted terminal execution of **Python 3.10+**, permission to read the chosen PPTX, and permission to create report files.
