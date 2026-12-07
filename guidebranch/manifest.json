@@ -8,8 +8,8 @@
   "semantic_correctness_verified": false,
   "files": {
     "README.md": {
-      "bytes": 2773,
-      "sha256": "88e22d1869ecdc78336127526ed81542c6e449bf4e9a666d19f34f4771e8ecbb"
+      "bytes": 3416,
+      "sha256": "fa0c0d19866bd977709bb1f6080922309a4e15b7a10aa9f62885376031ed7e77"
     },
     "SOP.md": {
       "bytes": 2045,
@@ -26,6 +26,14 @@
     "mobile.jpg": {
       "bytes": 74413,
       "sha256": "994177b35772a5bbe5928fce7d12d13516b81c4af2db3b2a717695f2f5ab6b32"
+    },
+    "guidebranch-not-sure-45s.mp4": {
+      "bytes": 611456,
+      "sha256": "cf0e15a53ef7ce034d38c27cccb361693dc1c4f927981a36d394f7191bfcd8e8"
+    },
+    "guidebranch-not-sure.en.srt": {
+      "bytes": 986,
+      "sha256": "a7d390e3eb5f016b5fed5bb1d8288c1728e4e23c93d9f0796f6b222cb3124e37"
     }
   },
   "public_preflight": {

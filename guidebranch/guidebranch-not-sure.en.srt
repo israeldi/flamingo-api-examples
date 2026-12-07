@@ -1,0 +1,41 @@
+1
+00:00:00,000 --> 00:00:04,000
+What happens when the answer is “Not sure”?
+
+2
+00:00:04,000 --> 00:00:08,000
+This is the original fictional TableNest guide,
+built with GuideBranch 0.1.2.
+
+3
+00:00:08,000 --> 00:00:14,000
+“Not sure” leads to “Ask the support owner.”
+The guide stops instead of guessing.
+
+4
+00:00:14,000 --> 00:00:21,000
+A file appears, opens, and its headings match.
+Review the rows; this does not certify the data.
+
+5
+00:00:21,000 --> 00:00:26,000
+Changing an earlier answer
+clears later answers.
+Fictional example · Creator + AI assistance.
+
+6
+00:00:26,000 --> 00:00:31,000
+Save your current path locally as Markdown or JSON.
+Nothing is sent automatically.
+
+7
+00:00:31,000 --> 00:00:37,000
+Agensi-connected agent · Python 3.10+
+File/shell tools · Browser preview
+No product API subscription.
+
+8
+00:00:37,000 --> 00:00:45,000
+Channel profile: API examples and connectors.
+Then Agensi workflow guide → GuideBranch.
+Free example; the builder is $12 once.

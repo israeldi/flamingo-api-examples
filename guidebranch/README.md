@@ -6,6 +6,14 @@ This free worked example shows the output of **GuideBranch — Support SOPs to I
 
 ![GuideBranch example on a desktop browser](desktop.jpg)
 
+## Watch the 45-second walkthrough
+
+[Open the video](guidebranch-not-sure-45s.mp4) · [English captions and timed transcript](guidebranch-not-sure.en.srt)
+
+This silent, caption-led walkthrough combines the original fictional TableNest screenshot with labeled explanatory diagrams. It illustrates **Not sure → Ask the support owner**, clearing later answers when an earlier answer changes, and saving the current answer path locally as Markdown or JSON.
+
+Created with AI assistance from the published example. The video explains existing evidence; it does not establish a new builder run or browser test. The free example and separate paid builder remain linked below and above.
+
 ## Inspect the finished result
 
 - [guide.html](guide.html): the complete interactive reader, including its styles and JavaScript.
