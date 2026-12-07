@@ -92,24 +92,48 @@ def verify_output(output, output_format):
                             count += 1
                         csv_stats[entry.filename] = (header, count)
                 manifest = json.loads(archive.read('manifest.json'))
-                if set(names) != {'manifest.json', *(table['csv_member'] for table in manifest['tables'])}:
-                    raise ClientError('ZIP members do not match the manifest.')
         if not isinstance(manifest, dict) or manifest.get('schema_version') != '1.0' or manifest.get('complete') is not True or manifest.get('format') != output_format:
             raise ClientError('Response manifest is incomplete or unsupported.')
         tables = manifest['tables']
         if not isinstance(tables, list) or len(tables) > 100 or type(manifest['total_rows']) is not int or not 0 <= manifest['total_rows'] <= 250000:
             raise ClientError('Manifest table or row limits are invalid.')
+        table_ids = set()
+        for table in tables:
+            if (not isinstance(table, dict) or type(table.get('id')) not in (str, int, float)
+                    or table['id'] in table_ids
+                    or not isinstance(table.get('name'), str)):
+                raise ClientError('Manifest table identities are invalid or repeated.')
+            table_ids.add(table['id'])
+            row_count = table.get('rows')
+            if (type(row_count) not in (int, float) or not 0 <= row_count <= 250000
+                    or int(row_count) != row_count):
+                raise ClientError('Manifest table row count is invalid.')
+            columns = table.get('columns')
+            if (not isinstance(columns, list)
+                    or any(not isinstance(column, dict) or not isinstance(column.get('name'), str)
+                           for column in columns)):
+                raise ClientError('Manifest column definitions are invalid.')
         if sum(table['rows'] for table in tables) != manifest['total_rows']:
             raise ClientError('Manifest row counts do not agree.')
         if output_format == 'json':
             if len(value['tables']) != len(tables):
                 raise ClientError('JSON table count does not match its manifest.')
             for actual, table in zip(value['tables'], tables):
-                if actual['id'] != table['id'] or actual['name'] != table['name'] or len(actual['rows']) != table['rows']:
+                if not isinstance(actual, dict) or not isinstance(actual.get('rows'), list):
+                    raise ClientError('JSON table rows must be a list.')
+                if (type(actual.get('id')) not in (str, int, float)
+                        or actual['id'] != table['id'] or actual['name'] != table['name']
+                        or len(actual['rows']) != table['rows']):
                     raise ClientError('JSON table identity or row count does not match its manifest.')
                 if any(not isinstance(row, list) or len(row) != len(table['columns']) for row in actual['rows']):
                     raise ClientError('JSON row width does not match its manifest.')
         else:
+            members = [table['csv_member'] for table in tables]
+            if (any(not isinstance(member, str) or not re.fullmatch(r'tables/[0-9]+\.csv', member)
+                    for member in members) or len(set(members)) != len(members)):
+                raise ClientError('Manifest CSV members are invalid or repeated.')
+            if set(names) != {'manifest.json', *members}:
+                raise ClientError('ZIP members do not match the manifest.')
             for table in tables:
                 if csv_stats[table['csv_member']] != ([column['name'] for column in table['columns']], table['rows']):
                     raise ClientError('CSV header or row count does not match its manifest.')
