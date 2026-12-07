@@ -25,6 +25,6 @@ A ready report shows the file fingerprints, selected member, and PE machine type
 
 ## Prepare the installer and support guide
 
-Use **InstallTwin** with your Bash installer and Windows release facts to prepare a PowerShell counterpart and project-specific tests. After validating the procedure, use **GuideBranch** to prepare the interactive support guide. The [fictional GuideBranch example](../guidebranch/) shows the finished guide and the support procedure it came from.
+Use **[InstallTwin](https://www.agensi.io/skills/installtwin-bash-installers-to-native-powershell)** with your Bash installer and Windows release facts to prepare a PowerShell counterpart and project-specific tests. After validating the procedure, use **GuideBranch** to prepare the interactive support guide. The [fictional GuideBranch example](../guidebranch/) shows the finished guide and the support procedure it came from.
 
 [Buy InstallTwin and GuideBranch together on Agensi](https://www.agensi.io/bundles/cross-platform-release-handoff).
