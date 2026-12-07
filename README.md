@@ -17,13 +17,13 @@ Read the [Flamingo API guides](https://flamingo-api-guides.flatemu1.chatgpt.site
 
 The publisher of these APIs maintains this repository. Free plans are available; check current marketplace quotas and terms. Requests have hard monthly caps, and separate platform bandwidth fees may apply. A validation failure or deliberate retry can consume allowance. The Python examples make one request, refuse redirects, and do not automatically retry. Connector previews, scheduled checks and deliberate retries also consume allowance.
 
-## Review invoice and payment CSVs locally
+## Review invoice and payment exports locally
 
-[Reconcile](https://idiego612.itch.io/reconcile-csv-review) is a standalone desktop browser application for comparing invoice and payment exports that share exact reference IDs. Review missing records, amount or currency differences, duplicate references and invalid values, inspect the source rows, and export a report.
+[Reconcile](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/) is a standalone desktop browser application for comparing invoice and payment exports that share exact reference IDs. Load supported XLSX workbooks, CSV/TSV files or pasted tables. Review missing records, amount or currency differences, duplicate references and invalid values, inspect the original source rows, and export the review evidence.
 
-[Inspect the free read-only walkthrough and fictional CSVs](https://idiego612.itch.io/reconcile-csv-review#demo) · [Get the full application for US$9 minimum](https://idiego612.itch.io/reconcile-csv-review)
+[Try the current free application](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/try/) · [Get the full application for US$9 minimum](https://idiego612.itch.io/reconcile-csv-review)
 
-The application processes files locally, without runtime AI calls or a subscription. Matching preserves leading zeros, case and spaces. The prepared download includes source and documentation under Apache-2.0; see the product page for supported inputs and current limits. AI assistance was used in development and documentation.
+The free trial allows 25 selected data rows per source; the full download allows 10,000. Both retain the 5 MiB input and 100 selected-column limits. The application processes files locally, without runtime AI calls or a subscription. Matching preserves leading zeros, case and spaces. Customer-ID differences are advisory review findings, not identity verification. The full download includes source and documentation under Apache-2.0; see the product page for supported inputs and current limits. AI assistance was used in development and documentation.
 
 ## Check PowerPoint chart data with a standalone skill
 
