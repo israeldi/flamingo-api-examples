@@ -10,6 +10,12 @@ Open the [public ArchiveProof collection](https://www.postman.com/idiego612-5459
 
 Send once only after reviewing the request and plan allowance; importing does not call the API. The after sample intentionally fails one rule. The response checks are fixture-specific and offline-qualified only, not official Postman Runtime or live gateway qualification. Use the standalone client below to preserve and verify the complete receipt and decoded XML reports. See the [full Postman setup and limitations](../postman/README.md#additional-downloadable-quickstarts--calcreceipt-and-archiveproof). This collection was imported into the provider's existing public Postman workspace on December 6, 2026; no processing request was sent for that publication.
 
+## Get the standalone files
+
+Download [client.py](client.py), [setup_key.py](setup_key.py), [archive-before.pdf](archive-before.pdf), and [archive-after.pdf](archive-after.pdf) into one local folder. On each GitHub file page, use **Download raw file**. Open your private Terminal in that folder before running the commands below. If you cloned the complete repository, run `cd archiveproof` from its root.
+
+The private-key-file setup and `--key-file` commands below require a supported POSIX environment, such as macOS or Linux. For native Windows, start with the [Postman quickstart above](#try-the-fictional-comparison-in-postman-no-python-setup). An execution environment that already has a privately configured `RAPIDAPI_KEY` can retain the existing environment-variable route.
+
 ## Set up access once
 
 A subscription does not configure the agent's credentials. Use your own separately subscribed RapidAPI application key on the same host and OS user that runs the client.
