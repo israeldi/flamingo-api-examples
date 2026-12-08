@@ -23,8 +23,14 @@ Use `--arch arm64` or `--arch x86` for those builds. Add `--sha256 ZIP_DIGEST` w
 
 A ready report shows the file fingerprints, selected member, and PE machine type. Executable provenance, installer behavior, and installation tests remain separate review steps.
 
-## Prepare the installer and support guide
+## Prepare a native PowerShell installer
 
-Use **[InstallTwin](https://www.agensi.io/skills/installtwin-bash-installers-to-native-powershell)** with your Bash installer and Windows release facts to prepare a PowerShell counterpart and project-specific tests. After validating the procedure, use **GuideBranch** to prepare the interactive support guide. The [fictional GuideBranch example](../guidebranch/) shows the finished guide and the support procedure it came from.
+If you maintain an existing Bash installer and already have Windows release assets, InstallTwin is an agent skill that helps your connected coding agent prepare a project-specific PowerShell port and test handoff.
 
-[Buy InstallTwin and GuideBranch together on Agensi](https://www.agensi.io/bundles/cross-platform-release-handoff).
+Your project retains the native PowerShell source, a behavior map linked to the original installer, project-specific replay tests and their plan, and reports of the observed results.
+
+**[View InstallTwin — US$12 on Agensi](https://www.agensi.io/skills/installtwin-bash-installers-to-native-powershell)**
+
+Your coding agent needs file and shell access, Python 3.10+, and the intended PowerShell runtime. Native Windows integration still requires testing on Windows.
+
+After validating the procedure, GuideBranch can turn the support instructions into an interactive guide. The [fictional GuideBranch example](../guidebranch/) shows a completed guide and its source procedure. [View the optional InstallTwin + GuideBranch bundle](https://www.agensi.io/bundles/cross-platform-release-handoff).
