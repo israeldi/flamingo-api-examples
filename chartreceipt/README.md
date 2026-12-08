@@ -10,6 +10,8 @@ A PowerPoint deck can contain two stored versions of a number: the chart cache a
 
 This original video visualizes the recorded fictional 20-versus-999 finding below. It has no audio and does not show a new checker run or a PowerPoint rendering test. AI assisted the demonstration. The source files and full receipt remain linked below.
 
+[Explore the recorded evidence in your browser](https://chartreceipt-demo.idiego612.chatgpt.site/). This static reader presents the existing fictional receipt, including the 20-versus-999 finding, coverage and unchanged downloads; it does not run the checker.
+
 ## First check
 
 1. Use your Agensi buyer account and an Agensi-connected agent that can access your purchased skill. The agent needs permitted terminal execution of **Python 3.10+**, permission to read the chosen PPTX, and permission to create report files.
