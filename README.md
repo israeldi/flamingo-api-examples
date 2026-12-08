@@ -111,6 +111,8 @@ For a build pipeline, use the [CreativePack GitHub Action](https://github.com/is
 
 Watch the [88-second PatternCopy demo](https://www.youtube.com/watch?v=d_EdOoZVCAw) to see a buyer stamp with selectable S/M/L size layers. It uses original fictional artwork and buyer details, with actual locally processed PDF output.
 
+**Who is this for?** Pattern publishers who want to add a visible buyer/order label to PDFs they are authorized to distribute. PatternCopy can retain supported size layers that already exist in the source; it does not create missing layers or reverse a flattened PDF. The demonstration's S/M/L layers were present before personalization. If your goal is simply to print one size from a purchased pattern, first check whether its original PDF contains selectable layers.
+
 ```sh
 python3 patterncopy_stamp.py sample-pattern.pdf --text "Licensed to Alex Example - Order 1042" --output personalized.pdf
 ```
