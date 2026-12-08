@@ -55,3 +55,9 @@ A successful response does not certify Microsoft Excel parity, business logic, f
 3. Follow the [Postman or Python setup instructions](../README.md). Upload only a file you are authorized to process, make one deliberate request, and inspect the returned workbook and full report before using the results. Importing a collection does not call the API; sending a processing request can consume allowance.
 
 CalcReceipt's creator maintains this example. AI assistance was used in development and documentation. The original workbook and recorded result remain unchanged by this walkthrough.
+
+## Explore the recorded cells interactively
+
+Open the [free CalcReceipt workbook explorer](https://calcreceipt-demo.idiego612.chatgpt.site/) to select any of the ten Results cells and compare its preserved formula, original cache and recorded calculated cache. Filters separate stale numbers, missing caches and calculation errors; the `#REF!` text stays distinct from the `#DIV/0!` error.
+
+The explorer presents the same November 1, 2026 record and offers byte-identical source-workbook, returned-workbook, report and verification downloads. Viewing the example needs no account or API request. Hosted processing remains a separate, metered service under the contract and plan terms above.
