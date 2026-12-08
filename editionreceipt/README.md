@@ -6,6 +6,8 @@ EditionReceipt compares supported metadata in a selected ONIX ebook product with
 
 ## See the result
 
+**[Explore the free browser walkthrough](https://editionreceipt-demo.idiego612.chatgpt.site/)** to inspect the same recorded fictional comparison, select individual fields and download the unchanged evidence. This walkthrough displays the recorded result; it does not upload or check your files.
+
 | File | Purpose |
 |---|---|
 | [feed.xml](feed.xml) | Original fictional ONIX feed; includes a print record and the selected ebook record |
