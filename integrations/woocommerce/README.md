@@ -35,6 +35,8 @@ Use WordPress 6.6 or newer with WooCommerce active, PHP 8.1 or newer, XMLReader,
 
 This release supports ONIX 3.0/3.1 reference or short tags, physical editions as separate ISBN/simple products, and one source authority. It excludes ONIX 2.1, grouped print/ebook editions, digital fulfilment, arbitrary custom mappings and multi-supplier reconciliation. It supplies no catalogue subscription or classification lookup.
 
+**Checking an ebook delivery instead?** ShelfRelay does not import or fulfil ebooks. For a separate pre-distribution metadata check, [inspect the free EditionReceipt example](https://editionreceipt-demo.idiego612.chatgpt.site/) showing a recorded comparison of an ONIX ebook record with its delivery EPUB. To run the check on your own files, [EditionReceipt is a separate $15 one-time Agensi skill](https://www.agensi.io/skills/editionreceipt-compare-onix-with-the-delivery-epub) for a file-capable, Agensi-connected agent with permitted Python 3.10+ execution. It compares supported metadata, preserves both originals and returns HTML/JSON reports; it does not create WooCommerce products, validate the full EPUB or certify retailer acceptance. Check the listing for current price and terms.
+
 Connector feeds are plain XML, up to 25 MiB and 5,000 retained ISBN records. API batches have separate record and byte limits. Inspect record-level diagnostics: an HTTP success can contain rejected records. Missing or unknown data does not become a zero value, and an omitted delta title is not deleted.
 
 Previews, scheduled date refreshes and retries consume allowance. Marketplace Requests and backend record/upload caps have separate accounting periods; platform bandwidth fees may also apply. Review current plans before scheduling a large catalogue.
