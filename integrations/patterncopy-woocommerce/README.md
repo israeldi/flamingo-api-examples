@@ -6,6 +6,10 @@ Add a visible buyer/order stamp to a supported PDF after WooCommerce authorizes 
 
 See the stamped copy and selectable S/M/L layers in the [88-second PatternCopy demo](https://www.youtube.com/watch?v=d_EdOoZVCAw). The artwork and buyer details are fictional; the PDF output was processed locally with the released engine.
 
+## Can it restore missing size layers?
+
+No. The connector adds a buyer/order label while retaining supported layers already present in the source PDF. It does not create missing size layers or reverse flattening. The demonstration's S/M/L layers existed before personalization. If a buyer cannot select a size, compare the original PDF with the delivered copy in the same viewer that supports PDF layers before deciding where the problem occurred.
+
 ## Check your store's fit
 
 - PHP 8.1+ on a POSIX host, WordPress 6.7+ and WooCommerce 10.3+.
