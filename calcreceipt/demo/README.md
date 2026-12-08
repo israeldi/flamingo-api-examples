@@ -4,6 +4,18 @@
 
 The source workbook contains `10` and `2`, and a formula that adds them. Its deliberately stale stored result is `999`. In the recorded CalcReceipt run, that cache becomes `12`, the original formula remains present, and the calculation report identifies the change.
 
+## Process your own workbook
+
+The recorded example below is free to inspect. When you need to refresh supported formula caches in your own XLSX files, CalcReceipt is available through RapidAPI:
+
+- **Basic:** $0/month for 3 requests — try a supported, authorized workbook.
+- **Pro:** $9/month for 250 requests — for recurring spreadsheet-processing workflows.
+- **Ultra:** $19/month for 1,000 requests — for higher monthly volume.
+
+[Compare current plans and subscribe on RapidAPI](https://rapidapi.com/IsraelDiego/api/calcreceipt/pricing) · [Review supported workbook limits](../CONTRACT.md) · [Start with the Postman or Python instructions](../README.md).
+
+These are the published plan limits; confirm the current checkout terms, hard caps and any platform bandwidth fees before subscribing. The free example, client and Agensi instruction skill do not include hosted-processing allowance. Use an authorized file and your own subscribed private API key. A successful response is not a guarantee of Excel parity or business correctness.
+
 <p><a href="stored-result-explained.png"><img src="stored-result-explained.png" width="480" alt="Fictional CalcReceipt example: inputs 10 and 2, formula Inputs!A1+Inputs!B1, deliberately stale stored result 999, and recorded stored result 12 with the formula preserved. Results!A6 still produces #DIV/0! and requires review. Recorded November 1, 2026 with LibreOffice Calc 7.4.7.2; creator and AI assistance disclosed."></a></p>
 
 [Open the full-size explanation](stored-result-explained.png).
