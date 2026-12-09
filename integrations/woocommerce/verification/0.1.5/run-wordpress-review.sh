@@ -5,7 +5,22 @@ test_dir="$GITHUB_WORKSPACE/integrations/woocommerce/verification/0.1.5"
 test_root="$(mktemp -d "$RUNNER_TEMP/shelfrelay-qa.XXXXXXXX")"
 export WP_CLI_CACHE_DIR="$test_root/wp-cli-cache"
 export WP_CLI_CONFIG_PATH=/dev/null
-trap 'rm -rf "$test_root"' EXIT
+cleanup() {
+  status=$?
+  trap - EXIT
+  debug_log="$test_root/wordpress/wp-content/debug.log"
+  if [[ -f "$debug_log" ]]; then
+    echo '--- WordPress debug log (disposable fixture, including failures) ---'
+    cat "$debug_log"
+    if grep -E 'PHP (Fatal error|Parse error)|WordPress database error|wpdb::prepare.*incorrectly' "$debug_log"; then
+      echo 'Fatal, database or prepare diagnostic detected'
+      status=1
+    fi
+  fi
+  rm -rf -- "$test_root"
+  exit "$status"
+}
+trap cleanup EXIT
 sudo apt-get update -qq
 sudo apt-get install -y -qq php-cli php-mysql php-xml php-curl php-mbstring php-zip default-mysql-client
 php -v
@@ -16,7 +31,7 @@ curl --fail --show-error --silent --location --proto '=https' --tlsv1.2 --output
 mkdir "$test_root/wordpress"
 wpqa() { php "$test_root/wp-cli.phar" --path="$test_root/wordpress" "$@"; }
 wpqa --info
-wpqa core download --skip-content
+wpqa core download --version=7.2 --skip-content
 wpqa core verify-checksums
 wpqa config create --dbname=shelfrelay_qa --dbuser=shelfrelay_qa --dbpass=disposable-ci-only --dbhost=127.0.0.1:33306 --dbprefix=srqa_
 wpqa config set WP_DEBUG true --raw
@@ -24,7 +39,8 @@ wpqa config set WP_DEBUG_LOG true --raw
 wpqa config set WP_DEBUG_DISPLAY false --raw
 wpqa config set DISABLE_WP_CRON true --raw
 wpqa core install --url=http://shelfrelay.test --title='ShelfRelay disposable QA' --admin_user=qa_admin --admin_password="$(openssl rand -hex 24)" --admin_email=qa@example.invalid --skip-email
-wpqa plugin install woocommerce plugin-check
+wpqa plugin install woocommerce --version=11.3.1
+wpqa plugin install plugin-check --version=2.2.0
 wpqa config set WP_HTTP_BLOCK_EXTERNAL true --raw
 wpqa plugin activate woocommerce plugin-check
 cp -a "$source_dir" "$test_root/wordpress/wp-content/plugins/shelfrelay-for-woocommerce"
@@ -36,13 +52,4 @@ wpqa plugin check shelfrelay-for-woocommerce --require="$test_root/wordpress/wp-
 pcp_status=$?
 set -e
 echo "PLUGIN_CHECK_EXIT_STATUS=$pcp_status"
-debug_log="$test_root/wordpress/wp-content/debug.log"
-if [[ -f "$debug_log" ]]; then
-  echo '--- WordPress debug log (disposable fixture) ---'
-  cat "$debug_log"
-  if grep -E 'PHP (Fatal error|Parse error)|WordPress database error|wpdb::prepare.*incorrectly' "$debug_log"; then
-    echo 'Fatal, database or prepare diagnostic detected'
-    exit 1
-  fi
-fi
 exit "$pcp_status"
