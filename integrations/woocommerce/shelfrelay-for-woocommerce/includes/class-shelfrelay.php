@@ -25,7 +25,7 @@ final class ShelfRelay {
     public static function activate(): void {
         global $wpdb;
         require_once ABSPATH . 'wp-admin/includes/upgrade.php'; $charset = $wpdb->get_charset_collate();
-        dbDelta("CREATE TABLE {$wpdb->prefix}shelfrelay_jobs (
+        dbDelta($wpdb->prepare("CREATE TABLE %i (
             id varchar(36) NOT NULL,
             source_id varchar(36) NOT NULL,
             settings_hash varchar(64) NOT NULL,
@@ -44,8 +44,8 @@ final class ShelfRelay {
             PRIMARY KEY  (id),
             KEY status (status),
             KEY source_id (source_id)
-        ) $charset;");
-        dbDelta("CREATE TABLE {$wpdb->prefix}shelfrelay_items (
+        ) $charset;", $wpdb->prefix . 'shelfrelay_jobs'));
+        dbDelta($wpdb->prepare("CREATE TABLE %i (
             id bigint unsigned NOT NULL AUTO_INCREMENT,
             job_id varchar(36) NOT NULL,
             position bigint NOT NULL,
@@ -62,8 +62,8 @@ final class ShelfRelay {
             PRIMARY KEY  (id),
             UNIQUE KEY job_position (job_id,position),
             KEY job_status (job_id,status)
-        ) $charset;");
-        dbDelta("CREATE TABLE {$wpdb->prefix}shelfrelay_states (
+        ) $charset;", $wpdb->prefix . 'shelfrelay_items'));
+        dbDelta($wpdb->prepare("CREATE TABLE %i (
             id bigint unsigned NOT NULL AUTO_INCREMENT,
             source_id varchar(36) NOT NULL,
             record_key varchar(64) NOT NULL,
@@ -77,7 +77,7 @@ final class ShelfRelay {
             PRIMARY KEY  (id),
             UNIQUE KEY source_record (source_id,record_key),
             UNIQUE KEY source_isbn (source_id,isbn)
-        ) $charset;");
+        ) $charset;", $wpdb->prefix . 'shelfrelay_states'));
         update_option('shelfrelay_db_version', SHELFRELAY_VERSION, false);
         if (!get_option('shelfrelay_settings')) {
             add_option('shelfrelay_settings', array('source_id' => wp_generate_uuid4(), 'label' => 'Book supplier', 'api_url' => SHELFRELAY_API_BASE, 'api_key' => '',
@@ -249,7 +249,7 @@ final class ShelfRelay {
     }
 
     private function new_job(array $s, string $path, bool $auto): string {
-        $active = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM {$this->jobs} WHERE status IN ('staging','normalizing','applying')"));
+        $active = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM %i WHERE status IN ('staging','normalizing','applying')", $this->jobs));
         if ($active >= 3) { wp_delete_file($path); throw new RuntimeException('The queue is busy. Let the current job finish before adding another feed.'); }
         $id = wp_generate_uuid4(); $destination = self::private_dir() . '/' . $id . '.xml';
         // Both paths are private; persist the queue only after the complete move and permission check succeed.
@@ -279,20 +279,20 @@ final class ShelfRelay {
     public function scheduled(): void {
         $s = $this->settings();
         if (empty($s['schedule_enabled']) || empty($s['approved'])) { return; }
-        if ($this->db->get_var("SELECT id FROM {$this->jobs} WHERE status IN ('staging','normalizing','applying','preview') LIMIT 1")) { return; }
+        if ($this->db->get_var($this->db->prepare("SELECT id FROM %i WHERE status IN ('staging','normalizing','applying','preview') LIMIT 1", $this->jobs))) { return; }
         try { $this->ready($s); $this->new_job($s, $this->fetch($s), true); }
         catch (Throwable $e) { update_option('shelfrelay_last_error', array('at' => gmdate('c'), 'message' => $e->getMessage()), false); }
     }
 
     private function update_job(string $id, array $values): void {
-        $current = $this->db->get_var($this->db->prepare("SELECT status FROM {$this->jobs} WHERE id=%s", $id));
+        $current = $this->db->get_var($this->db->prepare("SELECT status FROM %i WHERE id=%s", $this->jobs, $id));
         if ($current === 'cancelled' && ($values['status'] ?? '') !== 'cancelled') { return; }
         $values['updated_at'] = gmdate('Y-m-d H:i:s');
         // Compare-and-set prevents a worker from resurrecting a job cancelled in another request.
         $this->db->update($this->jobs, $values, array('id' => $id, 'status' => $current));
     }
     private function state(string $source, string $isbn): ?array {
-        return $this->db->get_row($this->db->prepare("SELECT * FROM {$this->states} WHERE source_id=%s AND isbn=%s", $source, $isbn), ARRAY_A) ?: null;
+        return $this->db->get_row($this->db->prepare("SELECT * FROM %i WHERE source_id=%s AND isbn=%s", $this->states, $source, $isbn), ARRAY_A) ?: null;
     }
     private function incoming_identity(string $xml): array {
         $doc = new DOMDocument(); $previous = libxml_use_internal_errors(true);
@@ -331,7 +331,7 @@ final class ShelfRelay {
             // Advance several bounded pages per visit so a quiet store does not need a minute per record batch.
             $deadline = microtime(true) + 15;
             for ($passes = 0; $passes < 20 && microtime(true) < $deadline; ++$passes) {
-                $job = $this->db->get_row("SELECT * FROM {$this->jobs} WHERE status IN ('staging','normalizing','applying') ORDER BY created_at ASC LIMIT 1", ARRAY_A);
+                $job = $this->db->get_row($this->db->prepare("SELECT * FROM %i WHERE status IN ('staging','normalizing','applying') ORDER BY created_at ASC LIMIT 1", $this->jobs), ARRAY_A);
                 if (!$job) { $this->cleanup(); return; }
                 $s = $this->settings(); $this->ready($s);
                 if ($job['source_id'] !== $s['source_id'] || $job['settings_hash'] !== $this->settings_hash($s)) {
@@ -355,7 +355,7 @@ final class ShelfRelay {
         $page = ShelfRelay_Feed::page($job['file_path'], (int) $job['record_cursor']);
         foreach ($page['records'] as $i => $xml) {
             $position = (int) $job['record_cursor'] + $i;
-            $exists = $this->db->get_var($this->db->prepare("SELECT id FROM {$this->items} WHERE job_id=%s AND position=%d", $job['id'], $position));
+            $exists = $this->db->get_var($this->db->prepare("SELECT id FROM %i WHERE job_id=%s AND position=%d", $this->items, $job['id'], $position));
             if (!$exists && !$this->db->insert($this->items, array('job_id' => $job['id'], 'position' => $position, 'status' => 'pending', 'xml' => $xml,
                 'result' => '', 'baseline_hash' => '', 'record_key' => '', 'isbn' => '', 'message' => 'Waiting for normalization.'))) { throw new RuntimeException('Could not persist feed records.'); }
         }
@@ -368,10 +368,10 @@ final class ShelfRelay {
     }
 
     private function normalize(array $job, array $s): void {
-        $rows = $this->db->get_results($this->db->prepare("SELECT * FROM {$this->items} WHERE job_id=%s AND status='pending' ORDER BY position LIMIT 100", $job['id']), ARRAY_A);
+        $rows = $this->db->get_results($this->db->prepare("SELECT * FROM %i WHERE job_id=%s AND status='pending' ORDER BY position LIMIT 100", $this->items, $job['id']), ARRAY_A);
         if (!$rows) {
             if (empty($job['history_added']) && $this->append_history($job, $s)) { return; }
-            $bad = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM {$this->items} WHERE job_id=%s AND status='rejected'", $job['id']));
+            $bad = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM %i WHERE job_id=%s AND status='rejected'", $this->items, $job['id']));
             $this->update_job($job['id'], array('status' => $job['auto_apply'] && !$bad ? 'applying' : 'preview',
                 'message' => $bad ? 'Review the rejected records before applying the supported products.' : ($job['auto_apply'] ? 'Applying this scheduled update.' : 'Preview ready. Review and approve before store changes.'))); return;
         }
@@ -382,7 +382,7 @@ final class ShelfRelay {
                 $identity = $this->incoming_identity($row['xml']);
                 $state = $identity['isbn13'] ? $this->state($s['source_id'], $identity['isbn13']) : null;
                 if (!$state && $identity['record_reference']) {
-                    $state = $this->db->get_row($this->db->prepare("SELECT * FROM {$this->states} WHERE source_id=%s AND record_key=%s", $s['source_id'], hash('sha256', $identity['record_reference'])), ARRAY_A) ?: null;
+                    $state = $this->db->get_row($this->db->prepare("SELECT * FROM %i WHERE source_id=%s AND record_key=%s", $this->states, $s['source_id'], hash('sha256', $identity['record_reference'])), ARRAY_A) ?: null;
                 }
                 $is_new = !$state && $identity['isbn13'] && !wc_get_product_id_by_sku($identity['isbn13']);
                 $seed_isbn = $identity['isbn13'] ?: ($state['isbn'] ?? '');
@@ -427,7 +427,7 @@ final class ShelfRelay {
                 $isbn = $result['identity']['isbn13']; $reference = $result['identity']['record_reference'] ?? '';
                 if ($state && ($state['isbn'] !== $isbn || $state['record_reference'] !== $reference)) { throw new RuntimeException('The source changed an existing record identity. Review it separately.'); }
                 $key = hash('sha256', $reference !== '' ? $reference : 'isbn:' . $isbn);
-                $duplicate = $this->db->get_var($this->db->prepare("SELECT id FROM {$this->items} WHERE job_id=%s AND id<>%d AND (isbn=%s OR record_key=%s) AND isbn<>'' LIMIT 1", $job['id'], $row['id'], $isbn, $key));
+                $duplicate = $this->db->get_var($this->db->prepare("SELECT id FROM %i WHERE job_id=%s AND id<>%d AND (isbn=%s OR record_key=%s) AND isbn<>'' LIMIT 1", $this->items, $job['id'], $row['id'], $isbn, $key));
                 if ($duplicate) {
                     $this->db->update($this->items, array('status' => 'rejected', 'message' => 'Duplicate ISBN or record reference in this feed; neither duplicate will be applied.'), array('id' => $duplicate));
                     throw new RuntimeException('Duplicate ISBN or record reference in one feed; split ordered changes into separate jobs.');
@@ -443,15 +443,14 @@ final class ShelfRelay {
     }
 
     private function append_history(array $job, array $s): bool {
-        $retained = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM {$this->states} WHERE source_id=%s", $s['source_id']));
-        $new = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(DISTINCT i.isbn) FROM {$this->items} i WHERE i.job_id=%s AND i.status='preview' AND i.isbn<>'' AND NOT EXISTS (SELECT 1 FROM {$this->states} s WHERE s.source_id=%s AND s.isbn=i.isbn)", $job['id'], $s['source_id']));
+        $retained = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM %i WHERE source_id=%s", $this->states, $s['source_id']));
+        $new = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(DISTINCT i.isbn) FROM %i i WHERE i.job_id=%s AND i.status='preview' AND i.isbn<>'' AND NOT EXISTS (SELECT 1 FROM %i s WHERE s.source_id=%s AND s.isbn=i.isbn)", $this->items, $job['id'], $this->states, $s['source_id']));
         if ($retained + $new > ShelfRelay_Feed::MAX_PRODUCTS) { throw new RuntimeException('This source would exceed 5,000 retained ISBN records. The job was stopped before store application.'); }
         $day = json_decode($job['policy'], true)['as_of'] ?? gmdate('Y-m-d');
         $policy_changed = get_option('shelfrelay_applied_policy_hash', '') !== $this->policy_hash(json_decode($job['policy'], true));
-        $date_condition = $policy_changed ? '1=1' : $this->db->prepare('s.checked_on<%s', $day);
-        $rows = $this->db->get_results($this->db->prepare("SELECT s.* FROM {$this->states} s WHERE s.source_id=%s AND ($date_condition) AND NOT EXISTS (SELECT 1 FROM {$this->items} i WHERE i.job_id=%s AND (i.isbn=s.isbn OR i.record_key=s.record_key)) ORDER BY s.id LIMIT 100", $s['source_id'], $job['id']), ARRAY_A);
+        $rows = $this->db->get_results($this->db->prepare("SELECT s.* FROM %i s WHERE s.source_id=%s AND (%d=1 OR s.checked_on<%s) AND NOT EXISTS (SELECT 1 FROM %i i WHERE i.job_id=%s AND (i.isbn=s.isbn OR i.record_key=s.record_key)) ORDER BY s.id LIMIT 100", $this->states, $s['source_id'], (int) $policy_changed, $day, $this->items, $job['id']), ARRAY_A);
         if (!$rows) { $this->update_job($job['id'], array('history_added' => 1)); return false; }
-        $count = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM {$this->items} WHERE job_id=%s", $job['id']));
+        $count = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM %i WHERE job_id=%s", $this->items, $job['id']));
         if ($count + count($rows) > ShelfRelay_Feed::MAX_PRODUCTS) { throw new RuntimeException('The feed plus retained source history exceeds the supported 5,000-record catalog. No records in this job have been applied.'); }
         foreach ($rows as $state) {
             if (!$this->db->insert($this->items, array('job_id' => $job['id'], 'position' => $count++, 'status' => 'pending', 'xml' => $state['xml'], 'result' => '',
@@ -463,18 +462,18 @@ final class ShelfRelay {
 
     private function apply_batch(array $job, array $s): void {
         $deadline = microtime(true) + 20;
-        $rows = $this->db->get_results($this->db->prepare("SELECT * FROM {$this->items} WHERE job_id=%s AND status='preview' ORDER BY position LIMIT 100", $job['id']), ARRAY_A);
+        $rows = $this->db->get_results($this->db->prepare("SELECT * FROM %i WHERE job_id=%s AND status='preview' ORDER BY position LIMIT 100", $this->items, $job['id']), ARRAY_A);
         if (!$rows) {
-            $failed = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM {$this->items} WHERE job_id=%s AND status IN ('failed','rejected')", $job['id']));
+            $failed = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM %i WHERE job_id=%s AND status IN ('failed','rejected')", $this->items, $job['id']));
             $this->update_job($job['id'], array('status' => 'completed', 'message' => $failed ? 'Completed with exceptions. Supported products were applied; review the remaining records.' : 'Complete. Source state and store changes are saved.'));
             if (!$failed) { update_option('shelfrelay_applied_policy_hash', $this->policy_hash(json_decode($job['policy'], true)), false); }
-            $applied = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM {$this->items} WHERE job_id=%s AND status='applied'", $job['id']));
+            $applied = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM %i WHERE job_id=%s AND status='applied'", $this->items, $job['id']));
             if (!$job['auto_apply'] && $applied) { $s['approved'] = true; update_option('shelfrelay_settings', $s, false); }
             return;
         }
         foreach ($rows as $row) {
             if (microtime(true) > $deadline) { return; }
-            if ($this->db->get_var($this->db->prepare("SELECT status FROM {$this->jobs} WHERE id=%s", $job['id'])) !== 'applying') { return; }
+            if ($this->db->get_var($this->db->prepare("SELECT status FROM %i WHERE id=%s", $this->jobs, $job['id'])) !== 'applying') { return; }
             try {
                 $state = $this->state($s['source_id'], $row['isbn']);
                 $result = json_decode($row['result'], true);
@@ -498,7 +497,7 @@ final class ShelfRelay {
     private function cleanup(): void {
         // Finished receipts need a human-readable outcome, not another copy of the entire catalog.
         // Keep complete source XML in the state table and in unapplied/retry records only.
-        $archive = $this->db->get_results("SELECT i.id,i.result FROM {$this->items} i INNER JOIN {$this->jobs} j ON j.id=i.job_id WHERE j.status='completed' AND i.status='applied' AND i.xml<>'' ORDER BY i.id LIMIT 100", ARRAY_A);
+        $archive = $this->db->get_results($this->db->prepare("SELECT i.id,i.result FROM %i i INNER JOIN %i j ON j.id=i.job_id WHERE j.status='completed' AND i.status='applied' AND i.xml<>'' ORDER BY i.id LIMIT 100", $this->items, $this->jobs), ARRAY_A);
         foreach ($archive as $item) {
             $result = json_decode($item['result'], true) ?: array(); unset($result['next_xml']); $result['receipt_abbreviated'] = true;
             foreach (array('fields', 'apply_fields') as $section) {
@@ -509,7 +508,7 @@ final class ShelfRelay {
             }
             $this->db->update($this->items, array('xml' => '', 'result' => wp_json_encode($result)), array('id' => $item['id'], 'status' => 'applied'));
         }
-        $expired = $this->db->get_results($this->db->prepare("SELECT id,file_path FROM {$this->jobs} WHERE created_at<%s AND status IN ('completed','cancelled','failed','preview') LIMIT 20", gmdate('Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS)), ARRAY_A);
+        $expired = $this->db->get_results($this->db->prepare("SELECT id,file_path FROM %i WHERE created_at<%s AND status IN ('completed','cancelled','failed','preview') LIMIT 20", $this->jobs, gmdate('Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS)), ARRAY_A);
         foreach ($expired as $job) {
             if ($job['file_path'] && str_starts_with($job['file_path'], self::private_dir() . '/')) { wp_delete_file($job['file_path']); }
             $this->db->delete($this->items, array('job_id' => $job['id'])); $this->db->delete($this->jobs, array('id' => $job['id']));
@@ -568,7 +567,7 @@ final class ShelfRelay {
                 $job_id = $this->new_job($s, $path, false);
                 $this->redirect('Feed queued for preview. The store has not changed.', $job_id);
             }
-            $job = $this->db->get_row($this->db->prepare("SELECT * FROM {$this->jobs} WHERE id=%s", $job_id), ARRAY_A);
+            $job = $this->db->get_row($this->db->prepare("SELECT * FROM %i WHERE id=%s", $this->jobs, $job_id), ARRAY_A);
             if (!$job) { throw new RuntimeException('This job no longer exists.'); }
             if ($intent === 'approve') {
                 $this->ready($s);
@@ -584,12 +583,12 @@ final class ShelfRelay {
                 if (!in_array($job['status'], array('failed', 'completed'), true)) { throw new RuntimeException('Wait for the current job to stop before retrying.'); }
                 if ($job['settings_hash'] !== $this->settings_hash($s)) { throw new RuntimeException('Settings changed; create a fresh preview instead.'); }
                 if ($job['status'] === 'completed' && (json_decode($job['policy'], true)['as_of'] ?? '') !== gmdate('Y-m-d')) { throw new RuntimeException('This completed receipt belongs to an earlier price date. Create a fresh preview to retry with current source history.'); }
-                $failed = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM {$this->items} WHERE job_id=%s AND status='failed'", $job_id));
+                $failed = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM %i WHERE job_id=%s AND status='failed'", $this->items, $job_id));
                 if ($failed) {
                     $this->db->update($this->items, array('status' => 'preview'), array('job_id' => $job_id, 'status' => 'failed'));
                     $next = 'applying';
                 } else {
-                    $pending = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM {$this->items} WHERE job_id=%s AND status='pending'", $job_id));
+                    $pending = (int) $this->db->get_var($this->db->prepare("SELECT COUNT(*) FROM %i WHERE job_id=%s AND status='pending'", $this->items, $job_id));
                     $next = $job['file_path'] ? 'staging' : ($pending ? 'normalizing' : 'preview');
                 }
                 $this->update_job($job_id, array('status' => $next, 'message' => 'Retry queued. Previously applied products remain checkpointed.'));
@@ -687,12 +686,12 @@ final class ShelfRelay {
     }
 
     private function receipt(): void {
-        $jobs = $this->db->get_results("SELECT * FROM {$this->jobs} ORDER BY created_at DESC LIMIT 12", ARRAY_A);
+        $jobs = $this->db->get_results($this->db->prepare("SELECT * FROM %i ORDER BY created_at DESC LIMIT 12", $this->jobs), ARRAY_A);
         echo '<section class="sr-card" id="sr-receipts"><div class="sr-card-head"><span class="sr-number">03</span><div><h2>Import receipts</h2><p>Every supported, rejected and retried record has a visible outcome.</p></div></div>';
         if (!$jobs) { echo '<div class="sr-empty"><strong>Your first receipt will appear here.</strong><p>Save the connection, then preview a feed or upload a file.</p></div></section>'; return; }
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only receipt selection; the enclosing admin page checks manage_woocommerce and mutations use nonce-protected POSTs.
         $selected = sanitize_text_field(wp_unslash($_GET['job'] ?? $jobs[0]['id']));
-        $job = $this->db->get_row($this->db->prepare("SELECT * FROM {$this->jobs} WHERE id=%s", $selected), ARRAY_A) ?: $jobs[0];
+        $job = $this->db->get_row($this->db->prepare("SELECT * FROM %i WHERE id=%s", $this->jobs, $selected), ARRAY_A) ?: $jobs[0];
         echo '<div class="sr-job-list">';
         foreach ($jobs as $entry) {
             echo '<a class="sr-job' . ($entry['id'] === $job['id'] ? ' is-selected' : '') . '" href="' . esc_url(add_query_arg(array('page' => 'shelfrelay', 'job' => $entry['id']), admin_url('admin.php'))) . '"><span>' . esc_html($entry['created_at']) . ' UTC</span><strong>' . esc_html(ucfirst($entry['status'])) . '</strong></a>';
@@ -704,7 +703,7 @@ final class ShelfRelay {
             if (isset($usage['calls_remaining'], $usage['records_remaining'])) { echo ' · ' . esc_html(number_format_i18n($usage['calls_remaining'])) . ' calls / ' . esc_html(number_format_i18n($usage['records_remaining'])) . ' records remaining at that response'; }
             echo '. Retained-source date checks also consume the service allowance.</p>';
         }
-        $counts = $this->db->get_results($this->db->prepare("SELECT status,COUNT(*) AS n FROM {$this->items} WHERE job_id=%s GROUP BY status", $job['id']), ARRAY_A);
+        $counts = $this->db->get_results($this->db->prepare("SELECT status,COUNT(*) AS n FROM %i WHERE job_id=%s GROUP BY status", $this->items, $job['id']), ARRAY_A);
         echo '<div class="sr-stats">'; foreach ($counts as $count) { echo '<span><strong>' . esc_html(number_format_i18n($count['n'])) . '</strong> ' . esc_html($count['status']) . '</span>'; } echo '</div>';
         if (in_array($job['status'], array('staging', 'normalizing', 'applying'), true)) {
             echo '<div data-shelfrelay-active data-url="' . esc_url(admin_url('admin-post.php')) . '" data-nonce="' . esc_attr(wp_create_nonce('shelfrelay')) . '"><p class="sr-processing"><span></span> Working through the queue. This page refreshes after each batch.</p><p><button type="button" class="button sr-pause-view">Pause page updates</button> <a class="button" href="' . esc_url(add_query_arg(array('page' => 'shelfrelay', 'job' => $job['id']), admin_url('admin.php'))) . '">Refresh receipt</a></p></div>';
@@ -718,7 +717,7 @@ final class ShelfRelay {
         if (!in_array($job['status'], array('completed', 'cancelled'), true)) { $this->form_start('cancel', $job['id']); submit_button(__('Cancel remaining work', 'shelfrelay-for-woocommerce'), 'secondary', 'submit', false); echo '</form>'; }
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only pagination of the capability-protected receipt, without a state change.
         $page = max(1, absint(wp_unslash($_GET['sr_page'] ?? 1))); $offset = ($page - 1) * 30;
-        $rows = $this->db->get_results($this->db->prepare("SELECT * FROM {$this->items} WHERE job_id=%s ORDER BY position LIMIT 30 OFFSET %d", $job['id'], $offset), ARRAY_A);
+        $rows = $this->db->get_results($this->db->prepare("SELECT * FROM %i WHERE job_id=%s ORDER BY position LIMIT 30 OFFSET %d", $this->items, $job['id'], $offset), ARRAY_A);
         echo '<div class="sr-table-wrap"><table class="widefat sr-records"><thead><tr><th>Book / ISBN</th><th>Planned update</th><th>Result</th></tr></thead><tbody>';
         foreach ($rows as $row) {
             $result = json_decode($row['result'], true) ?: array(); $projection = $result['projection'] ?? array(); $fields = $projection['fields'] ?? array();

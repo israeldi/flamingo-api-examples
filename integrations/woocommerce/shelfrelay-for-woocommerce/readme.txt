@@ -4,7 +4,7 @@ Tags: woocommerce, onix, books, catalog, import
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.3
+Stable tag: 0.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,10 @@ No. This release applies to WooCommerce. It does not create a public Shopify app
 No. Products, cover attachments, source history and saved settings are retained. Export/back up and deliberately remove them when retiring the integration.
 
 == Changelog ==
+
+= 0.1.5 =
+* Use WordPress identifier placeholders for local queue and source-history queries and table creation; retain the existing schema and name.
+* Bind the policy/date condition within the retained-source query instead of interpolating a prepared fragment.
 
 = 0.1.3 =
 * Use WordPress upload validation for ONIX XML while keeping supplier files in verified owner-only staging outside both web roots.
