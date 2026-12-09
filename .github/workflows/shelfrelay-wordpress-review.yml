@@ -1,0 +1,36 @@
+name: ShelfRelay WordPress review qualification
+on:
+  push:
+    branches:
+      - review/shelfrelay-wp-sql-015-20261209
+    paths:
+      - .github/workflows/shelfrelay-wordpress-review.yml
+      - integrations/woocommerce/shelfrelay-for-woocommerce/**
+      - integrations/woocommerce/verification/0.1.5/**
+permissions:
+  contents: read
+jobs:
+  disposable-wordpress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: shelfrelay_qa
+          MARIADB_USER: shelfrelay_qa
+          MARIADB_PASSWORD: disposable-ci-only
+          MARIADB_ROOT_PASSWORD: disposable-root-ci-only
+        ports:
+          - 33306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: PHP lint, WordPress activation, SQL regression and Plugin Check
+        run: bash integrations/woocommerce/verification/0.1.5/run-wordpress-review.sh
