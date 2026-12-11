@@ -25,9 +25,13 @@ The publisher of these APIs maintains this repository. Free plans are available;
 
 The free trial allows 25 selected data rows per source; the full download allows 10,000. Both retain the 5 MiB input and 100 selected-column limits. The application processes files locally, without runtime AI calls or a subscription. Matching preserves leading zeros, case and spaces. Customer-ID differences are advisory review findings, not identity verification. The full download includes source and documentation under Apache-2.0; see the product page for supported inputs and current limits. AI assistance was used in development and documentation.
 
+The [Reconcile Excel guide](https://reconcile-spreadsheet-review.idiego612.chatgpt.site/guides/excel-reconciliation-methods/) shows how to preserve literal reference IDs and trace unmatched records.
+
 ## Check PowerPoint chart data with a standalone skill
 
 [ChartReceipt's quickstart and original fictional example](chartreceipt/) show how to compare supported native PowerPoint chart caches with their embedded XLSX stored values and receive HTML/JSON reports. ChartReceipt is a separate [**$9 one-time Agensi skill**](https://www.agensi.io/skills/chartreceipt-powerpoint-chart-data-checker). It uses Python 3.10+ in your authorized file-capable agent workspace and needs no RapidAPI key, API subscription, Office installation or pip package. Your agent/provider's permissions, data handling and any execution charges still apply.
+
+The [ChartReceipt walkthrough](https://israeldi.github.io/chartreceipt/) traces a chart cache value to the exact cell in the embedded workbook.
 
 ## Inspect an ONIX and EPUB delivery example
 
@@ -37,6 +41,8 @@ The free trial allows 25 selected data rows per source; the full download allows
 
 - **ArchiveProof** compares two [original sample PDFs](archiveproof/) against PDF/A-2b. The [comparison receipt](archiveproof/demo/receipt.json) identifies the failed rule introduced in the second file. [Original validation XML](archiveproof/demo/after-verapdf.xml) shows the supporting finding.
 - **CalcReceipt** refreshes stored formula values in an [original sample workbook](calcreceipt/sample.xlsx). Open the [recalculated workbook](calcreceipt/demo/calculated.xlsx) and its [calculation report](calcreceipt/demo/report.json) to see ten refreshed formula caches and the deliberate division-by-zero finding.
+
+The [ArchiveProof walkthrough](https://israeldi.github.io/archiveproof/) reproduces a PDF/A-2b comparison. The [CalcReceipt walkthrough](https://israeldi.github.io/calcreceipt/) shows why Python can return a stale or missing formula value.
 
 You can download those examples without an API key. Choose an API plan and use your own RapidAPI app key when you're ready to submit a file.
 
@@ -92,6 +98,8 @@ The CSV ZIP includes `manifest.json` mapping original table names to numbered CS
 The example checks output structure and manifest consistency without extracting ZIP members. Input is limited to 40 MiB; serialized output to 32 MiB. The service handles supported local tables from a healthy snapshot, not forms, reports, macros, saved-query execution, linked-data resolution, or application migration. Encryption and several complex column types are unsupported; consult the listing before choosing a source.
 
 The owned `sample-access.accdb` is an ACCDB V2010 file containing one `DemoInventory` table with two artificial inventory rows. It contains no personal or customer records.
+
+The [Access-to-SQLite walkthrough](https://israeldi.github.io/access-to-sqlite/) loads a typed JSON example into SQLite and verifies the stored values.
 
 ## Reduce an HTML5 advertising ZIP’s image payload
 
