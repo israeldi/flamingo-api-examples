@@ -2,6 +2,8 @@
 
 Use the preflight to fingerprint your Bash installer and check that your Windows ZIP contains one expected executable for the intended architecture. It reads both files locally with Python 3.10 or later and the standard library. It reads just the selected member's headers and leaves your files in place.
 
+[Walk through the InstallTwin archive checks](https://israeldi.github.io/installtwin/) · [Connect the reviewed installer to a support guide](https://israeldi.github.io/cross-platform-release-handoff/)
+
 ## Try the fictional release
 
 From the repository root, run the demo with temporary synthetic inputs.
