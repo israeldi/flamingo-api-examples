@@ -2,7 +2,12 @@
 // Run via wp eval-file on a fresh disposable QA site only.
 if (!defined('WP_CLI') || !WP_CLI || !defined('WP_DEBUG') || !WP_DEBUG || !defined('WP_HTTP_BLOCK_EXTERNAL') || !WP_HTTP_BLOCK_EXTERNAL || !defined('DISABLE_WP_CRON') || !DISABLE_WP_CRON) { throw new RuntimeException('Isolated WP-CLI with debugging, HTTP and cron guards required.'); }
 global $wpdb;
-if (DB_NAME !== 'shelfrelay_qa' || $wpdb->prefix !== 'srqa_' || get_option('siteurl') !== 'http://shelfrelay.test') { throw new RuntimeException('Wrong disposable QA database or site.'); }
+if (DB_HOST !== '127.0.0.1:33306' || DB_NAME !== 'shelfrelay_qa' || $wpdb->prefix !== 'srqa_') {
+    throw new RuntimeException('Wrong disposable QA database host, name or table prefix.');
+}
+if (get_option('siteurl') !== 'http://shelfrelay.test' || get_option('home') !== 'http://shelfrelay.test') {
+    throw new RuntimeException('Wrong disposable QA siteurl or home option.');
+}
 if (!class_exists('ShelfRelay') || !class_exists('WooCommerce') || SHELFRELAY_VERSION !== '0.1.5') { throw new RuntimeException('Wrong activated plugins/version.'); }
 $passed = 0;
 function srqa_expect($ok, $description) {

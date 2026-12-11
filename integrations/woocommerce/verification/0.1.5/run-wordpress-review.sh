@@ -3,6 +3,7 @@ set -euo pipefail
 source_dir="$GITHUB_WORKSPACE/integrations/woocommerce/shelfrelay-for-woocommerce"
 test_dir="$GITHUB_WORKSPACE/integrations/woocommerce/verification/0.1.5"
 test_root="$(mktemp -d "$RUNNER_TEMP/shelfrelay-qa.XXXXXXXX")"
+site_url=http://shelfrelay.test
 export WP_CLI_CACHE_DIR="$test_root/wp-cli-cache"
 export WP_CLI_CONFIG_PATH=/dev/null
 cleanup() {
@@ -38,14 +39,17 @@ wpqa config set WP_DEBUG true --raw
 wpqa config set WP_DEBUG_LOG true --raw
 wpqa config set WP_DEBUG_DISPLAY false --raw
 wpqa config set DISABLE_WP_CRON true --raw
-wpqa core install --url=http://shelfrelay.test --title='ShelfRelay disposable QA' --admin_user=qa_admin --admin_password="$(openssl rand -hex 24)" --admin_email=qa@example.invalid --skip-email
+wpqa core install --url="$site_url" --title='ShelfRelay disposable QA' --admin_user=qa_admin --admin_password="$(openssl rand -hex 24)" --admin_email=qa@example.invalid --skip-email
+# Store the fixture URL explicitly so installation URL guessing does not affect the smoke test.
+wpqa option update siteurl "$site_url"
+wpqa option update home "$site_url"
 wpqa plugin install woocommerce --version=11.3.1
 wpqa plugin install plugin-check --version=2.2.0
 wpqa config set WP_HTTP_BLOCK_EXTERNAL true --raw
 wpqa plugin activate woocommerce plugin-check
 cp -a "$source_dir" "$test_root/wordpress/wp-content/plugins/shelfrelay-for-woocommerce"
 wpqa plugin activate shelfrelay-for-woocommerce
-wpqa plugin list --fields=name,status,version
+wpqa plugin list --skip-update-check --fields=name,status,version
 wpqa eval-file "$test_dir/wordpress-smoke.php"
 set +e
 wpqa plugin check shelfrelay-for-woocommerce --require="$test_root/wordpress/wp-content/plugins/plugin-check/cli.php"
