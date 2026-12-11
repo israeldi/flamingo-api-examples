@@ -39,6 +39,10 @@ The [ChartReceipt walkthrough](https://israeldi.github.io/chartreceipt/) traces 
 
 The [EditionReceipt walkthrough](https://israeldi.github.io/editionreceipt/) shows how to distinguish the ebook ISBN from the print record and the EPUB package identifier.
 
+## Check a troubleshooting guide
+
+The [GuideBranch walkthrough](https://israeldi.github.io/guidebranch/) checks all nine answer paths in the published fictional TableNest support guide.
+
 ## Inspect the PDF/A and XLSX results before trying an API
 
 - **ArchiveProof** compares two [original sample PDFs](archiveproof/) against PDF/A-2b. The [comparison receipt](archiveproof/demo/receipt.json) identifies the failed rule introduced in the second file. [Original validation XML](archiveproof/demo/after-verapdf.xml) shows the supporting finding.
@@ -140,6 +144,8 @@ For supported simple WooCommerce downloadable products, use the free [PatternCop
 ## Preview ONIX book updates in WooCommerce
 
 The [55-second ShelfRelay demo](https://www.youtube.com/watch?v=FAHl9yr5u_o) shows a recorded local result for one fictional book and a diagram of preview, review and application.
+
+The [ShelfRelay price check](https://israeldi.github.io/shelfrelay-onix/) verifies the market, currency, and tax-entry convention in an ONIX feed before a WooCommerce import.
 
 The free [ShelfRelay 0.1.3 staging review candidate](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.3.zip), its [matching GPLv2-or-later source](https://github.com/israeldi/flamingo-api-examples/tree/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/shelfrelay-for-woocommerce/) and [checksums and qualification](https://github.com/israeldi/flamingo-api-examples/blob/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/release-0.1.3.json) are linked to the same frozen commit. Follow the [installation and preview instructions](integrations/woocommerce/README.md). The [previous 0.1.2 ZIP](integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.2.zip) remains available unchanged.
 
