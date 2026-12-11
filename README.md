@@ -4,7 +4,7 @@ Five runnable Python examples and two free WooCommerce connectors for six focuse
 
 Use the [Agensi workflow guide](PAID-WORKFLOWS.md) to choose a skill and see worked examples for PowerPoint, ebook delivery, translation handoffs and support procedures. Try the [local Windows release preflight](release-handoff/) to check the inputs for an installer handoff.
 
-Read the [Flamingo API guides](https://flamingo-api-guides.flatemu1.chatgpt.site/) for the full workflow and compatibility notes. The [machine-readable API index](apis.json) links each listing, customer gateway and workflow resource.
+Read the [Flamingo API guides](https://flamingo-api-guides.flatemu1.chatgpt.site/) for the full workflow and compatibility notes. The [Flamingo API catalog](https://israeldi.github.io/apis.json) indexes the six listings, customer gateways, available OpenAPI contracts, and Postman quickstarts. The [repository copy](apis.json) supports catalog readers that start here.
 
 | Task | API | Example or integration |
 | --- | --- | --- |

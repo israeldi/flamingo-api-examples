@@ -1,11 +1,11 @@
 {
   "name": "Flamingo APIs",
   "description": "An independent developer API portfolio by Israel Diego, published as IsraelDiego on RapidAPI. Six APIs with public workflow guides, Python examples and free WooCommerce connectors. Subscriptions and authenticated processing use RapidAPI.",
-  "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/apis.json",
+  "url": "https://israeldi.github.io/apis.json",
   "created": "2026-10-31",
-  "modified": "2026-12-06",
-  "specificationVersion": "0.24",
-  "type": "Collection",
+  "modified": "2026-12-11",
+  "specificationVersion": "0.25",
+  "type": "Index",
   "apis": [
     {
       "name": "Access File Extractor",
@@ -46,8 +46,14 @@
           "description": "Local MCP client tools for supported MDB/ACCDB table exports to JSON or CSV ZIP.",
           "type": "GitHubRepository",
           "url": "https://github.com/israeldi/flamingo-file-tools-mcp"
+        },
+        {
+          "type": "Examples",
+          "name": "First-party worked example",
+          "url": "https://israeldi.github.io/access-to-sqlite/"
         }
-      ]
+      ],
+      "aid": "israeldi.github.io:access-file-extractor"
     },
     {
       "name": "CreativePack",
@@ -103,8 +109,14 @@
           "description": "Local MCP client tool for HTML5 advertising ZIP optimization and byte-budget reports.",
           "type": "GitHubRepository",
           "url": "https://github.com/israeldi/flamingo-file-tools-mcp"
+        },
+        {
+          "type": "Examples",
+          "name": "First-party worked example",
+          "url": "https://israeldi.github.io/creativepack/"
         }
-      ]
+      ],
+      "aid": "israeldi.github.io:creativepack"
     },
     {
       "name": "PatternCopy PDF",
@@ -153,8 +165,19 @@
           "description": "Local MCP client tools for separate PDF inspection and buyer stamping; both requests consume allowance.",
           "type": "GitHubRepository",
           "url": "https://github.com/israeldi/flamingo-file-tools-mcp"
+        },
+        {
+          "type": "Examples",
+          "name": "First-party worked example",
+          "url": "https://israeldi.github.io/patterncopy/"
+        },
+        {
+          "type": "PrivacyPolicy",
+          "name": "PatternCopy service data practices",
+          "url": "https://flamingoapis.synology.me:8443/privacy"
         }
-      ]
+      ],
+      "aid": "israeldi.github.io:patterncopy-pdf"
     },
     {
       "name": "ShelfRelay ONIX",
@@ -199,8 +222,23 @@
           "description": "Local MCP client tool for an ONIX projection saved for review; no store writes.",
           "type": "GitHubRepository",
           "url": "https://github.com/israeldi/flamingo-file-tools-mcp"
+        },
+        {
+          "type": "Examples",
+          "name": "First-party worked example",
+          "url": "https://israeldi.github.io/shelfrelay-woocommerce-stock/"
+        },
+        {
+          "type": "OpenAPI",
+          "url": "https://shelfrelay.flamingoapis.synology.me:8443/openapi.json"
+        },
+        {
+          "type": "PrivacyPolicy",
+          "name": "ShelfRelay service data practices",
+          "url": "https://shelfrelay.flamingoapis.synology.me:8443/privacy"
         }
-      ]
+      ],
+      "aid": "israeldi.github.io:shelfrelay-onix"
     },
     {
       "name": "CalcReceipt",
@@ -244,8 +282,14 @@
           "name": "Public Postman quickstart",
           "type": "GettingStarted",
           "url": "https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/collection/59374683-6bc11098-b4ba-4715-9ce8-ebbb89c86754?sideView=agentMode"
+        },
+        {
+          "type": "Examples",
+          "name": "First-party worked example",
+          "url": "https://israeldi.github.io/calcreceipt/"
         }
-      ]
+      ],
+      "aid": "israeldi.github.io:calcreceipt"
     },
     {
       "name": "ArchiveProof",
@@ -289,8 +333,14 @@
           "name": "Public Postman quickstart",
           "type": "GettingStarted",
           "url": "https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/collection/74c66hf/archiveproof-fictional-pdf-a-comparison?sideView=agentMode"
+        },
+        {
+          "type": "Examples",
+          "name": "First-party worked example",
+          "url": "https://israeldi.github.io/archiveproof/"
         }
-      ]
+      ],
+      "aid": "israeldi.github.io:archiveproof"
     }
   ],
   "common": [
@@ -306,6 +356,28 @@
       "name": "Postman API Network workspace",
       "type": "Documentation",
       "url": "https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/overview"
+    },
+    {
+      "type": "Documentation",
+      "name": "Choose a file operation and verify its output",
+      "url": "https://israeldi.github.io/flamingo-api-operations/"
+    },
+    {
+      "type": "Documentation",
+      "name": "Flamingo file request bodies in Postman",
+      "url": "https://israeldi.github.io/flamingo-postman-request-bodies/"
+    },
+    {
+      "type": "MCPServer",
+      "name": "Flamingo File Tools registry entry",
+      "description": "Connects to Access File Extractor, CreativePack, PatternCopy PDF, and ShelfRelay ONIX.",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.israeldi%2Fflamingo-file-tools/versions/latest"
+    },
+    {
+      "type": "PrivacyPolicy",
+      "name": "RapidAPI privacy notice",
+      "description": "Privacy notice from the gateway provider.",
+      "url": "https://rapidapi.com/page/privacy"
     }
   ],
   "maintainers": [
@@ -313,6 +385,6 @@
       "FN": "Israel Diego",
       "url": "https://github.com/israeldi"
     }
-  ]
+  ],
+  "aid": "israeldi.github.io:flamingo-apis"
 }
-
