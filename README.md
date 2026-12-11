@@ -39,6 +39,10 @@ The [ChartReceipt walkthrough](https://israeldi.github.io/chartreceipt/) traces 
 
 The [EditionReceipt walkthrough](https://israeldi.github.io/editionreceipt/) shows how to distinguish the ebook ISBN from the print record and the EPUB package identifier.
 
+## Review translation changes before release
+
+The [LocaleReceipt walkthrough](https://israeldi.github.io/localereceipt/) shows how a translation checklist can find a missing key, a retired key, and two changed source strings even when both files contain four keys.
+
 ## Check a troubleshooting guide
 
 The [GuideBranch walkthrough](https://israeldi.github.io/guidebranch/) checks all nine answer paths in the published fictional TableNest support guide.
@@ -126,6 +130,8 @@ The [CreativePack walkthrough](https://israeldi.github.io/creativepack/) checks 
 ## Personalize a layered sewing-pattern PDF
 
 Watch the [88-second PatternCopy demo](https://www.youtube.com/watch?v=d_EdOoZVCAw) to see a buyer stamp with selectable S/M/L size layers. It uses original fictional artwork and buyer details, with actual locally processed PDF output.
+
+The [PatternCopy layer check](https://israeldi.github.io/patterncopy/) compares the S/M/L groups, default visibility, and page geometry in the public example.
 
 **Who is this for?** Pattern publishers who want to add a visible buyer/order label to PDFs they are authorized to distribute. PatternCopy can retain supported size layers that already exist in the source; it does not create missing layers or reverse a flattened PDF. The demonstration's S/M/L layers were present before personalization. If your goal is simply to print one size from a purchased pattern, first check whether its original PDF contains selectable layers.
 
