@@ -2,7 +2,7 @@
 
 Add a visible buyer/order stamp to a supported PDF after WooCommerce authorizes its download. The connector returns a separate personalized copy and keeps supported size layers and original page geometry. It requires a subscribed [PatternCopy PDF RapidAPI app](https://rapidapi.com/IsraelDiego/api/patterncopy-pdf); the connector itself is free.
 
-[Download connector 0.1.1](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/integrations/patterncopy-woocommerce/downloads/patterncopy-pdf-0.1.1.zip) · [Browse GPL source](patterncopy-pdf/) · [Layered PDF guide](https://flamingo-api-guides.flatemu1.chatgpt.site/layered-pdf-personalization/) · [Try the Python example](../../patterncopy_stamp.py)
+[Download connector 0.1.1](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/integrations/patterncopy-woocommerce/downloads/patterncopy-pdf-0.1.1.zip) · [Browse GPL source](patterncopy-pdf/) · [Layered PDF guide](https://flamingo-api-guides.flatemu1.chatgpt.site/layered-pdf-personalization/) · [Try the Python example](../../patterncopy_stamp.py) · [OpenAPI description](../../patterncopy/openapi.yaml)
 
 See the stamped copy and selectable S/M/L layers in the [88-second PatternCopy demo](https://www.youtube.com/watch?v=d_EdOoZVCAw). The artwork and buyer details are fictional; the PDF output was processed locally with the released engine.
 

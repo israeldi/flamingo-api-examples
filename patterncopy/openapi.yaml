@@ -1,0 +1,218 @@
+openapi: 3.1.0
+info:
+  title: PatternCopy PDF
+  version: '1.0'
+  description: >
+    Inspect a supported layered PDF or add a visible buyer label to an
+    authorized copy. These are separate operations. Stamping retains supported
+    optional-content layers and page geometry. Check the exact delivered PDF in
+    the intended viewer before distributing it.
+servers:
+  - url: https://patterncopy-pdf.p.rapidapi.com
+    description: RapidAPI consumer gateway
+externalDocs:
+  description: Supported PDF profile and consumer workflow
+  url: https://flamingo-api-guides.flatemu1.chatgpt.site/layered-pdf-personalization/
+security:
+  - RapidApiKey: []
+paths:
+  /v1/inspect:
+    post:
+      operationId: inspectPatternPdf
+      summary: Inspect a source PDF before personalization
+      description: >
+        Upload one supported, unencrypted PDF of up to 20 MiB and 100 pages.
+        Inspect can consume allowance separately from stamping. The response
+        describes the selected source revision.
+      parameters:
+        - $ref: '#/components/parameters/RapidApiHost'
+      requestBody:
+        $ref: '#/components/requestBodies/SourcePdf'
+      responses:
+        '200':
+          description: Completed compatibility inspection.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inspection'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '413':
+          $ref: '#/components/responses/TooLarge'
+        '422':
+          $ref: '#/components/responses/Unsupported'
+        '429':
+          $ref: '#/components/responses/Throttled'
+        '503':
+          $ref: '#/components/responses/Busy'
+        default:
+          $ref: '#/components/responses/Failed'
+  /v1/stamp:
+    post:
+      operationId: stampPatternPdf
+      summary: Add a visible buyer or order label
+      description: >
+        Upload one supported, unencrypted PDF of up to 20 MiB and 100 pages.
+        Use a source you are authorized to personalize. The stamp must fit a
+        clear corner on every page. Review layer visibility, label placement
+        and print scale before delivery.
+      parameters:
+        - $ref: '#/components/parameters/RapidApiHost'
+        - name: X-PatternCopy-Options
+          in: header
+          required: true
+          description: Base64-encoded UTF-8 JSON for the stamp options. Supply explicit size, margin and position.
+          schema:
+            type: string
+            contentEncoding: base64
+            contentMediaType: application/json
+            contentSchema:
+              $ref: '#/components/schemas/StampOptions'
+      requestBody:
+        $ref: '#/components/requestBodies/SourcePdf'
+      responses:
+        '200':
+          description: Separate stamped PDF. Compare its exact bytes with the SHA-256 header before saving.
+          headers:
+            X-PatternCopy-SHA256:
+              required: true
+              description: Lowercase SHA-256 digest of the returned PDF bytes.
+              schema:
+                type: string
+                pattern: '^[a-f0-9]{64}$'
+            X-PatternCopy-Pages:
+              description: Page count of the output PDF. The first-party MCP client checks this header.
+              schema:
+                type: integer
+                minimum: 1
+                maximum: 100
+          content:
+            application/pdf:
+              schema:
+                maxLength: 25165824
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '413':
+          $ref: '#/components/responses/TooLarge'
+        '422':
+          $ref: '#/components/responses/Unsupported'
+        '429':
+          $ref: '#/components/responses/Throttled'
+        '503':
+          $ref: '#/components/responses/Busy'
+        default:
+          $ref: '#/components/responses/Failed'
+components:
+  securitySchemes:
+    RapidApiKey:
+      type: apiKey
+      in: header
+      name: X-RapidAPI-Key
+      description: Use a privately configured subscribed RapidAPI application key.
+  parameters:
+    RapidApiHost:
+      name: X-RapidAPI-Host
+      in: header
+      required: true
+      schema:
+        type: string
+        const: patterncopy-pdf.p.rapidapi.com
+  requestBodies:
+    SourcePdf:
+      required: true
+      description: Raw PDF bytes of at most 20 MiB.
+      content:
+        application/pdf:
+          schema:
+            maxLength: 20971520
+  responses:
+    Unauthorized:
+      description: Missing or invalid gateway authorization.
+    Forbidden:
+      description: Gateway access or subscription denied.
+    TooLarge:
+      description: Source or result exceeds a supported byte limit.
+    Unsupported:
+      description: Unsupported PDF profile, or a stamp that does not fit or cannot be applied.
+    Throttled:
+      description: Service admission or platform quota limit. Check any Retry-After header.
+    Busy:
+      description: Worker busy or unavailable. Check any Retry-After header.
+    Failed:
+      description: No usable result returned. Review the failure and allowance before making another request.
+  schemas:
+    StampOptions:
+      type: object
+      required: [text, font_size, margin, position]
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 160
+          description: One line of supported left-to-right glyphs that fits every page.
+        font_size:
+          type: number
+          minimum: 6
+          maximum: 14
+          description: Font size in points.
+        margin:
+          type: number
+          minimum: 6
+          maximum: 72
+          description: Margin in points.
+        position:
+          enum: [bottom-left, bottom-right, top-left, top-right]
+    Inspection:
+      type: object
+      required: [ok, operation, document]
+      properties:
+        ok:
+          const: true
+        operation:
+          const: inspect
+        document:
+          $ref: '#/components/schemas/Document'
+    Document:
+      type: object
+      required:
+        - pages
+        - input_bytes
+        - layers
+        - has_layers
+        - has_forms
+        - form_widgets
+        - annotations
+        - has_outlines
+        - encrypted
+      properties:
+        pages:
+          type: integer
+          minimum: 1
+          maximum: 100
+        input_bytes:
+          type: integer
+          minimum: 8
+          maximum: 20971520
+        layers:
+          type: integer
+          minimum: 0
+        has_layers:
+          type: boolean
+        has_forms:
+          type: boolean
+        form_widgets:
+          type: integer
+          minimum: 0
+        annotations:
+          type: integer
+          minimum: 0
+        has_outlines:
+          type: boolean
+        encrypted:
+          const: false
+        engine_version:
+          type: string
