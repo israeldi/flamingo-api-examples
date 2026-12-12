@@ -8,7 +8,7 @@ See the stamped copy and selectable S/M/L layers in the [88-second PatternCopy d
 
 ## Check the example output
 
-- [Read the first-party WooCommerce setup and staging checklist](https://israeldi.github.io/patterncopy-woocommerce/) for store requirements, authorized download checks, and print-scale verification.
+- [Read the first-party WooCommerce setup and staging checklist](https://israeldi.github.io/patterncopy-woocommerce/#rehearse-one-download) for store requirements, authorized download checks, and print-scale verification.
 - [Watch the stamp, layer toggles, and print checks in the PatternCopy demo](https://israeldi.github.io/products/patterncopy-demo/).
 - [Compare PDF layer visibility before and after stamping](https://israeldi.github.io/patterncopy/).
 
