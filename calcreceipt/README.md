@@ -8,6 +8,8 @@
 
 The creator supplies these standalone files for downloading, saving and running with the CalcReceipt API. This independent download is also available outside Agensi. The Agensi skill includes its own client for temporary execution by a capable connected agent; it does not install a local skill directory or include API access. Use this repository when you want independently supplied standalone files.
 
+[Trace the recorded CalcReceipt formula-cache results](https://israeldi.github.io/calcreceipt/) to see which values were stale or missing before recalculation. The saved example can be reviewed without an API key.
+
 ## Try the fictional sample in Postman (no Python setup)
 
 If you prefer an API client to a local Python installation, open the [public CalcReceipt collection](https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/collection/59374683-6bc11098-b4ba-4715-9ce8-ebbb89c86754?sideView=agentMode) and fork it into your own workspace, or choose **Import → paste URL** in your workspace and import this [CalcReceipt collection JSON](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/postman/calcreceipt.postman_collection.json). Download [the original sample.xlsx](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/calcreceipt/sample.xlsx) and select it under **Body → binary** on the single recalculation request. Review the [current CalcReceipt plan](https://rapidapi.com/IsraelDiego/api/calcreceipt/pricing) and configure your subscribed `rapidapi_key` as a local value only, leaving the shared value empty.
