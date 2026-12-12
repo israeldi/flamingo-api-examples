@@ -13,6 +13,12 @@ Preview supported ONIX book-feed updates before applying them to a WooCommerce c
 - [Guide hub](https://flamingo-api-guides.flatemu1.chatgpt.site/onix-to-woocommerce/)
 - [55-second recorded example and workflow diagram](https://www.youtube.com/watch?v=FAHl9yr5u_o)
 
+## Try the workflow with a fictional book
+
+- [Check the ONIX price, market, and availability before applying an import](https://israeldi.github.io/shelfrelay-onix/).
+- [See how to keep merchant-managed WooCommerce stock counts](https://israeldi.github.io/shelfrelay-woocommerce-stock/).
+- [Watch the one-book ShelfRelay preview and follow its checkpoints](https://israeldi.github.io/products/shelfrelay-onix-demo/).
+
 The versioned ZIP is 42,841 bytes. Its SHA-256 is:
 
 ```text
