@@ -1,0 +1,278 @@
+openapi: 3.1.0
+info:
+  title: ArchiveProof
+  version: 0.1.0
+  description: >
+    Validate an authorized PDF against an explicitly selected PDF/A profile, or compare
+    the rule-level findings for two PDFs. A successful receipt reports completed
+    validation and can contain a noncompliant result. Processing requires a subscribed
+    RapidAPI application key and can consume plan allowance.
+servers:
+  - url: https://archiveproof.p.rapidapi.com
+    description: RapidAPI consumer gateway
+externalDocs:
+  description: Full contract, data handling, examples, and retry guidance
+  url: https://github.com/israeldi/flamingo-api-examples/blob/main/archiveproof/CONTRACT.md
+security:
+  - RapidApiKey: []
+paths:
+  /v1/validate:
+    post:
+      operationId: validatePdf
+      summary: Validate a PDF against an explicit PDF/A profile
+      parameters:
+        - $ref: '#/components/parameters/RapidApiHost'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidateRequest'
+      responses:
+        '200':
+          description: Completed validation with one input-bound report.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidateReceipt'
+        default:
+          $ref: '#/components/responses/Unsuccessful'
+  /v1/compare:
+    post:
+      operationId: comparePdfs
+      summary: Compare rule findings for two PDFs under the same PDF/A profile
+      description: Both PDFs are validated in one request. Findings compare rules and failed-check counts.
+      parameters:
+        - $ref: '#/components/parameters/RapidApiHost'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompareRequest'
+      responses:
+        '200':
+          description: Completed validation of both inputs with rule-level comparison findings.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompareReceipt'
+        default:
+          $ref: '#/components/responses/Unsuccessful'
+components:
+  securitySchemes:
+    RapidApiKey:
+      type: apiKey
+      in: header
+      name: X-RapidAPI-Key
+      description: Keep the subscribed application key in your own private client configuration.
+  parameters:
+    RapidApiHost:
+      name: X-RapidAPI-Host
+      in: header
+      required: true
+      schema:
+        type: string
+        const: archiveproof.p.rapidapi.com
+  responses:
+    Unsuccessful:
+      description: >
+        Processing did not return a complete receipt. When available, the origin
+        returns a JSON error with a code and message. Gateway response bodies can
+        differ. Review the returned details, allowance, and any Retry-After header
+        before deciding whether to make another request.
+  schemas:
+    Profile:
+      type: string
+      description: Explicit PDF/A profile selected for the input or both comparison inputs.
+      enum: ['1b', '2b', '2u', '3b', '3u', '4']
+    PdfBase64:
+      type: string
+      contentEncoding: base64
+      contentMediaType: application/pdf
+      minLength: 4
+      maxLength: 5592408
+      description: Raw base64 for one nonempty PDF, up to 4 MiB after decoding. Send JSON up to 12 MiB.
+    ValidateRequest:
+      type: object
+      required: [profile, pdf_base64]
+      properties:
+        profile:
+          $ref: '#/components/schemas/Profile'
+        pdf_base64:
+          $ref: '#/components/schemas/PdfBase64'
+    CompareRequest:
+      type: object
+      required: [profile, before_base64, after_base64]
+      properties:
+        profile:
+          $ref: '#/components/schemas/Profile'
+        before_base64:
+          $ref: '#/components/schemas/PdfBase64'
+        after_base64:
+          $ref: '#/components/schemas/PdfBase64'
+    Sha256:
+      type: string
+      pattern: '^[0-9a-f]{64}$'
+    RawReport:
+      type: object
+      required: [format, bytes, sha256, base64]
+      properties:
+        format:
+          const: xml
+        bytes:
+          type: integer
+          minimum: 1
+          maximum: 2097152
+        sha256:
+          $ref: '#/components/schemas/Sha256'
+        base64:
+          type: string
+          contentEncoding: base64
+          contentMediaType: application/xml
+          minLength: 4
+          maxLength: 2796204
+          description: Exact original veraPDF XML. Decode it, then check its byte count and SHA-256.
+    FailedRule:
+      type: object
+      required: [specification, clause, test_number, failed_checks]
+      properties:
+        specification:
+          type: string
+        clause:
+          type: string
+        test_number:
+          type: string
+        failed_checks:
+          type: integer
+          minimum: 0
+    Document:
+      type: object
+      required: [input_sha256, input_bytes, status, compliant, counts, failed_rules, raw_report]
+      properties:
+        input_sha256:
+          $ref: '#/components/schemas/Sha256'
+        input_bytes:
+          type: integer
+          minimum: 1
+          maximum: 4194304
+        status:
+          enum: [compliant, noncompliant]
+        compliant:
+          type: boolean
+        counts:
+          type: object
+          description: Counts reported for passed and failed rules and checks.
+          additionalProperties:
+            type: integer
+            minimum: 0
+        failed_rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/FailedRule'
+        raw_report:
+          $ref: '#/components/schemas/RawReport'
+      if:
+        properties:
+          compliant:
+            const: true
+      then:
+        properties:
+          status:
+            const: compliant
+      else:
+        properties:
+          status:
+            const: noncompliant
+    Receipt:
+      type: object
+      required: [schema_version, operation, profile, engine, documents]
+      properties:
+        schema_version:
+          const: archiveproof.receipt.v1
+        operation:
+          enum: [validate, compare]
+        profile:
+          $ref: '#/components/schemas/Profile'
+        engine:
+          type: object
+          required: [name, version, component_versions]
+          properties:
+            name:
+              const: veraPDF
+            version:
+              type: string
+            component_versions:
+              type: object
+              additionalProperties:
+                type: string
+        documents:
+          type: object
+    ValidateReceipt:
+      allOf:
+        - $ref: '#/components/schemas/Receipt'
+        - properties:
+            operation:
+              const: validate
+            documents:
+              required: [input]
+              properties:
+                input:
+                  $ref: '#/components/schemas/Document'
+              additionalProperties: false
+    CompareReceipt:
+      allOf:
+        - $ref: '#/components/schemas/Receipt'
+        - required: [comparison]
+          properties:
+            operation:
+              const: compare
+            documents:
+              required: [before, after]
+              properties:
+                before:
+                  $ref: '#/components/schemas/Document'
+                after:
+                  $ref: '#/components/schemas/Document'
+              additionalProperties: false
+            comparison:
+              $ref: '#/components/schemas/Comparison'
+    Comparison:
+      type: object
+      required: [before_input_sha256, after_input_sha256, rule_changes, added_rules, resolved_rules, persistent_rules]
+      properties:
+        before_input_sha256:
+          $ref: '#/components/schemas/Sha256'
+        after_input_sha256:
+          $ref: '#/components/schemas/Sha256'
+        rule_changes:
+          type: array
+          items:
+            type: object
+            required: [specification, clause, test_number, before_failed_checks, after_failed_checks, delta_failed_checks, change]
+            properties:
+              specification:
+                type: string
+              clause:
+                type: string
+              test_number:
+                type: string
+              before_failed_checks:
+                type: integer
+                minimum: 0
+              after_failed_checks:
+                type: integer
+                minimum: 0
+              delta_failed_checks:
+                type: integer
+              change:
+                type: string
+        added_rules:
+          type: integer
+          minimum: 0
+        resolved_rules:
+          type: integer
+          minimum: 0
+        persistent_rules:
+          type: integer
+          minimum: 0

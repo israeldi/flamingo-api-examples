@@ -8,6 +8,8 @@ Check authorized PDF bytes against an explicit PDF/A profile, or compare rule-le
 
 [Compare the saved ArchiveProof PDF/A receipt and rule evidence](https://israeldi.github.io/archiveproof/) to trace the PDF/A-2b metadata failure in the fictional before-and-after documents. The saved example can be reviewed without an API key.
 
+Import the [ArchiveProof OpenAPI description](openapi.yaml) to inspect the request fields and receipt schemas for single-PDF validation and before/after comparison. The description uses the public RapidAPI consumer gateway. The [full contract](CONTRACT.md) explains how to interpret the results.
+
 ## Try the fictional comparison in Postman (no Python setup)
 
 Open the [public ArchiveProof collection](https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/collection/74c66hf/archiveproof-fictional-pdf-a-comparison?sideView=agentMode) and fork it into your own workspace, or choose **Import → paste URL** in your workspace and import this [ArchiveProof collection JSON](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/postman/archiveproof.postman_collection.json). Its single comparison request embeds the original fictional before/after PDFs in a raw JSON body and selects PDF/A-2b. No local file picker is required. Review the [current ArchiveProof listing and plan](https://rapidapi.com/IsraelDiego/api/archiveproof) and configure your subscribed `rapidapi_key` as a local value only, leaving the shared value empty.
