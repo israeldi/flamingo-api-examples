@@ -250,7 +250,7 @@
         },
         {
           "type": "OpenAPI",
-          "url": "https://shelfrelay.flamingoapis.synology.me:8443/openapi.json"
+          "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/f997bc1a4fdcb84e9cdfd21a8f4e2da707b40fac/shelfrelay/openapi.json"
         },
         {
           "type": "PrivacyPolicy",
