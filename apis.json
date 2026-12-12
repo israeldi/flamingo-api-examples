@@ -33,6 +33,10 @@
           "url": "https://github.com/israeldi/flamingo-api-examples/blob/main/access_extract.py"
         },
         {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/8b79ac1701b77af99efaa0f4cd149c4728a6626f/access-export-formats/openapi.yaml"
+        },
+        {
           "type": "PostmanCollection",
           "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/postman/access-file-extractor.postman_collection.json"
         },
@@ -156,6 +160,10 @@
           "name": "88-second layered PDF buyer-stamp demonstration",
           "type": "Documentation",
           "url": "https://www.youtube.com/watch?v=d_EdOoZVCAw"
+        },
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/5d0ec9e38b75cc028f020f07cf9d6f9b6654693b/patterncopy/openapi.yaml"
         },
         {
           "type": "PostmanCollection",
