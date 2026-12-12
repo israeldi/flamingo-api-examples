@@ -3,7 +3,7 @@
   "description": "An independent developer API portfolio by Israel Diego, published as IsraelDiego on RapidAPI. Six APIs with public workflow guides, Python examples and free WooCommerce connectors. Subscriptions and authenticated processing use RapidAPI.",
   "url": "https://israeldi.github.io/apis.json",
   "created": "2026-10-31",
-  "modified": "2026-12-11",
+  "modified": "2026-12-12",
   "specificationVersion": "0.25",
   "type": "Index",
   "apis": [
@@ -114,6 +114,12 @@
           "type": "Examples",
           "name": "First-party worked example",
           "url": "https://israeldi.github.io/creativepack/"
+        },
+        {
+          "type": "Examples",
+          "url": "https://israeldi.github.io/products/creativepack-zip-preflight/",
+          "name": "Watch CreativePack Inspect an HTML5 Ad ZIP Before Optimization",
+          "mediaType": "text/html"
         }
       ],
       "aid": "israeldi.github.io:creativepack"
@@ -175,6 +181,12 @@
           "type": "PrivacyPolicy",
           "name": "PatternCopy service data practices",
           "url": "https://flamingoapis.synology.me:8443/privacy"
+        },
+        {
+          "type": "Examples",
+          "url": "https://israeldi.github.io/products/patterncopy-demo/",
+          "name": "Watch PatternCopy Watermark a Layered PDF",
+          "mediaType": "text/html"
         }
       ],
       "aid": "israeldi.github.io:patterncopy-pdf"
@@ -236,6 +248,12 @@
           "type": "PrivacyPolicy",
           "name": "ShelfRelay service data practices",
           "url": "https://shelfrelay.flamingoapis.synology.me:8443/privacy"
+        },
+        {
+          "type": "Examples",
+          "url": "https://israeldi.github.io/products/shelfrelay-onix-demo/",
+          "name": "Watch a ShelfRelay ONIX Preview for WooCommerce",
+          "mediaType": "text/html"
         }
       ],
       "aid": "israeldi.github.io:shelfrelay-onix"
@@ -287,6 +305,12 @@
           "type": "Examples",
           "name": "First-party worked example",
           "url": "https://israeldi.github.io/calcreceipt/"
+        },
+        {
+          "type": "Examples",
+          "url": "https://israeldi.github.io/products/calcreceipt-demo/",
+          "name": "Watch CalcReceipt Trace a Stale Excel Formula Result",
+          "mediaType": "text/html"
         }
       ],
       "aid": "israeldi.github.io:calcreceipt"
@@ -326,6 +350,10 @@
           "url": "https://github.com/israeldi/flamingo-api-examples/blob/main/archiveproof/CONTRACT.md"
         },
         {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/114114af46459fcfcafd145576d0d7c06eb7b1be/archiveproof/openapi.yaml"
+        },
+        {
           "type": "PostmanCollection",
           "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/postman/archiveproof.postman_collection.json"
         },
@@ -338,6 +366,12 @@
           "type": "Examples",
           "name": "First-party worked example",
           "url": "https://israeldi.github.io/archiveproof/"
+        },
+        {
+          "type": "Examples",
+          "url": "https://israeldi.github.io/products/archiveproof-demo/",
+          "name": "Watch a PDF/A Metadata Failure with ArchiveProof",
+          "mediaType": "text/html"
         }
       ],
       "aid": "israeldi.github.io:archiveproof"
