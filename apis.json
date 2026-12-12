@@ -124,6 +124,11 @@
           "url": "https://israeldi.github.io/products/creativepack-zip-preflight/",
           "name": "Watch CreativePack Inspect an HTML5 Ad ZIP Before Optimization",
           "mediaType": "text/html"
+        },
+        {
+          "type": "Examples",
+          "name": "Replay the CreativePack ZIP and SHA-256 checks without an API key",
+          "url": "https://github.com/israeldi/flamingo-api-examples/tree/main/postman/verify-receipts#creativepack-zip-replay"
         }
       ],
       "aid": "israeldi.github.io:creativepack"
@@ -195,6 +200,11 @@
           "url": "https://israeldi.github.io/products/patterncopy-demo/",
           "name": "Watch PatternCopy Watermark a Layered PDF",
           "mediaType": "text/html"
+        },
+        {
+          "type": "GettingStarted",
+          "name": "Set up and verify a PatternCopy download in WooCommerce",
+          "url": "https://israeldi.github.io/patterncopy-woocommerce/"
         }
       ],
       "aid": "israeldi.github.io:patterncopy-pdf"

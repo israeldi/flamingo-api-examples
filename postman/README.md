@@ -4,7 +4,7 @@ Six independent collections help a developer make one deliberate processing requ
 
 Use the [file upload troubleshooting guide](https://israeldi.github.io/flamingo-postman-request-bodies/) to compare binary and JSON request bodies before sending a subscribed request. It includes a local test that needs no API key.
 
-[Replay the CalcReceipt and ArchiveProof responses locally](verify-receipts/) to see what their published Postman tests check and verify the decoded downloads with SHA-256. No key or plan allowance is needed for the replay.
+[Replay the CreativePack, CalcReceipt, and ArchiveProof responses locally](verify-receipts/) to see what their published Postman tests check and verify the decoded downloads with SHA-256. No key or plan allowance is needed for the replay.
 
 | Collection | First-use workflow | Request body |
 | --- | --- | --- |

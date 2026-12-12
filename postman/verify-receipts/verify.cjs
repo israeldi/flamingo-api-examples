@@ -73,13 +73,19 @@ async function checkFixture(fixture) {
   const [request] = definition.item;
   const target = new URL(request.request.url);
   assert.equal(target.origin, `https://${fixture.api}.p.rapidapi.com`);
+  if (fixture.requestBody) {
+    assert.equal(request.request.body.mode, 'raw');
+    request.request.body.raw = JSON.stringify(fixture.requestBody);
+  }
   const expectedBody = fixture.inputFile ? read(fixture.inputFile) : Buffer.from(request.request.body.raw, 'utf8');
   const expectedType = request.request.header.find(header => header.key === 'Content-Type').value;
   const boundSourceArtifacts = fixture.sources(expectedBody).map(verifyArtifact);
+  const expectedAssertions = fixture.assertions ?? ['HTTP 200 with JSON', 'Expected fixture result and output byte lengths'];
+  const outcomes = fixture.outcomes ?? [[true, true], [true, false], [true, true]];
   const scenarios = [
-    ['recorded result', fixture.response, [true, true]],
-    ['changed finding', fixture.changedFinding, [true, false]],
-    ['changed bytes at the same length', fixture.changedBytes, [true, true]],
+    ['recorded result', fixture.response, outcomes[0]],
+    ['changed finding', fixture.changedFinding, outcomes[1]],
+    ['changed bytes at the same length', fixture.changedBytes, outcomes[2]],
   ];
   const cases = [];
   for (const [name, body, expected] of scenarios) {
@@ -106,7 +112,7 @@ async function checkFixture(fixture) {
       assert.equal(received.headers['x-rapidapi-host'], undefined);
       assert.equal(received.headers.authorization, undefined);
       assert.deepEqual(received.body, expectedBody);
-      assert.deepEqual(tests.map(test => test.name), ['HTTP 200 with JSON', 'Expected fixture result and output byte lengths']);
+      assert.deepEqual(tests.map(test => test.name), expectedAssertions);
       assert.deepEqual(tests.map(test => test.passed), expected);
       cases.push({ name, tests });
     } finally {
@@ -137,6 +143,17 @@ async function main() {
   const archive = readJSON('archiveproof/demo/receipt.json');
   const archiveChanged = structuredClone(archive);
   archiveChanged.documents.before.raw_report.base64 = changeByte(archive.documents.before.raw_report.base64);
+  const creativepackDirectory = 'postman/verify-receipts/fixtures/creativepack';
+  const creativepackInput = `${creativepackDirectory}/sample-creative.zip`;
+  const creativepackOutput = `${creativepackDirectory}/optimized-example.zip`;
+  const creativepackResponsePath = `${creativepackDirectory}/optimize-response.json`;
+  const creativepackResponseBytes = read(creativepackResponsePath);
+  const creativepackProvenance = readJSON(`${creativepackDirectory}/provenance.json`);
+  assert.equal(sha256(creativepackResponseBytes), creativepackProvenance.response_sha256);
+  const creativepack = JSON.parse(creativepackResponseBytes);
+  assert.equal(creativepack.report.input_sha256, creativepackProvenance.sample_sha256);
+  assert.equal(creativepack.report.output_sha256, creativepackProvenance.output_sha256);
+
   const fixtures = [
     {
       api: 'calcreceipt', inputFile: 'calcreceipt/sample.xlsx',
@@ -167,6 +184,24 @@ async function main() {
         return { file: `archiveproof/demo/${name}-verapdf.xml`, base64: report.base64,
           expectedBytes: report.bytes, expectedSha: report.sha256 };
       }),
+    },
+    {
+      api: 'creativepack',
+      collectionSha: '40855dc0f8b5afb198ff0403a7637dafa169266448ada0b6aaaceb4f1ef968cb',
+      requestBody: {
+        archive_base64: read(creativepackInput).toString('base64'),
+        budget_bytes: creativepackProvenance.request_budget_bytes,
+        mode: creativepackProvenance.request_mode,
+      },
+      assertions: ['HTTP 200 with JSON', 'Archive and budget report agree', 'Decoded archive SHA-256 matches the report'],
+      outcomes: [[true, true, true], [true, false, true], [true, true, false]],
+      response: creativepack,
+      changedFinding: { ...creativepack, report: { ...creativepack.report, status: 'over_budget' } },
+      changedBytes: { ...creativepack, archive_base64: changeByte(creativepack.archive_base64) },
+      sources: body => [{ file: creativepackInput, base64: JSON.parse(body).archive_base64,
+        expectedBytes: creativepack.report.input_bytes, expectedSha: creativepack.report.input_sha256 }],
+      artifacts: body => [{ file: creativepackOutput, base64: body.archive_base64,
+        expectedBytes: body.report.output_bytes, expectedSha: body.report.output_sha256 }],
     },
   ];
   const results = [];

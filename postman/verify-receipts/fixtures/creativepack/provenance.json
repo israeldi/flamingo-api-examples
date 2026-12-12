@@ -1,0 +1,13 @@
+{
+  "source": "https://creativepack.flamingoapis.synology.me:8443/openapi.json",
+  "retrieved_at_utc": "2026-10-31T21:11:25.262277+00:00",
+  "openapi_sha256": "7b297a7074aabbfb901ede9bb196551a40ab74cfc59c5acda04451b3bd75fcd6",
+  "scope": "Owned fictional sample and example response from the public CreativePack OpenAPI; no authenticated processing call",
+  "request_budget_bytes": 4096,
+  "request_mode": "lossless",
+  "sample_sha256": "90ac2287e93e621bc0e62405703b1ddc8640170f38c8e824a8d0a3f7ea0cc211",
+  "source_repository": "https://github.com/israeldi/creativepack-optimize-action",
+  "source_commit": "dcf9092247884d365073bdbd7018b5d882dfbec9",
+  "response_sha256": "a0d35cd4d57b336d1ea3a229c18c01a99c7e72249679658162fb5ecce2e06d50",
+  "output_sha256": "e0a8bc33e56131b903d5c37a5f23912ebc674f093af9de4534562d7186759ebf"
+}

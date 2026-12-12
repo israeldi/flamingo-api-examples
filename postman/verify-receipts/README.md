@@ -1,6 +1,6 @@
-# Verify CalcReceipt and ArchiveProof responses in Postman Runtime
+# Verify CreativePack, CalcReceipt, and ArchiveProof responses in Postman Runtime
 
-Use the published synthetic workbook and PDF/A examples to see what the two Postman collections check. This replay runs the exact published response scripts against recorded results served on `127.0.0.1`. It needs no RapidAPI key and makes no live API requests.
+See how the official Postman response checks handle a CreativePack ZIP, a recalculated workbook, and a PDF/A comparison. The replay runs the published scripts against synthetic example responses served on `127.0.0.1`. It needs no RapidAPI key and makes no live API requests.
 
 ## Run the replay
 
@@ -12,7 +12,17 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm test
 ```
 
-The first command installs the pinned packages. The replay itself runs on loopback with redirects, cookies and environment proxies disabled. It reads three existing published artifacts and prints JSON without writing any output files. The tested versions are Node.js 24.22.3, Postman Runtime 7.56.3 and Postman Collection SDK 5.3.1.
+The first command installs the pinned packages. The replay itself runs on loopback with redirects, cookies and environment proxies disabled. It checks four output artifacts and prints JSON without writing any output files. The tested versions are Node.js 24.22.3, Postman Runtime 7.56.3 and Postman Collection SDK 5.3.1.
+
+## CreativePack ZIP replay
+
+The [pinned CreativePack Action fixtures](https://github.com/israeldi/creativepack-optimize-action/tree/dcf9092247884d365073bdbd7018b5d882dfbec9/tests/fixtures) contain the fictional 1,481-byte input ZIP and its published optimization response. In lossless mode, the 457-byte result fits a 4,096-byte budget. The replay uses this small input in place of the larger ZIP embedded in the public Postman collection and runs the original response script unchanged.
+
+- The published result passes the response, byte accounting, and SHA-256 checks.
+- Changing only the status to `over_budget` fails the budget assertion. The byte digests still match.
+- Changing one returned byte with the same length leaves the budget assertion passing. The collection’s SHA-256 assertion and the independent digest check both catch the change.
+
+The [fixture provenance](fixtures/creativepack/provenance.json) records the original public source and exact digests. The [CreativePack preflight guide](https://israeldi.github.io/creativepack/) explains how to review the returned report and decide what to deliver.
 
 ## Read the results
 
@@ -22,7 +32,7 @@ The first command installs the pinned packages. The replay itself runs on loopba
 | Changed finding | HTTP 200 still passes. The fixture-result assertion fails when CalcReceipt's changed-cache count or ArchiveProof's added rule count changes. | This scenario changes the report finding only. |
 | Same-length changed bytes | Both assertions still pass because the decoded byte count is unchanged. | The independently computed SHA-256 rejects the altered workbook or XML report. |
 
-All six local responses return HTTP 200. An exit code of zero means the assertions and checksum results matched the expected outcomes, including the intentional failures above. The replay also binds the requests to the published synthetic input workbook and PDFs using their receipt hashes. Use the subscribed clients for live recalculation and PDF/A validation.
+All nine local responses return HTTP 200. The table above describes the workbook and PDF/A samples. An exit code of zero means the assertions and checksum results matched the expected outcomes, including the intentional failures above. The replay also binds the requests to the published synthetic input workbook and PDFs using their receipt hashes. Use the subscribed clients for live recalculation and PDF/A validation. The CreativePack replay independently checks the decoded ZIP against the pinned published example.
 
 For your own authorized file, use the [CalcReceipt Python client](../../calcreceipt/) or [ArchiveProof Python client](../../archiveproof/) to verify the delivered artifacts. Review the returned workbook findings or PDF/A rule results before using the output. The collection assertions in this lab expect the exact published demonstration.
 
