@@ -86,7 +86,7 @@
         },
         {
           "type": "OpenAPI",
-          "url": "https://creativepack.flamingoapis.synology.me:8443/openapi.json"
+          "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/6545dd459970359ad0d1078cbca6e7eb09a388a8/creativepack/openapi.json"
         },
         {
           "type": "PostmanCollection",
