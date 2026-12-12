@@ -2,7 +2,7 @@
 
 Add a visible buyer/order stamp to a supported PDF after WooCommerce authorizes its download. The connector returns a separate personalized copy and keeps supported size layers and original page geometry. It requires a subscribed [PatternCopy PDF RapidAPI app](https://rapidapi.com/IsraelDiego/api/patterncopy-pdf); the connector itself is free.
 
-[Download connector 0.1.1](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/integrations/patterncopy-woocommerce/downloads/patterncopy-pdf-0.1.1.zip) · [Browse GPL source](patterncopy-pdf/) · [Layered PDF guide](https://flamingo-api-guides.flatemu1.chatgpt.site/layered-pdf-personalization/) · [Try the Python example](../../patterncopy_stamp.py) · [OpenAPI description](../../patterncopy/openapi.yaml)
+[Download connector 0.1.1](https://github.com/israeldi/flamingo-api-examples/releases/download/patterncopy-woocommerce-v0.1.1/patterncopy-pdf-0.1.1.zip) · [SHA-256 checksum](https://github.com/israeldi/flamingo-api-examples/releases/download/patterncopy-woocommerce-v0.1.1/SHA256SUMS.txt) · [Release notes](https://github.com/israeldi/flamingo-api-examples/releases/tag/patterncopy-woocommerce-v0.1.1) · [Browse GPL source](patterncopy-pdf/) · [Layered PDF guide](https://flamingo-api-guides.flatemu1.chatgpt.site/layered-pdf-personalization/) · [Try the Python example](../../patterncopy_stamp.py) · [OpenAPI description](../../patterncopy/openapi.yaml)
 
 See the stamped copy and selectable S/M/L layers in the [88-second PatternCopy demo](https://www.youtube.com/watch?v=d_EdOoZVCAw). The artwork and buyer details are fictional; the PDF output was processed locally with the released engine.
 
@@ -27,7 +27,13 @@ Visible personalization is editable traceability, not DRM. Check your own PDF's 
 
 ## Install and make a staging trial
 
-1. Download the [installable ZIP](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/integrations/patterncopy-woocommerce/downloads/patterncopy-pdf-0.1.1.zip). In WordPress choose **Plugins → Add New → Upload Plugin**, upload it and activate it with WooCommerce active. Upload this ZIP rather than the entire examples repository.
+1. Download the [0.1.1 plugin ZIP](https://github.com/israeldi/flamingo-api-examples/releases/download/patterncopy-woocommerce-v0.1.1/patterncopy-pdf-0.1.1.zip) and [SHA256SUMS.txt](https://github.com/israeldi/flamingo-api-examples/releases/download/patterncopy-woocommerce-v0.1.1/SHA256SUMS.txt) into the same folder. From that folder, verify the download:
+
+   ```sh
+   shasum -a 256 -c SHA256SUMS.txt
+   ```
+
+   In your staging store, choose **Plugins → Add New → Upload Plugin**, upload the verified plugin ZIP and activate it with WooCommerce active.
 2. Subscribe to the API plan appropriate for your trial. In **WooCommerce → PatternCopy PDF**, keep RapidAPI authentication selected and configure:
 
    | Setting | Value |
