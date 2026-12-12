@@ -2,6 +2,8 @@
 
 Six independent collections help a developer make one deliberate processing request through the subscribed RapidAPI customer gateway.
 
+Use the [file upload troubleshooting guide](https://israeldi.github.io/flamingo-postman-request-bodies/) to compare binary and JSON request bodies before sending a subscribed request. It includes a local test that needs no API key.
+
 | Collection | First-use workflow | Request body |
 | --- | --- | --- |
 | [Access File Extractor](https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/collection/59374683-c2d7281c-feb9-4174-8f15-6eb363991901) · [Download JSON](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/postman/access-file-extractor.postman_collection.json) | Export a synthetic ACCDB to typed JSON and check its table manifest | Download the sample; select it under **Body → binary** |
