@@ -1,0 +1,175 @@
+openapi: 3.1.0
+info:
+  title: Access File Extractor
+  version: '1.0'
+  description: >
+    Export supported local tables from one authorized MDB or ACCDB database.
+    Choose a CSV ZIP with a table manifest or JSON with ordered, typed rows.
+    The service handles table data from a healthy snapshot. Forms, reports,
+    macros, saved-query execution and linked-data resolution are outside its scope.
+servers:
+  - url: https://access-file-extractor.p.rapidapi.com
+    description: RapidAPI consumer gateway
+externalDocs:
+  description: Supported databases and export workflow
+  url: https://flamingo-api-guides.flatemu1.chatgpt.site/access-to-csv-json/
+security:
+  - RapidApiKey: []
+paths:
+  /v1/extract:
+    post:
+      operationId: extractAccessTables
+      summary: Export one Access snapshot to CSV ZIP or typed JSON
+      description: >
+        Send raw database bytes from a nonempty file up to 40 MiB. The
+        serialized result is limited to 32 MiB. Processing uses your RapidAPI
+        allowance, including some rejected requests. Review any failure before
+        deciding whether to make another request.
+      parameters:
+        - name: format
+          in: query
+          required: true
+          description: Choose CSV ZIP or typed JSON.
+          schema:
+            type: string
+            enum: [csv, json]
+        - name: X-RapidAPI-Host
+          in: header
+          required: true
+          schema:
+            type: string
+            const: access-file-extractor.p.rapidapi.com
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              maxLength: 41943040
+      responses:
+        '200':
+          description: >
+            Complete export. The csv format returns a ZIP containing manifest.json
+            and its numbered CSV members. The json format returns a manifest beside
+            the ordered row arrays. Validate table identities, column order and
+            counts against the manifest before importing.
+          content:
+            application/zip:
+              schema:
+                maxLength: 33554432
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TypedExport'
+              examples:
+                fictionalInventory:
+                  summary: Offline example of an export with null and empty text
+                  externalValue: https://raw.githubusercontent.com/israeldi/flamingo-api-examples/1de73a725fcb6aaf3d85152c3149ebaf97f15ac4/access-export-formats/synthetic-typed-export.json
+        '401':
+          description: Missing or invalid gateway authorization.
+        '403':
+          description: Gateway access or subscription denied.
+        '413':
+          description: Input or serialized output exceeds a supported size limit.
+        '422':
+          description: Unsupported or unreadable Access snapshot.
+        '429':
+          description: Service admission or platform quota limit.
+        '503':
+          description: Extraction worker busy or unavailable.
+        default:
+          description: No usable export returned. Gateway and service errors can have different response bodies.
+components:
+  securitySchemes:
+    RapidApiKey:
+      type: apiKey
+      in: header
+      name: X-RapidAPI-Key
+      description: Use a privately configured subscribed RapidAPI application key.
+  schemas:
+    TableId:
+      type: [string, number]
+    Column:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+    TableManifestEntry:
+      type: object
+      required: [id, name, rows, columns]
+      properties:
+        id:
+          $ref: '#/components/schemas/TableId'
+        name:
+          type: string
+        rows:
+          type: integer
+          minimum: 0
+          maximum: 250000
+        columns:
+          type: array
+          items:
+            $ref: '#/components/schemas/Column'
+    Manifest:
+      type: object
+      required: [schema_version, format, complete, total_rows, tables]
+      properties:
+        schema_version:
+          const: '1.0'
+        format:
+          enum: [csv, json]
+        complete:
+          const: true
+        total_rows:
+          type: integer
+          minimum: 0
+          maximum: 250000
+        tables:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/TableManifestEntry'
+    CsvManifest:
+      description: Structure of manifest.json inside the CSV ZIP.
+      allOf:
+        - $ref: '#/components/schemas/Manifest'
+        - properties:
+            format:
+              const: csv
+            tables:
+              items:
+                required: [csv_member]
+                properties:
+                  csv_member:
+                    type: string
+                    pattern: '^tables/[0-9]+\.csv$'
+    TableRows:
+      type: object
+      required: [id, name, rows]
+      properties:
+        id:
+          $ref: '#/components/schemas/TableId'
+        name:
+          type: string
+        rows:
+          type: array
+          maxItems: 250000
+          items:
+            type: array
+            description: >
+              Values follow manifest column order. Exact decimal, currency and
+              large integer values use strings. Null and empty strings remain distinct.
+    TypedExport:
+      type: object
+      required: [manifest, tables]
+      properties:
+        manifest:
+          allOf:
+            - $ref: '#/components/schemas/Manifest'
+            - properties:
+                format:
+                  const: json
+        tables:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/TableRows'
