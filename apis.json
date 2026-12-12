@@ -163,7 +163,7 @@
         },
         {
           "type": "OpenAPI",
-          "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/5d0ec9e38b75cc028f020f07cf9d6f9b6654693b/patterncopy/openapi.yaml"
+          "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/dbb3b79adc00e37268a97c7ff737b048f019851d/patterncopy/openapi.yaml"
         },
         {
           "type": "PostmanCollection",
