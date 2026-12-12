@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 3644,
-    "sha256": "6ff6514de2331bc637e5b80ac9cfb39dbab1bd2c378ec12c453979742ed3fa18"
+    "bytes": 4272,
+    "sha256": "09486328643a4074f6bdffd70f772aba4fd5fee9a72da83c502685474652934e"
   },
   "proof-current.json": {
     "bytes": 116,
@@ -26,5 +26,9 @@
   "verification.json": {
     "bytes": 2074,
     "sha256": "be858307dcb4d266074c081e94fe168a855e46fe3272a92a503eaef4acd77b5d"
+  },
+  "downloads/localereceipt-demo.zip": {
+    "bytes": 7647,
+    "sha256": "0c28847f07255a99ad0abd5075050023db9ced8644c9025443cfafcf342cd598"
   }
 }

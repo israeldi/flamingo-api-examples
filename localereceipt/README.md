@@ -14,9 +14,11 @@ Follow the [LocaleReceipt JSON review guide](https://israeldi.github.io/localere
 
 ## Complete original demonstration
 
+[Download the fictional example ZIP](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/localereceipt/downloads/localereceipt-demo.zip). Extract it and open `review.html` in your browser to try the search and filters. The ZIP includes all three original inputs, the recorded HTML and JSON results, the verification record and a member checksum file. Run `shasum -a 256 -c SHA256SUMS.txt` in the extracted folder to verify the files.
+
 Inputs: [previous source](proof-previous.json), [current source](proof-current.json), [French translation](proof-fr.json).
 
-Outputs: [complete receipt](receipt.json), [complete offline HTML report](review.html), [verification record](verification.json) and [checksums](checksums.json). Download the HTML file and open it in a browser to use its local filters. Its screenshots and complete receipt are also shown on the product listing.
+Outputs: [complete receipt](receipt.json), [complete offline HTML report](review.html), [verification record](verification.json) and [checksums](checksums.json). The ZIP and the individual files contain the same recorded artifacts. The product listing also shows screenshots and the complete receipt.
 
 | Key | Previous source | Current source | Current translation | Review reason |
 | --- | --- | --- | --- | --- |
