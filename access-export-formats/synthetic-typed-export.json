@@ -1,0 +1,67 @@
+{
+  "manifest": {
+    "schema_version": "1.0",
+    "format": "json",
+    "complete": true,
+    "total_rows": 3,
+    "tables": [
+      {
+        "id": "0",
+        "name": "Part Log, North",
+        "rows": 3,
+        "columns": [
+          {
+            "name": "PartCode"
+          },
+          {
+            "name": "UnitPrice"
+          },
+          {
+            "name": "Note"
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "name": "Retired Parts",
+        "rows": 0,
+        "columns": [
+          {
+            "name": "PartCode"
+          },
+          {
+            "name": "RetiredOn"
+          }
+        ]
+      }
+    ]
+  },
+  "tables": [
+    {
+      "id": "0",
+      "name": "Part Log, North",
+      "rows": [
+        [
+          "0007",
+          "12.3400",
+          null
+        ],
+        [
+          "0091",
+          "0.0100",
+          ""
+        ],
+        [
+          "0103",
+          "3.2000",
+          "Check, then mark \"ready\"\nRack B"
+        ]
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Retired Parts",
+      "rows": []
+    }
+  ]
+}
