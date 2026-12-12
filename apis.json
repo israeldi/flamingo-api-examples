@@ -293,6 +293,10 @@
           "url": "https://github.com/israeldi/flamingo-api-examples/blob/main/calcreceipt/CONTRACT.md"
         },
         {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/7bfd666d966bd11b2c3f5ca4a47ee666cf588ac4/calcreceipt/openapi.yaml"
+        },
+        {
           "type": "PostmanCollection",
           "url": "https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/postman/calcreceipt.postman_collection.json"
         },
