@@ -1,0 +1,986 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CreativePack \u2014 HTML5 ad ZIP image optimizer",
+    "version": "0.1.0",
+    "description": "Optimize PNG/JPEG assets inside an existing ZIP while preserving paths and every nonimage file byte. One bounded package per request. lossless preserves decoded pixels; balanced may change colors. A byte-budget result does not establish ad-network approval or visual acceptance. Local processor limits:8MiB input ZIP,32MiB expanded,256members, oneprocessingjob at a time. No archive content is retained by the application; gateway data handling is separate."
+  },
+  "servers": [
+    {
+      "url": "https://creativepack.p.rapidapi.com",
+      "description": "RapidAPI consumer gateway. Subscribe to a plan and use your own X-RapidAPI-Key with X-RapidAPI-Host creativepack.p.rapidapi.com. This is not the provider origin."
+    }
+  ],
+  "paths": {
+    "/v1/optimize": {
+      "post": {
+        "operationId": "optimizeArchive",
+        "summary": "Optimize a supplied ZIP and return its selected bytes",
+        "description": "One bounded archive per request. Same member paths and non-image bytes retained. No scripts execute or external assets load. Image PNG/JPEG processing only; unsupported assets remain unchanged. Budget success is a ZIP byte count, not ad-network acceptance, initial-load weight, visual approval or runtime verification. Archive limits: 8 MiB compressed ZIP, 32 MiB total expanded content, 8 MiB per member, 256 entries, and 65,536 aggregate UTF-8 filename bytes. Paths, CRC, encryption, compression methods and image pixel limits are checked. Body arrival bound12seconds; worker hard deadline30seconds. Only one processing request at a time. No request-content logging or persistent storage in this service. Gateway and billing-provider data handling are separate.",
+        "security": [
+          {
+            "RapidAPIKey": [],
+            "RapidAPIHost": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              },
+              "example": {
+                "archive_base64": "UEsDBBQAAAAAAAAAX116P1/DkQAAAJEAAAAKAAAAaW5kZXguaHRtbDwhZG9jdHlwZSBodG1sPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+Q3JlYXRpdmVQYWNrIG93bmVkIGV4YW1wbGU8L3RpdGxlPjxpbWcgc3JjPSJhc3NldHMvc3dhdGNoLnBuZyIgYWx0PSJPcmlnaW5hbCBzeW50aGV0aWMgY29sb3Igc3dhdGNoIj5QSwMEFAAAAAAAAABfXcN6Is9UBAAAVAQAABEAAABhc3NldHMvc3dhdGNoLnBuZ4lQTkcNChoKAAAADUlIRFIAAAAQAAAAEAgGAAAAH/P/YQAABBtJREFUeAEBEATv+wEAAACAEQAIfxEACAARAAiBEQAIfxEACAARAAiBEQAIfxEACAARAAiBEQAIfxEACAARAAiBEQAIfxEACAARAAiBBAARCH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8EABEIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAQAEQiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBBAARCH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8EABEIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAQAEQiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBBAARCH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8EABEIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAQAEQiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBBAARCH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8EABEIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAQAEQiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBBAARCH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8EABEIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAQAEQiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBF21ftIZcbYgAAAAASUVORK5CYIJQSwECFAMUAAAAAAAAAF9dej9fw5EAAACRAAAACgAAAAAAAAAAAAAApIEAAAAAaW5kZXguaHRtbFBLAQIUAxQAAAAAAAAAX13DeiLPVAQAAFQEAAARAAAAAAAAAAAAAACkgbkAAABhc3NldHMvc3dhdGNoLnBuZ1BLBQYAAAAAAgACAHcAAAA8BQAAAAA=",
+                "budget_bytes": 4096,
+                "mode": "lossless"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Valid selected result, including over_budget when the requested target is unattainable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptimizeResponse"
+                },
+                "example": {
+                  "archive_base64": "UEsDBBQAAAAIAAAAX116P1/DdQAAAJEAAAAKAAAAaW5kZXguaHRtbCXMOw7CMAwA0KuY7NCVIc3CAeAKlmsSi/wUm5benkrdn56/LI1s7wzJSg6+sCFQwqFss/va+3p3wZtY5vAYjCYrv5A+0LbKC/APS8/sp1N4KRF00OxQj0An3dAo3XqNDjAf43NIlIoZdK+W2ISAWm4DTunCH1BLAwQUAAAACAAAAF9d2jo8lnAAAAByAAAAEQAAAGFzc2V0cy9zd2F0Y2gucG5n6wzwc+flkuJiYGDg9fRwCQLSAiDMwQYk5T//TwRSlp4ujiEVt96eVxQ6YMDDYlh67MGK+DnPnqc+5TQTjtzAf2/a1UWp83eViDmaPderlRde+j55swH35g+/mcVz47fc3nfuENAQBk9XP5d1TglNAFBLAQIUAxQAAAAIAAAAX116P1/DdQAAAJEAAAAKAAAAAAAAAAAAAACkgQAAAABpbmRleC5odG1sUEsBAhQDFAAAAAgAAABfXdo6PJZwAAAAcgAAABEAAAAAAAAAAAAAAKSBnQAAAGFzc2V0cy9zd2F0Y2gucG5nUEsFBgAAAAACAAIAdwAAADwBAAAAAA==",
+                  "report": {
+                    "schema_version": "1.0",
+                    "status": "within_budget",
+                    "requested_mode": "lossless",
+                    "budget_bytes": 4096,
+                    "input_bytes": 1481,
+                    "output_bytes": 457,
+                    "saved_bytes": 1024,
+                    "savings_percent": 69.142,
+                    "input_sha256": "90ac2287e93e621bc0e62405703b1ddc8640170f38c8e824a8d0a3f7ea0cc211",
+                    "output_sha256": "e0a8bc33e56131b903d5c37a5f23912ebc674f093af9de4534562d7186759ebf",
+                    "selection": "lossless",
+                    "input_expanded_bytes": 1253,
+                    "output_expanded_bytes": 259,
+                    "invariants": {
+                      "same_entry_paths": true,
+                      "non_image_bytes_unchanged": true,
+                      "image_dimensions_unchanged": true,
+                      "archive_not_larger": true
+                    },
+                    "files": [
+                      {
+                        "path": "index.html",
+                        "is_directory": false,
+                        "kind": "non_image",
+                        "input_bytes": 145,
+                        "output_bytes": 145,
+                        "saved_bytes": 0,
+                        "input_sha256": "45738285be7816862eb791d876ddff68fd7e930160a578382c58242bd69473e1",
+                        "output_sha256": "45738285be7816862eb791d876ddff68fd7e930160a578382c58242bd69473e1",
+                        "method": "copy_bytes",
+                        "warnings": [],
+                        "image": null
+                      },
+                      {
+                        "path": "assets/swatch.png",
+                        "is_directory": false,
+                        "kind": "image",
+                        "input_bytes": 1108,
+                        "output_bytes": 114,
+                        "saved_bytes": 994,
+                        "input_sha256": "d3854a84f6d7e3be8d75261388381b14fb0c191acd5372e7b2c1e7205d1b3291",
+                        "output_sha256": "779983b399edab8c6b5e0b8c3e0c0446f8479865e3b726a3cbfcdc8abd86c03f",
+                        "method": "png_idat_filter_optimize",
+                        "warnings": [],
+                        "image": {
+                          "kind": "image",
+                          "format": "PNG",
+                          "dimensions": [
+                            16,
+                            16
+                          ],
+                          "frames": 1,
+                          "method": "png_idat_filter_optimize",
+                          "status": "optimized",
+                          "warnings": [],
+                          "pixel_equal": true,
+                          "alpha_equal": true,
+                          "input_bytes": 1108,
+                          "output_bytes": 114
+                        }
+                      }
+                    ],
+                    "warnings": [],
+                    "limitations": [
+                      "The budget measures the complete ZIP file, not runtime network transfer, initial load, or ad-network approval.",
+                      "Code, fonts, vectors and unsupported image formats are preserved; their size may make a budget unattainable.",
+                      "No scripts are executed and no external assets are fetched. Functional behavior and visual acceptance are not established.",
+                      "Image dimensions and formats are retained. Balanced mode may change colors; lossless mode retains decoded pixel values.",
+                      "Repacked candidates discard opaque ZIP extras, comments and ownership metadata; original selection retains validated original bytes."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON, noncanonical base64, unsupported shape, budget/mode, framing or UTF-8.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, duplicate or invalid authentication headers.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "408": {
+            "description": "Request body arrival deadline exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "JSON body exceeds12MiB; decoded ZIP maximum8MiB.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Use one application/json Content-Type with UTF-8 and no content encoding.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "417": {
+            "description": "Expect:100-continue is unsupported; disable that header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ZIP or image validation refused the archive. No partial output is returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Local rolling-minute admission limit reached. Retry-After header gives seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Processing could not complete.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "One archive is processing or the service is restarting; retry shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Worker and codec process group killed at30-second deadline.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze": {
+      "post": {
+        "operationId": "analyzeArchive",
+        "summary": "Measure the actual optimization result without returning ZIP bytes",
+        "description": "One bounded archive per request. Same member paths and non-image bytes retained. No scripts execute or external assets load. Image PNG/JPEG processing only; unsupported assets remain unchanged. Budget success is a ZIP byte count, not ad-network acceptance, initial-load weight, visual approval or runtime verification. Archive limits: 8 MiB compressed ZIP, 32 MiB total expanded content, 8 MiB per member, 256 entries, and 65,536 aggregate UTF-8 filename bytes. Paths, CRC, encryption, compression methods and image pixel limits are checked. Body arrival bound12seconds; worker hard deadline30seconds. Only one processing request at a time. No request-content logging or persistent storage in this service. Gateway and billing-provider data handling are separate.",
+        "security": [
+          {
+            "RapidAPIKey": [],
+            "RapidAPIHost": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              },
+              "example": {
+                "archive_base64": "UEsDBBQAAAAAAAAAX116P1/DkQAAAJEAAAAKAAAAaW5kZXguaHRtbDwhZG9jdHlwZSBodG1sPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+Q3JlYXRpdmVQYWNrIG93bmVkIGV4YW1wbGU8L3RpdGxlPjxpbWcgc3JjPSJhc3NldHMvc3dhdGNoLnBuZyIgYWx0PSJPcmlnaW5hbCBzeW50aGV0aWMgY29sb3Igc3dhdGNoIj5QSwMEFAAAAAAAAABfXcN6Is9UBAAAVAQAABEAAABhc3NldHMvc3dhdGNoLnBuZ4lQTkcNChoKAAAADUlIRFIAAAAQAAAAEAgGAAAAH/P/YQAABBtJREFUeAEBEATv+wEAAACAEQAIfxEACAARAAiBEQAIfxEACAARAAiBEQAIfxEACAARAAiBEQAIfxEACAARAAiBEQAIfxEACAARAAiBBAARCH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8EABEIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAQAEQiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBBAARCH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8EABEIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAQAEQiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBBAARCH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8EABEIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAQAEQiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBBAARCH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8EABEIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAQAEQiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBBAARCH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8AAAgAAAAIgQAACH8EABEIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAAACIEAAAh/AAAIAAQAEQiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBAAAIfwAACAAAAAiBF21ftIZcbYgAAAAASUVORK5CYIJQSwECFAMUAAAAAAAAAF9dej9fw5EAAACRAAAACgAAAAAAAAAAAAAApIEAAAAAaW5kZXguaHRtbFBLAQIUAxQAAAAAAAAAX13DeiLPVAQAAFQEAAARAAAAAAAAAAAAAACkgbkAAABhc3NldHMvc3dhdGNoLnBuZ1BLBQYAAAAAAgACAHcAAAA8BQAAAAA=",
+                "budget_bytes": 4096,
+                "mode": "lossless"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Valid selected result, including over_budget when the requested target is unattainable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                },
+                "example": {
+                  "report": {
+                    "schema_version": "1.0",
+                    "status": "within_budget",
+                    "requested_mode": "lossless",
+                    "budget_bytes": 4096,
+                    "input_bytes": 1481,
+                    "output_bytes": 457,
+                    "saved_bytes": 1024,
+                    "savings_percent": 69.142,
+                    "input_sha256": "90ac2287e93e621bc0e62405703b1ddc8640170f38c8e824a8d0a3f7ea0cc211",
+                    "output_sha256": "e0a8bc33e56131b903d5c37a5f23912ebc674f093af9de4534562d7186759ebf",
+                    "selection": "lossless",
+                    "input_expanded_bytes": 1253,
+                    "output_expanded_bytes": 259,
+                    "invariants": {
+                      "same_entry_paths": true,
+                      "non_image_bytes_unchanged": true,
+                      "image_dimensions_unchanged": true,
+                      "archive_not_larger": true
+                    },
+                    "files": [
+                      {
+                        "path": "index.html",
+                        "is_directory": false,
+                        "kind": "non_image",
+                        "input_bytes": 145,
+                        "output_bytes": 145,
+                        "saved_bytes": 0,
+                        "input_sha256": "45738285be7816862eb791d876ddff68fd7e930160a578382c58242bd69473e1",
+                        "output_sha256": "45738285be7816862eb791d876ddff68fd7e930160a578382c58242bd69473e1",
+                        "method": "copy_bytes",
+                        "warnings": [],
+                        "image": null
+                      },
+                      {
+                        "path": "assets/swatch.png",
+                        "is_directory": false,
+                        "kind": "image",
+                        "input_bytes": 1108,
+                        "output_bytes": 114,
+                        "saved_bytes": 994,
+                        "input_sha256": "d3854a84f6d7e3be8d75261388381b14fb0c191acd5372e7b2c1e7205d1b3291",
+                        "output_sha256": "779983b399edab8c6b5e0b8c3e0c0446f8479865e3b726a3cbfcdc8abd86c03f",
+                        "method": "png_idat_filter_optimize",
+                        "warnings": [],
+                        "image": {
+                          "kind": "image",
+                          "format": "PNG",
+                          "dimensions": [
+                            16,
+                            16
+                          ],
+                          "frames": 1,
+                          "method": "png_idat_filter_optimize",
+                          "status": "optimized",
+                          "warnings": [],
+                          "pixel_equal": true,
+                          "alpha_equal": true,
+                          "input_bytes": 1108,
+                          "output_bytes": 114
+                        }
+                      }
+                    ],
+                    "warnings": [],
+                    "limitations": [
+                      "The budget measures the complete ZIP file, not runtime network transfer, initial load, or ad-network approval.",
+                      "Code, fonts, vectors and unsupported image formats are preserved; their size may make a budget unattainable.",
+                      "No scripts are executed and no external assets are fetched. Functional behavior and visual acceptance are not established.",
+                      "Image dimensions and formats are retained. Balanced mode may change colors; lossless mode retains decoded pixel values.",
+                      "Repacked candidates discard opaque ZIP extras, comments and ownership metadata; original selection retains validated original bytes."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON, noncanonical base64, unsupported shape, budget/mode, framing or UTF-8.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, duplicate or invalid authentication headers.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "408": {
+            "description": "Request body arrival deadline exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "JSON body exceeds12MiB; decoded ZIP maximum8MiB.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Use one application/json Content-Type with UTF-8 and no content encoding.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "417": {
+            "description": "Expect:100-continue is unsupported; disable that header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ZIP or image validation refused the archive. No partial output is returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Local rolling-minute admission limit reached. Retry-After header gives seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Processing could not complete.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "One archive is processing or the service is restarting; retry shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Worker and codec process group killed at30-second deadline.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "RapidAPIKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "description": "Your own RapidAPI application key for the subscribed plan. Keep it private."
+      },
+      "RapidAPIHost": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "description": "The exact consumer gateway hostname assigned to CreativePack in RapidAPI. No URL scheme or path."
+      }
+    },
+    "schemas": {
+      "Request": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "archive_base64",
+          "budget_bytes",
+          "mode"
+        ],
+        "properties": {
+          "archive_base64": {
+            "type": "string",
+            "format": "byte",
+            "minLength": 4,
+            "maxLength": 11184812,
+            "description": "Canonical RFC4648 standard base64, including required padding; no whitespace or data URL prefix. Decoded ZIP maximum8MiB. Combined ZIP member filenames must contain at most 65,536 UTF-8 bytes."
+          },
+          "budget_bytes": {
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 8388608,
+            "description": "Exact maximum complete ZIP bytes desired. A normal200 over_budget report means this target could not be met without violating preservation rules."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "lossless",
+              "balanced"
+            ],
+            "description": "lossless retains decoded pixel values. balanced may change RGB pixel values while retaining image dimensions/formats and transparency; inspect output before use."
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ImageWarning": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ImageInfo": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "Selected image result. Unsupported image formats can expose a smaller subset; optional codec diagnostics may be added. No functional or aesthetic approval is implied.",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "nullable": true
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "nullable": true
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 1,
+            "nullable": true
+          },
+          "method": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "unchanged",
+              "optimized"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/components/schemas/ImageWarning"
+                }
+              ]
+            }
+          },
+          "pixel_equal": {
+            "type": "boolean"
+          },
+          "alpha_equal": {
+            "type": "boolean"
+          },
+          "input_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "output_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "File": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "is_directory",
+          "kind",
+          "input_bytes",
+          "output_bytes",
+          "saved_bytes",
+          "input_sha256",
+          "output_sha256",
+          "method",
+          "warnings",
+          "image"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Exact original ZIP member path. Treat filenames as untrusted text."
+          },
+          "is_directory": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "non_image",
+              "directory"
+            ]
+          },
+          "input_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "output_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "saved_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "input_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "output_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "method": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "image": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Selected image result. Unsupported image formats can expose a smaller subset; optional codec diagnostics may be added. No functional or aesthetic approval is implied.",
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "format": {
+                "type": "string",
+                "nullable": true
+              },
+              "dimensions": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "nullable": true
+              },
+              "frames": {
+                "type": "integer",
+                "minimum": 1,
+                "nullable": true
+              },
+              "method": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "unchanged",
+                  "optimized"
+                ]
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ImageWarning"
+                    }
+                  ]
+                }
+              },
+              "pixel_equal": {
+                "type": "boolean"
+              },
+              "alpha_equal": {
+                "type": "boolean"
+              },
+              "input_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "output_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "nullable": true
+          }
+        }
+      },
+      "Report": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "status",
+          "requested_mode",
+          "budget_bytes",
+          "input_bytes",
+          "output_bytes",
+          "saved_bytes",
+          "savings_percent",
+          "input_sha256",
+          "output_sha256",
+          "selection",
+          "input_expanded_bytes",
+          "output_expanded_bytes",
+          "invariants",
+          "files",
+          "warnings",
+          "limitations"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "enum": [
+              "1.0"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "within_budget",
+              "over_budget"
+            ]
+          },
+          "requested_mode": {
+            "type": "string",
+            "enum": [
+              "lossless",
+              "balanced"
+            ]
+          },
+          "budget_bytes": {
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 8388608
+          },
+          "input_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "output_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "saved_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "savings_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "input_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "output_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "selection": {
+            "type": "string",
+            "enum": [
+              "original",
+              "archive_only",
+              "lossless",
+              "balanced"
+            ],
+            "description": "Smallest complete candidate actually selected; equal-size ties retain original. Report metrics and files describe this selected result only."
+          },
+          "input_expanded_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "output_expanded_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "invariants": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "same_entry_paths",
+              "non_image_bytes_unchanged",
+              "image_dimensions_unchanged",
+              "archive_not_larger"
+            ],
+            "properties": {
+              "same_entry_paths": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              },
+              "non_image_bytes_unchanged": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              },
+              "image_dimensions_unchanged": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              },
+              "archive_not_larger": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            }
+          },
+          "files": {
+            "type": "array",
+            "maxItems": 256,
+            "items": {
+              "$ref": "#/components/schemas/File"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "OptimizeResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "archive_base64",
+          "report"
+        ],
+        "properties": {
+          "archive_base64": {
+            "type": "string",
+            "format": "byte",
+            "maxLength": 11184812,
+            "description": "The selected ZIP bytes. Decode to bytes; do not render supplied HTML or scripts in a privileged origin."
+          },
+          "report": {
+            "$ref": "#/components/schemas/Report"
+          }
+        }
+      },
+      "AnalyzeResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "report"
+        ],
+        "properties": {
+          "report": {
+            "$ref": "#/components/schemas/Report"
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "service",
+          "version"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "creativepack-api"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scope",
+          "requests_last_minute",
+          "limit_per_minute",
+          "billing"
+        ],
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "requests_last_minute": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit_per_minute": {
+            "type": "integer",
+            "enum": [
+              30
+            ]
+          },
+          "billing": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
