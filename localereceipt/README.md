@@ -6,6 +6,8 @@ This directory contains original fictional inputs and actual generated reports. 
 
 [Get LocaleReceipt on Agensi](https://www.agensi.io/skills/localereceipt-translation-update-handoff) to prepare a handoff for your own source and translation files. Check the listing for current price and supported inputs.
 
+Follow the [LocaleReceipt JSON review guide](https://israeldi.github.io/localereceipt/) to see how four keys can produce findings for changed, missing, and retired translation entries.
+
 ## Video walkthrough
 
 [Watch the 55-second caption-led walkthrough](https://www.youtube.com/shorts/QdhIFlu61LE) of the four fictional rows below. It visualizes the recorded LocaleReceipt 0.1.0 standalone helper output (verification dated 2026-11-02 UTC), not a buyer session or a new run. Created by Israel Diego with AI assistance.

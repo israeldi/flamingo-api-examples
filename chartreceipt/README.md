@@ -12,6 +12,8 @@ This original video visualizes the recorded fictional 20-versus-999 finding belo
 
 [Explore the recorded evidence in your browser](https://chartreceipt-demo.idiego612.chatgpt.site/). This static reader presents the existing fictional receipt, including the 20-versus-999 finding, coverage and unchanged downloads; it does not run the checker.
 
+Follow the [PowerPoint chart evidence walkthrough](https://israeldi.github.io/chartreceipt/) to trace the differing values from the chart cache and the embedded workbook.
+
 ## First check
 
 1. Use your Agensi buyer account and an Agensi-connected agent that can access your purchased skill. The agent needs permitted terminal execution of **Python 3.10+**, permission to read the chosen PPTX, and permission to create report files.

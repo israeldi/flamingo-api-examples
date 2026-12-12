@@ -6,6 +6,8 @@ This free worked example shows the output of **GuideBranch — Support SOPs to I
 
 [Try the free interactive example in your browser](https://guidebranch-demo.idiego612.chatgpt.site). Choose a path, change an earlier answer, and save your current path as Markdown or JSON. No signup or local server is required; JavaScript must be enabled.
 
+Read the [GuideBranch walkthrough](https://israeldi.github.io/guidebranch/) for the nine answer paths in the TableNest example, including when to ask the support owner.
+
 ![GuideBranch example on a desktop browser](desktop.jpg)
 
 ## Watch the 45-second walkthrough
