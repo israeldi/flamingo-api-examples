@@ -58,6 +58,8 @@ You can download those examples without an API key. Choose an API plan and use y
 
 ## Try one API in Postman
 
+[Download the six OpenAPI specs and Postman collections](https://github.com/israeldi/flamingo-api-examples/releases/tag/quickstarts-2026-12-12) as a single ZIP with the published SHA-256 checksum.
+
 Use the [file upload troubleshooting guide](https://israeldi.github.io/flamingo-postman-request-bodies/) to check the request body, Content-Type, and bytes for all six APIs. Its local example needs no API key.
 
 For response checks, [replay CreativePack, CalcReceipt, and ArchiveProof locally in Postman Runtime](postman/verify-receipts/) and verify the decoded ZIP, XLSX, and XML files with SHA-256.
