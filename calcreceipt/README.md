@@ -90,6 +90,8 @@ Check `error_cells`, `review_required`, `cache_changes`, missing/changed-cache c
 
 The fictional sample deliberately needs review because `Results!A6` calculates to an error. A successful API response is not certification of Excel compatibility, business logic, financial decisions or rendered appearance. Charts/drawings are preserved but their caches are not refreshed. Unsupported workbooks are refused.
 
+For a PowerPoint deck with an embedded workbook, use the [PowerPoint chart and Excel formula check guide](https://israeldi.github.io/powerpoint-excel-chart-checks/#choose-the-input-you-need-to-check) to find the check that compares stored chart values with the underlying worksheet cells.
+
 Supported maxima include 4 MiB compressed input, 8 MiB output workbook, 32 MiB expanded package, 32 sheets, 50,000 populated cells and 10,000 ordinary formula cells. Macros, embedded objects, external relationships/data, names, tables/pivots, shared/array/data-table/spill and volatile/network formulas, 1904 dates, iteration and precision-as-displayed are unsupported. Read the [API contract](CONTRACT.md) before processing a file.
 
 The private NAS runtime has passed the original ten-formula sample and all 10,000 formula results in a 50,000-cell synthetic workbook, plus restart recovery. These checks are private-origin proof, not gateway, customer-use, sustained-load or byte-ceiling proof. The calculator uses a credential-free Docker network-none container and a bounded dedicated tmpfs job queue. Tmpfs can be swapped, and RapidAPI has separate logging/retention policies. Upload only authorized files; this is not end-to-end zero retention.
