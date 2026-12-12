@@ -2,7 +2,7 @@
 
 An Access File Extractor CSV export puts the original table names in `manifest.json` and the rows in numbered members such as `tables/0.csv`. Follow each table's `csv_member` entry to match it with the right data file. Choose typed JSON when your next step needs to tell a database null from an empty text value.
 
-[Download the CSV ZIP](synthetic-csv-export.zip?raw=1) · [Open the typed JSON](synthetic-typed-export.json) · [OpenAPI description](openapi.yaml)
+[Download the CSV ZIP](synthetic-csv-export.zip?raw=1) · [Open the typed JSON](synthetic-typed-export.json) · [OpenAPI description](openapi.yaml) · [Watch Access File Extractor Compare CSV ZIP and Typed JSON](https://israeldi.github.io/products/access-file-extractor-demo/)
 
 These two original fictional fixtures represent the same tables. They model the response shapes for an offline reading exercise. No database or hosted extraction is needed for this exercise.
 

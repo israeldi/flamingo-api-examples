@@ -55,6 +55,13 @@
           "type": "Examples",
           "name": "First-party worked example",
           "url": "https://israeldi.github.io/access-to-sqlite/"
+        },
+        {
+          "type": "Examples",
+          "name": "Access CSV ZIP and typed JSON video walkthrough",
+          "description": "Compare two published fictional Access export samples, match CSV members to original table names, and examine null and empty notes offline.",
+          "mediaType": "text/html",
+          "url": "https://israeldi.github.io/products/access-file-extractor-demo/"
         }
       ],
       "aid": "israeldi.github.io:access-file-extractor"
