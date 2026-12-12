@@ -1,0 +1,258 @@
+openapi: 3.1.0
+info:
+  title: CalcReceipt
+  version: '1.0'
+  description: >
+    Refresh supported formula-cell caches in one XLSX workbook and return a new
+    workbook and calculation report. A successful response can contain formula
+    errors or unrefreshed drawing data that need review. Processing requires a
+    subscribed RapidAPI application key and can consume plan allowance.
+servers:
+  - url: https://calcreceipt.p.rapidapi.com
+    description: RapidAPI consumer gateway
+externalDocs:
+  description: Supported workbooks, formula bounds, preservation, and data handling
+  url: https://github.com/israeldi/flamingo-api-examples/blob/main/calcreceipt/CONTRACT.md
+security:
+  - RapidApiKey: []
+paths:
+  /v1/recalculate:
+    post:
+      operationId: recalculateWorkbook
+      summary: Recalculate supported XLSX cells and report the cache changes
+      description: >
+        Send one nonempty raw XLSX workbook, up to 4 MiB, with an exact Content-Length.
+        Do not use multipart, JSON, base64, content encoding, or transfer encoding.
+        Do not retry automatically. A timed-out request can still count against the plan.
+      parameters:
+        - name: X-RapidAPI-Host
+          in: header
+          required: true
+          schema:
+            type: string
+            const: calcreceipt.p.rapidapi.com
+        - name: Content-Length
+          in: header
+          required: true
+          description: Exact workbook byte count, normally set by the HTTP client.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 4194304
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              maxLength: 4194304
+          application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+            schema:
+              maxLength: 4194304
+      responses:
+        '200':
+          description: Completed calculation or a validated workbook with no formulas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '400':
+          description: Malformed headers or body.
+        '401':
+          description: Missing or invalid gateway authorization.
+        '403':
+          description: Gateway access or subscription denied.
+        '404':
+          description: Unknown endpoint.
+        '408':
+          description: Workbook upload deadline exceeded.
+        '411':
+          description: Missing valid Content-Length.
+        '413':
+          description: Workbook exceeds the input byte limit.
+        '415':
+          description: Unsupported media type or content encoding.
+        '417':
+          description: Unsupported Expect header.
+        '422':
+          description: Unsupported workbook or formula, failed validation or preservation, or output outside the response bounds.
+        '429':
+          description: Service admission limit or platform quota reached. Check the plan and any Retry-After header.
+        '503':
+          description: Calculator busy or unavailable. Check any Retry-After header.
+        '504':
+          description: Calculation or worker deadline exceeded.
+        default:
+          description: >
+            No usable workbook was returned. Service errors can provide a nested
+            error code and message in JSON. The gateway can return a different
+            body. Check your allowance and the error before trying again.
+components:
+  securitySchemes:
+    RapidApiKey:
+      type: apiKey
+      in: header
+      name: X-RapidAPI-Key
+      description: Keep the subscribed application key in private client configuration.
+  schemas:
+    Result:
+      type: object
+      required: [workbook_base64, report]
+      properties:
+        workbook_base64:
+          type: string
+          contentEncoding: base64
+          contentMediaType: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+          minLength: 4
+          maxLength: 11184812
+          description: Decode the workbook and verify the report's output byte count and SHA-256 digest.
+        report:
+          $ref: '#/components/schemas/CalculationReport'
+    Sha256:
+      type: string
+      pattern: '^[0-9a-f]{64}$'
+    Count:
+      type: integer
+      minimum: 0
+    Cache:
+      type: object
+      required: [kind, value]
+      properties:
+        kind:
+          enum: [number, boolean, string, error, missing, date]
+      oneOf:
+        - properties:
+            kind: {enum: [number, string, error, date]}
+            value: {type: string}
+        - properties:
+            kind: {const: boolean}
+            value: {enum: ['1', '0']}
+        - properties:
+            kind: {const: missing}
+            value: {type: 'null'}
+    CacheChange:
+      type: object
+      required: [sheet, cell, original_cache, calculated_cache, cache_changed]
+      properties:
+        sheet: {type: string}
+        cell: {type: string, description: A1 cell reference.}
+        original_cache:
+          $ref: '#/components/schemas/Cache'
+        calculated_cache:
+          $ref: '#/components/schemas/Cache'
+          properties:
+            kind:
+              enum: [number, boolean, string, error]
+        cache_changed:
+          type: boolean
+          description: Compares typed values lexically.
+    FormulaError:
+      type: object
+      required: [sheet, cell, error]
+      properties:
+        sheet: {type: string}
+        cell: {type: string}
+        error: {type: string}
+    Preservation:
+      type: object
+      required: [original_formulas, non_formula_cells, other_package_parts_byte_identical]
+      properties:
+        original_formulas: {const: true}
+        non_formula_cells: {const: true}
+        other_package_parts_byte_identical: {const: true}
+    NetworkBoundary:
+      type: object
+      required: [mode, interface_inventory, non_loopback_interfaces, dormant_non_loopback_interfaces,
+                 active_non_loopback_interfaces, non_loopback_routes, outbound_connect, ipv4_tcp_probe,
+                 ipv4_udp_probe, uno_local_pipe]
+      properties:
+        mode: {const: docker_network_none}
+        interface_inventory:
+          type: array
+          items:
+            type: object
+            required: [name, ifindex, flags_hex, up, loopback]
+            properties:
+              name: {type: string}
+              ifindex: {type: integer}
+              flags_hex: {type: string}
+              up: {type: boolean}
+              loopback: {type: boolean}
+        non_loopback_interfaces:
+          type: array
+          items: {type: string}
+        dormant_non_loopback_interfaces:
+          type: array
+          items: {type: string}
+        active_non_loopback_interfaces:
+          type: array
+          items: {type: string}
+        non_loopback_routes: {type: array}
+        outbound_connect: {type: string}
+        ipv4_tcp_probe: {type: string}
+        ipv4_udp_probe: {type: string}
+        uno_local_pipe: {const: permitted}
+    CalculationReport:
+      type: object
+      required: [schema_version, source_sha256, input_sha256, input_bytes, expanded_bytes, members,
+                 worksheets, populated_cells, formula_cells, original_missing_formula_caches,
+                 engine, engine_version, status, output_sha256, output_bytes, source_formulas_sha256,
+                 formula_text_included, cache_changes, changed_cache_count, error_cells,
+                 review_required, unrefreshed_derived_parts, preservation, warnings, elapsed_seconds,
+                 network_boundary]
+      properties:
+        schema_version: {const: '1.0'}
+        source_sha256:
+          $ref: '#/components/schemas/Sha256'
+          description: Identifies the same uploaded bytes as input_sha256.
+        input_sha256: {$ref: '#/components/schemas/Sha256'}
+        input_bytes: {type: integer, minimum: 1, maximum: 4194304}
+        expanded_bytes: {type: integer, minimum: 0, maximum: 33554432}
+        members: {type: integer, minimum: 1, maximum: 1024}
+        worksheets: {type: integer, minimum: 1, maximum: 32}
+        populated_cells: {type: integer, minimum: 0, maximum: 50000}
+        formula_cells: {type: integer, minimum: 0, maximum: 10000}
+        original_missing_formula_caches: {$ref: '#/components/schemas/Count'}
+        engine: {const: LibreOffice Calc}
+        engine_version:
+          type: [string, 'null']
+          description: Null when the workbook contains no formulas and the engine is not invoked.
+        status:
+          enum: [calculated, no_formulas]
+          description: A no_formulas response returns the validated original workbook bytes.
+        output_sha256: {$ref: '#/components/schemas/Sha256'}
+        output_bytes: {type: integer, minimum: 1, maximum: 8388608}
+        source_formulas_sha256:
+          $ref: '#/components/schemas/Sha256'
+          description: Identifies the ordered worksheet-part, cell-reference, and original-formula triples.
+        formula_text_included: {const: false}
+        cache_changes:
+          type: array
+          description: One entry for every inspected formula cell, including unchanged caches.
+          items: {$ref: '#/components/schemas/CacheChange'}
+        changed_cache_count: {$ref: '#/components/schemas/Count'}
+        error_cells:
+          type: array
+          items: {$ref: '#/components/schemas/FormulaError'}
+        review_required:
+          type: boolean
+          description: True when formula errors or preserved drawing data need review.
+        unrefreshed_derived_parts:
+          type: array
+          items: {type: string}
+        preservation: {$ref: '#/components/schemas/Preservation'}
+        warnings:
+          type: array
+          items: {type: string}
+        elapsed_seconds: {type: number, minimum: 0}
+        network_boundary: {$ref: '#/components/schemas/NetworkBoundary'}
+      if:
+        properties:
+          status: {const: no_formulas}
+      then:
+        properties:
+          engine_version: {type: 'null'}
+          formula_cells: {const: 0}
+          cache_changes: {maxItems: 0}
+      else:
+        properties:
+          engine_version: {type: string}
