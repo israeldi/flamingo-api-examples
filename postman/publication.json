@@ -5,27 +5,27 @@
   "artifacts": [
     {
       "path": "access-file-extractor.postman_collection.json",
-      "bytes": 7137,
-      "sha256": "4a7cca202504593e5063a22a6ca89b9850747398b3c08374c896d262ce3ee7a8",
+      "bytes": 7307,
+      "sha256": "7bbcf3504894a5e31df9d3c56ff49f55a0994c28aa1a61f9cc077fed50f21e0b",
       "qualification_source_name": "access-file-extractor.postman_collection.json",
       "original_runtime_qualified_sha256": "669f5bc2bf0563377bae8bb6a06d15117a458f507b22549d63d6a0ce52212ff1"
     },
     {
       "path": "creativepack.postman_collection.json",
-      "bytes": 1087910,
-      "sha256": "40855dc0f8b5afb198ff0403a7637dafa169266448ada0b6aaaceb4f1ef968cb",
+      "bytes": 1088091,
+      "sha256": "336b1ac75324568ce0889093dada9eabc2aa0828b0f0ec241533770b5e2bab29",
       "qualification_source_name": "creativepack.postman_collection.json"
     },
     {
       "path": "patterncopy-pdf.postman_collection.json",
-      "bytes": 9519,
-      "sha256": "7829f80fb2d55250299286c08c27644bfbd218101414206bb0e420ae5b54579e",
+      "bytes": 9712,
+      "sha256": "356e02a907b77d7879dabd90b4bf43b88f95257084aeeb4d94e3c982ec989aa6",
       "qualification_source_name": "patterncopy-pdf.postman_collection.json"
     },
     {
       "path": "shelfrelay-onix.postman_collection.json",
-      "bytes": 9932,
-      "sha256": "a7e1c966e0927012d20bd772fb201e580ecf06fe657029017d7f11a36ab32fb3",
+      "bytes": 10111,
+      "sha256": "f4dbd88a073e49f2c3fc9a2d91c054382ec6ece90470af5e4db2dd0147ed834c",
       "qualification_source_name": "shelfrelay-onix.postman_collection.json"
     },
     {
@@ -86,6 +86,78 @@
       "request_auth_body_variables_and_scripts_unchanged": true,
       "historical_validation_and_runtime_receipts_preserved": true,
       "qualification_scope": "Existing runtime qualification still covers identical executable content. This edit corrects documentation metadata only; no new gateway or runtime execution is claimed."
+    },
+    {
+      "verified_at_utc": "2026-12-12T17:16:50.481260+00:00",
+      "file": "access-file-extractor.postman_collection.json",
+      "changed_json_path": "info.description",
+      "added_documentation_url": "https://israeldi.github.io/flamingo-api-operations/#access-export",
+      "all_other_bytes_unchanged": true,
+      "before_sha256": "4a7cca202504593e5063a22a6ca89b9850747398b3c08374c896d262ce3ee7a8",
+      "after_sha256": "7bbcf3504894a5e31df9d3c56ff49f55a0994c28aa1a61f9cc077fed50f21e0b",
+      "request_auth_body_variables_and_scripts_unchanged": true,
+      "historical_validation_and_runtime_receipts_preserved": true,
+      "qualification_scope": "Documentation metadata in the downloadable collection. The existing executable content retains its prior qualification scope."
+    },
+    {
+      "verified_at_utc": "2026-12-12T17:16:50.481260+00:00",
+      "file": "creativepack.postman_collection.json",
+      "changed_json_path": "info.description",
+      "added_documentation_url": "https://israeldi.github.io/flamingo-api-operations/#creativepack-optimize",
+      "all_other_bytes_unchanged": true,
+      "before_sha256": "40855dc0f8b5afb198ff0403a7637dafa169266448ada0b6aaaceb4f1ef968cb",
+      "after_sha256": "336b1ac75324568ce0889093dada9eabc2aa0828b0f0ec241533770b5e2bab29",
+      "request_auth_body_variables_and_scripts_unchanged": true,
+      "historical_validation_and_runtime_receipts_preserved": true,
+      "qualification_scope": "Documentation metadata in the downloadable collection. The existing executable content retains its prior qualification scope."
+    },
+    {
+      "verified_at_utc": "2026-12-12T17:16:50.481260+00:00",
+      "file": "patterncopy-pdf.postman_collection.json",
+      "changed_json_path": "info.description",
+      "added_documentation_url": "https://israeldi.github.io/flamingo-api-operations/#patterncopy-inspect",
+      "all_other_bytes_unchanged": true,
+      "before_sha256": "7829f80fb2d55250299286c08c27644bfbd218101414206bb0e420ae5b54579e",
+      "after_sha256": "356e02a907b77d7879dabd90b4bf43b88f95257084aeeb4d94e3c982ec989aa6",
+      "request_auth_body_variables_and_scripts_unchanged": true,
+      "historical_validation_and_runtime_receipts_preserved": true,
+      "qualification_scope": "Documentation metadata in the downloadable collection. The existing executable content retains its prior qualification scope."
+    },
+    {
+      "verified_at_utc": "2026-12-12T17:16:50.481260+00:00",
+      "file": "shelfrelay-onix.postman_collection.json",
+      "changed_json_path": "info.description",
+      "added_documentation_url": "https://israeldi.github.io/flamingo-api-operations/#shelfrelay-normalize",
+      "all_other_bytes_unchanged": true,
+      "before_sha256": "a7e1c966e0927012d20bd772fb201e580ecf06fe657029017d7f11a36ab32fb3",
+      "after_sha256": "f4dbd88a073e49f2c3fc9a2d91c054382ec6ece90470af5e4db2dd0147ed834c",
+      "request_auth_body_variables_and_scripts_unchanged": true,
+      "historical_validation_and_runtime_receipts_preserved": true,
+      "qualification_scope": "Documentation metadata in the downloadable collection. The existing executable content retains its prior qualification scope."
+    },
+    {
+      "verified_at_utc": "2026-12-12T17:16:50.481260+00:00",
+      "file": "calcreceipt.postman_collection.json",
+      "changed_json_path": "info.description",
+      "added_documentation_url": "https://israeldi.github.io/flamingo-api-operations/#calcreceipt-recalculate",
+      "all_other_bytes_unchanged": true,
+      "before_sha256": "ae155aa1c78513e3623277eb92e7938a7f0f090c9271cec02d2681a744fec55f",
+      "after_sha256": "acccd0f808196d94beded263c4fb93ad893ceb4b528cf56bea24316d1822be52",
+      "request_auth_body_variables_and_scripts_unchanged": true,
+      "historical_validation_and_runtime_receipts_preserved": true,
+      "qualification_scope": "Documentation metadata in the downloadable collection. The existing executable content retains its prior qualification scope."
+    },
+    {
+      "verified_at_utc": "2026-12-12T17:16:50.481260+00:00",
+      "file": "archiveproof.postman_collection.json",
+      "changed_json_path": "info.description",
+      "added_documentation_url": "https://israeldi.github.io/flamingo-api-operations/#archiveproof-compare",
+      "all_other_bytes_unchanged": true,
+      "before_sha256": "876866731154da564390a0915977cd3bfd9fe7f2e0f255c3047a9754cc18a521",
+      "after_sha256": "ed502b060e98adcc3e0b6a8dc5e30a7c361d4310cdd2707fb10250ea02b541ee",
+      "request_auth_body_variables_and_scripts_unchanged": true,
+      "historical_validation_and_runtime_receipts_preserved": true,
+      "qualification_scope": "Documentation metadata in the downloadable collection. The existing executable content retains its prior qualification scope."
     }
   ],
   "legacy_documentation_aliases": [
