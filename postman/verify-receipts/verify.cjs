@@ -65,6 +65,75 @@ function replay(definition, url, inputFile) {
   });
 }
 
+async function replayResponse({ definition, target, inputFile, expectedBody, expectedType }, body) {
+  let requestCount = 0;
+  let received;
+  const server = http.createServer(async (incoming, outgoing) => {
+    requestCount += 1;
+    const chunks = [];
+    for await (const chunk of incoming) chunks.push(chunk);
+    received = { method: incoming.method, url: incoming.url, headers: incoming.headers, body: Buffer.concat(chunks) };
+    outgoing.writeHead(200, { 'Content-Type': 'application/json' });
+    outgoing.end(JSON.stringify(body));
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const requestPath = target.pathname + target.search;
+  try {
+    const tests = await replay(definition, `http://127.0.0.1:${server.address().port}${requestPath}`, inputFile);
+    assert.equal(requestCount, 1);
+    assert.equal(received.method, 'POST');
+    assert.equal(received.url, requestPath);
+    assert.equal(received.headers['content-type'], expectedType);
+    assert.equal(received.headers['x-rapidapi-key'], undefined);
+    assert.equal(received.headers['x-rapidapi-host'], undefined);
+    assert.equal(received.headers.authorization, undefined);
+    assert.deepEqual(received.body, expectedBody);
+    return tests;
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+}
+
+async function checkAccessFixture() {
+  const api = 'access-file-extractor';
+  const collectionBytes = read(`postman/${api}.postman_collection.json`);
+  const collectionSha256 = sha256(collectionBytes);
+  assert.equal(collectionSha256, '7bbcf3504894a5e31df9d3c56ff49f55a0994c28aa1a61f9cc077fed50f21e0b');
+  const definition = JSON.parse(collectionBytes);
+  const [{ request }] = definition.item;
+  const target = new URL(request.url);
+  assert.equal(target.href, 'https://access-file-extractor.p.rapidapi.com/v1/extract?format=json');
+  const inputFile = 'sample-access.accdb';
+  const expectedBody = read(inputFile);
+  const inputSha256 = sha256(expectedBody);
+  assert.equal(inputSha256, 'c90a11f3f3a7763b44bb75a00ec9527d41e6937a3678ae7c600f4100ffa541a6');
+  const expectedType = request.header.find(header => header.key === 'Content-Type').value;
+  const responseFile = 'access-export-formats/synthetic-typed-export.json';
+  const responseBytes = read(responseFile);
+  const modeledResponseSha256 = sha256(responseBytes);
+  assert.equal(modeledResponseSha256, '4cf02df0c7321ebc7269f898a2037c00aa1430aee84f767f1172c6e780d9be0a');
+  const response = JSON.parse(responseBytes);
+  const narrower = structuredClone(response);
+  narrower.tables[0].rows[0].pop();
+  const assertionNames = ['HTTP 200 with JSON', 'Complete typed-table export agrees with its manifest'];
+  const cases = [];
+  for (const [name, body, expected] of [
+    ['modeled typed-JSON export', response, [true, true]],
+    ['row shorter than its column manifest', narrower, [true, false]],
+  ]) {
+    const tests = await replayResponse({ definition, target, inputFile, expectedBody, expectedType }, body);
+    assert.deepEqual(tests.map(test => test.name), assertionNames);
+    assert.deepEqual(tests.map(test => test.passed), expected);
+    cases.push({ name, tests });
+  }
+  return {
+    api, collectionSha256, cases, inputFile, inputSha256, responseFile, modeledResponseSha256,
+    scope: 'The modeled export is an independent fixture. This replay does not extract the uploaded ACCDB.',
+  };
+}
+
 async function checkFixture(fixture) {
   const collectionPath = `postman/${fixture.api}.postman_collection.json`;
   const collectionBytes = read(collectionPath);
@@ -89,36 +158,12 @@ async function checkFixture(fixture) {
   ];
   const cases = [];
   for (const [name, body, expected] of scenarios) {
-    let requestCount = 0;
-    let received;
-    const server = http.createServer(async (incoming, outgoing) => {
-      requestCount += 1;
-      const chunks = [];
-      for await (const chunk of incoming) chunks.push(chunk);
-      received = { method: incoming.method, url: incoming.url, headers: incoming.headers, body: Buffer.concat(chunks) };
-      outgoing.writeHead(200, { 'Content-Type': 'application/json' });
-      outgoing.end(JSON.stringify(body));
-    });
-    server.listen(0, '127.0.0.1');
-    await once(server, 'listening');
-    const requestPath = target.pathname + target.search;
-    try {
-      const tests = await replay(definition, `http://127.0.0.1:${server.address().port}${requestPath}`, fixture.inputFile);
-      assert.equal(requestCount, 1);
-      assert.equal(received.method, 'POST');
-      assert.equal(received.url, requestPath);
-      assert.equal(received.headers['content-type'], expectedType);
-      assert.equal(received.headers['x-rapidapi-key'], undefined);
-      assert.equal(received.headers['x-rapidapi-host'], undefined);
-      assert.equal(received.headers.authorization, undefined);
-      assert.deepEqual(received.body, expectedBody);
-      assert.deepEqual(tests.map(test => test.name), expectedAssertions);
-      assert.deepEqual(tests.map(test => test.passed), expected);
-      cases.push({ name, tests });
-    } finally {
-      server.closeAllConnections();
-      server.close();
-    }
+    const tests = await replayResponse({
+      definition, target, inputFile: fixture.inputFile, expectedBody, expectedType,
+    }, body);
+    assert.deepEqual(tests.map(test => test.name), expectedAssertions);
+    assert.deepEqual(tests.map(test => test.passed), expected);
+    cases.push({ name, tests });
   }
   const decodedArtifacts = fixture.artifacts(fixture.response).map(verifyArtifact);
   const [changed, ...unchanged] = fixture.artifacts(fixture.changedBytes);
@@ -157,7 +202,7 @@ async function main() {
   const fixtures = [
     {
       api: 'calcreceipt', inputFile: 'calcreceipt/sample.xlsx',
-      collectionSha: 'ae155aa1c78513e3623277eb92e7938a7f0f090c9271cec02d2681a744fec55f',
+      collectionSha: 'acccd0f808196d94beded263c4fb93ad893ceb4b528cf56bea24316d1822be52',
       response: calc,
       changedFinding: { ...calc, report: { ...calc.report, changed_cache_count: 9 } },
       changedBytes: { ...calc, workbook_base64: changeByte(calc.workbook_base64) },
@@ -168,7 +213,7 @@ async function main() {
     },
     {
       api: 'archiveproof',
-      collectionSha: '876866731154da564390a0915977cd3bfd9fe7f2e0f255c3047a9754cc18a521',
+      collectionSha: 'ed502b060e98adcc3e0b6a8dc5e30a7c361d4310cdd2707fb10250ea02b541ee',
       response: archive,
       changedFinding: { ...archive, comparison: { ...archive.comparison, added_rules: 0 } },
       changedBytes: archiveChanged,
@@ -187,7 +232,7 @@ async function main() {
     },
     {
       api: 'creativepack',
-      collectionSha: '40855dc0f8b5afb198ff0403a7637dafa169266448ada0b6aaaceb4f1ef968cb',
+      collectionSha: '336b1ac75324568ce0889093dada9eabc2aa0828b0f0ec241533770b5e2bab29',
       requestBody: {
         archive_base64: read(creativepackInput).toString('base64'),
         budget_bytes: creativepackProvenance.request_budget_bytes,
@@ -204,7 +249,7 @@ async function main() {
         expectedBytes: body.report.output_bytes, expectedSha: body.report.output_sha256 }],
     },
   ];
-  const results = [];
+  const results = [await checkAccessFixture()];
   for (const fixture of fixtures) {
     results.push(await checkFixture(fixture));
   }

@@ -19,6 +19,8 @@ In **Part Log, North**, the first two notes both read as empty strings through P
 
 ## Verify the two sample exports offline
 
+Use the [keyless Access Postman Runtime replay](../postman/verify-receipts/#access-typed-json-replay) to see the published collection accept this modeled export and reject a row that disagrees with its manifest.
+
 From the repository root, run the following with Python 3.10 or newer. The released client's `verify_output` checks the containers against their manifests. The rest of the example reads the sample values without unpacking the ZIP to disk.
 
 ```bash
