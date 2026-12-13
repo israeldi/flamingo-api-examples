@@ -109,6 +109,8 @@ To choose JSON instead:
 python3 access_extract.py sample-access.accdb --format json --output tables.json
 ```
 
+Choose a new output filename in an existing writable folder. The Access client checks that folder before uploading and does not create missing folders. A later filesystem change can still prevent saving; keep the chosen folder available while the request runs.
+
 The CSV ZIP includes `manifest.json` mapping original table names to numbered CSV members. JSON includes a manifest and ordered row arrays aligned with column definitions. Exact decimal, currency, and large-integer values use strings; null and empty text stay distinct in JSON. Local date/time values have no invented timezone.
 
 The example checks output structure and manifest consistency without extracting ZIP members. Input is limited to 40 MiB; serialized output to 32 MiB. The service handles supported local tables from a healthy snapshot, not forms, reports, macros, saved-query execution, linked-data resolution, or application migration. Encryption and several complex column types are unsupported; consult the listing before choosing a source.

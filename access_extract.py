@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import re
 import ssl
+import tempfile
 import zipfile
 
 HOST = 'access-file-extractor.p.rapidapi.com'
@@ -22,6 +23,20 @@ MAX_OUTPUT = 32 * 1048576
 
 class ClientError(ValueError):
     pass
+
+
+def check_output_folder(path):
+    """Catch missing or unwritable output folders before a metered upload."""
+    try:
+        parent = path.parent.resolve(strict=True)
+        if not parent.is_dir():
+            raise OSError()
+        with tempfile.TemporaryFile(prefix='.access-extract-write-check-', dir=parent) as probe:
+            probe.write(b'0')
+            probe.flush()
+    except (OSError, RuntimeError):
+        raise ClientError('Use a writable existing output folder. Create missing folders '
+                          'and check permissions before retrying. No API request was sent.') from None
 
 
 def save_new(path, data):
@@ -193,6 +208,7 @@ def main():
     try:
         if args.output.exists() or args.output.is_symlink():
             raise ClientError('Choose a new output path; existing files are preserved.')
+        check_output_folder(args.output)
         if not args.database.is_file() or not 0 < args.database.stat().st_size <= MAX_INPUT:
             raise ClientError('Input must be a local database of at most 40 MiB.')
         with args.database.open('rb') as source:

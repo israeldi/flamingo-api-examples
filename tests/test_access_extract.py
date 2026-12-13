@@ -1,10 +1,15 @@
 """Offline regressions for Access response validation; no API calls."""
 import copy
+import contextlib
 import csv
 import io
 import json
+import os
+from pathlib import Path
+import sys
+import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import zipfile
 
 import access_extract as client
@@ -236,6 +241,124 @@ class AccessCsvResponseTests(unittest.TestCase):
             client.extract(b'fictional database', 'csv', 'fictional-test-key',
                            connection_factory=lambda *args, **kwargs: connection)
         connection.close.assert_called_once()
+
+
+class AccessOutputPreflightTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.source = self.root / 'fictional.accdb'
+        # Transport is intercepted; no real database or API key is needed.
+        self.source.write_bytes(b'fictional database for offline CLI checks')
+
+    def run_cli(self, destination, output_format='json', request_effect=None):
+        payload = encode_response(response_fixture(output_format))
+        response = Mock(status=200)
+        response.getheader.side_effect = lambda name: {
+            'Content-Type': 'application/json' if output_format == 'json' else 'application/zip',
+            'Content-Encoding': 'identity',
+        }.get(name)
+        response.read.return_value = payload
+        connection = Mock()
+        connection.getresponse.return_value = response
+        connection.request.side_effect = request_effect
+        stdout, stderr = io.StringIO(), io.StringIO()
+        arguments = ['access_extract.py', str(self.source), '--format', output_format,
+                     '--output', str(destination)]
+        with patch.object(sys, 'argv', arguments), \
+                patch.dict(os.environ, {'RAPIDAPI_KEY': 'fictional-test-key'}), \
+                patch.object(client.http.client, 'HTTPSConnection', return_value=connection), \
+                contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            try:
+                client.main()
+                code = 0
+            except SystemExit as exc:
+                code = exc.code
+        return code, stdout.getvalue(), stderr.getvalue(), connection, payload
+
+    def assert_stops_before_upload(self, destination):
+        code, _, error, connection, _ = self.run_cli(destination)
+        self.assertEqual(code, 1)
+        self.assertIn('No API request was sent', error)
+        connection.request.assert_not_called()
+
+    def test_missing_folder_stops_before_upload_without_creating_it(self):
+        folder = self.root / 'missing'
+        self.assert_stops_before_upload(folder / 'tables.json')
+        self.assertFalse(folder.exists())
+
+    def test_file_as_parent_stops_before_upload_and_preserves_it(self):
+        parent = self.root / 'not-a-folder'
+        parent.write_bytes(b'keep this file')
+        self.assert_stops_before_upload(parent / 'tables.json')
+        self.assertEqual(parent.read_bytes(), b'keep this file')
+
+    @unittest.skipUnless(os.name == 'posix' and os.geteuid() != 0,
+                         'Permission check requires a non-root POSIX user.')
+    def test_unwritable_folder_stops_before_upload(self):
+        folder = self.root / 'read-only'
+        folder.mkdir(mode=0o500)
+        self.addCleanup(folder.chmod, 0o700)
+        self.assert_stops_before_upload(folder / 'tables.json')
+        self.assertEqual(list(folder.iterdir()), [])
+
+    def test_existing_output_is_preserved_without_upload(self):
+        destination = self.root / 'keep.json'
+        destination.write_bytes(b'keep this output')
+        code, _, error, connection, _ = self.run_cli(destination)
+        self.assertEqual(code, 1)
+        self.assertIn('Choose a new output path', error)
+        connection.request.assert_not_called()
+        self.assertEqual(destination.read_bytes(), b'keep this output')
+
+    @unittest.skipUnless(os.name == 'posix', 'Symlink check uses POSIX links.')
+    def test_dangling_output_symlink_is_preserved_without_upload(self):
+        destination = self.root / 'link.json'
+        destination.symlink_to(self.root / 'missing-target')
+        code, _, _, connection, _ = self.run_cli(destination)
+        self.assertEqual(code, 1)
+        connection.request.assert_not_called()
+        self.assertTrue(destination.is_symlink())
+
+    @unittest.skipUnless(os.name == 'posix', 'Symlink check uses POSIX links.')
+    def test_cyclic_parent_link_stops_with_clear_error_before_upload(self):
+        parent = self.root / 'loop'
+        parent.symlink_to(parent)
+        self.assert_stops_before_upload(parent / 'tables.json')
+        self.assertTrue(parent.is_symlink())
+
+    def test_writable_folder_delivers_both_formats_with_no_probe_leftover(self):
+        for output_format in ('csv', 'json'):
+            with self.subTest(format=output_format):
+                folder = self.root / output_format
+                folder.mkdir()
+                destination = folder / ('tables.zip' if output_format == 'csv' else 'tables.json')
+                code, stdout, error, connection, payload = self.run_cli(destination, output_format)
+                self.assertEqual((code, error), (0, ''))
+                connection.request.assert_called_once()
+                self.assertEqual(destination.read_bytes(), payload)
+                self.assertEqual(list(folder.iterdir()), [destination])
+                self.assertIn('Container checks passed', stdout)
+
+    def test_transport_failure_leaves_output_folder_empty(self):
+        folder = self.root / 'results'
+        folder.mkdir()
+        code, _, error, connection, _ = self.run_cli(folder / 'tables.json', request_effect=OSError())
+        self.assertEqual(code, 1)
+        self.assertIn('no automatic retry', error)
+        connection.request.assert_called_once()
+        self.assertEqual(list(folder.iterdir()), [])
+
+    def test_file_created_during_request_is_preserved(self):
+        destination = self.root / 'late.json'
+        def create_concurrent_file(*args, **kwargs):
+            destination.write_bytes(b'concurrent work')
+        code, _, error, connection, _ = self.run_cli(destination, request_effect=create_concurrent_file)
+        self.assertEqual(code, 1)
+        connection.request.assert_called_once()
+        self.assertIn('Existing files were preserved', error)
+        self.assertEqual(destination.read_bytes(), b'concurrent work')
 
 
 if __name__ == '__main__':
