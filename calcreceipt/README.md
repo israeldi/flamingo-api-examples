@@ -28,7 +28,7 @@ Send once only after reviewing the request and plan allowance; importing does no
 
 Use Python 3.10+ with a configured HTTPS trust store, an authorized local input/output directory, and your own active CalcReceipt RapidAPI subscription and application key. Find your existing key under [Developer Dashboard → Apps → your app → Authorization](https://rapidapi.com/developer/dashboard). One app key can be used for APIs you subscribe to; each API needs its own plan. Subscribing does not automatically configure a key in an agent's execution environment. Keep TLS certificate verification enabled. The fixed assigned host is `calcreceipt.p.rapidapi.com`; its public processing path was verified with the original fictional workbook.
 
-[Download the repository ZIP](https://github.com/israeldi/flamingo-api-examples/archive/refs/heads/main.zip), extract it, and open the `calcreceipt/` folder. It contains the client, sample workbook, checksums and recorded report together. For a fixed revision, use the [reviewed source ZIP](https://github.com/israeldi/flamingo-api-examples/archive/54f7f8d0863d92a6a71c6ae47c3ff665c1d4f550.zip). Check [checksums.json](checksums.json) and inspect the client before running it. Run `python3 client.py --help` to check your local setup without an API key or request. This download is independent of Agensi.
+[Download the current repository ZIP](https://github.com/israeldi/flamingo-api-examples/archive/refs/heads/main.zip), extract it, and open the `calcreceipt/` folder. It contains the client, sample workbook, checksums and recorded report together. Use the current download for the output-folder preflight described below; earlier client archives do not include that check. Check the included [checksums.json](checksums.json) and inspect the client before running it. Run `python3 client.py --help` to check your local setup without an API key or request. This download is independent of Agensi.
 
 ## Configure your key once
 
@@ -68,11 +68,15 @@ Or, when `RAPIDAPI_KEY` is configured privately in the client's own execution en
 python3 client.py sample.xlsx --output recalculated.xlsx --report calculation-report.json
 ```
 
-Choose two distinct new output paths in an existing authorized directory. The command uploads the selected workbook through RapidAPI to CalcReceipt and consumes one request if processed. Network failures do not prove whether a request was processed; a deliberate retry can consume another request. The client does not retry automatically.
+Choose two distinct new output paths in existing authorized folders. If you want `results/recalculated.xlsx` and `results/calculation-report.json`, create the `results` folder before running the command. The client checks both parent folders and briefly creates and removes a temporary write probe before uploading. Missing or unwritable folders, existing output files, and two paths that resolve to the same destination stop locally without an API request. It does not create folders for you. The final writes still refuse existing files; a later filesystem or permission change can still prevent saving.
+
+The command uploads the selected workbook through RapidAPI to CalcReceipt and consumes one request if processed. Network failures do not prove whether a request was processed; a deliberate retry can consume another request. The client does not retry automatically.
 
 An explicit `--key-file` takes precedence over the environment. An invalid file stops locally without falling back to `RAPIDAPI_KEY`. The file must be owned by this OS user, regular, mode 600 or 400, with one bounded ASCII key line and an owned mode-700 parent directory; links and nonregular files are refused. Either route requires a key value of 16–512 printable ASCII characters without whitespace; malformed values are refused locally before HTTP headers are constructed. The client also refuses an input containing the literal configured credential bytes. That check covers literal bytes only.
 
 The key-file/setup changes were checked offline with fake keys and mocked transport. This update made no fresh API requests and establishes no Agensi-connected-session result. The earlier gateway demonstration below retains its original client identity and artifacts.
+
+The output-folder preflight has [focused local regression checks](test_client_preflight.py), using the original fictional workbook and recorded result with fake credentials and intercepted transport. From this folder, run `python3 -m unittest test_client_preflight.py`. These checks make no API requests and consume no plan allowance.
 
 The published plans are Basic $0/3 requests, Pro $9/250 and Ultra $19/1,000 per month, each with a hard request cap. Anonymous pricing was checked, and the current free-plan counter was observed at 2, 1 and 0 before an explicit platform monthly HTTP 429. Paid checkout was not exercised. Platform bandwidth fees are separately disclosed by RapidAPI. This repository and any free Agensi instruction skill provide no subscription or hosted-processing allowance.
 

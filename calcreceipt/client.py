@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import tempfile
 import urllib.error
 import urllib.request
 import zipfile
@@ -84,6 +85,19 @@ def main(argv=None):
     paths = [args.output.absolute(), args.report.absolute()]
     if paths[0] == paths[1] or any(p.exists() or p.is_symlink() for p in paths):
         parser.error('Choose two distinct new output paths; existing files are preserved.')
+    try:
+        parents = [path.parent.resolve(strict=True) for path in paths]
+        if any(not parent.is_dir() for parent in parents):
+            parser.error('Create the output folders first; both must already exist. No API request was sent.')
+        destinations = [parent / path.name for parent, path in zip(parents, paths)]
+        if destinations[0] == destinations[1]:
+            parser.error('Choose two distinct output filenames; these paths resolve to the same destination. No API request was sent.')
+        for parent in set(parents):
+            with tempfile.TemporaryFile(prefix='.calcreceipt-write-check-', dir=parent) as probe:
+                probe.write(b'0')
+                probe.flush()
+    except OSError:
+        parser.error('Use writable existing output folders. Create missing folders and check permissions before retrying. No API request was sent.')
     if not args.input.is_file() or args.input.stat().st_size > 4 * 1024 * 1024:
         parser.error('Choose a local XLSX no larger than4MiB.')
     source = args.input.read_bytes()

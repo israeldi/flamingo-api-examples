@@ -1,7 +1,7 @@
 {
-  "README.md": "50fbb64f8eb4679b5d826c40596c619c086d7d5076eb278b9f6cd0c8612868b3",
+  "README.md": "f7d5e9eefc47ed7af423a4991847a0449e1afa87ae33c2a8cbddbb4ad8268e23",
   "CONTRACT.md": "2177d933c8af34ce3bb7a82f5c22084f5f5641f1feeba4e3dd700195caeb3dd9",
-  "client.py": "234cbbd17e40a767b923d72530376f853a47bbbcc5e685e0bf94702d28c45106",
+  "client.py": "f40b1e73ed5aec4f4eb3d3825e3c0c6b2f3f3ad87f215986353ac6f186fa3665",
   "setup_key.py": "53b412ee7918b6093c5d2d7604cf8bf8ad42e9c7a538492c90d15b2183b0445f",
   "generate_sample.py": "19dfd4304ffc2a6c1361727ff5668e696cecd286608e05797639a2be9d5bda27",
   "sample.xlsx": "cb48733830a433ec3c03b9081d42ded6efb40fc73d38fa43767a7dd2f69262d4",
@@ -10,5 +10,6 @@
   "demo/verification.json": "c2194952b57ae06ab6df0fc123864a818889d77e06e13f1d494ecb95513dc4fb",
   "demo/README.md": "5201553f7f9ed927c04d952c11763d7c35e62a1872997d28dc238eda6f7f15c2",
   "demo/stored-result-explained.png": "532d69296261e9fe5d4f1ace87136705542d3da6ea50f9e564748acd85edecf9",
-  "demo/openpyxl-readback.zip": "7538e0eed613fc842bc2de0913305edb955f742c12ba3c606bfdaf53f8dee9f0"
+  "demo/openpyxl-readback.zip": "7538e0eed613fc842bc2de0913305edb955f742c12ba3c606bfdaf53f8dee9f0",
+  "test_client_preflight.py": "fd7d4209e7b8b898f7a9b108e82b1d1d61f063aa66cf92d1687b0fb797bcd5b9"
 }
