@@ -96,5 +96,19 @@
   },
   "scope": "Supported paired metadata only; no schema/content/visual/a11y/registration or distributor acceptance verification. Fresh local inspector outputs are required; hashes are provenance, not authenticity signatures.",
   "privacy": "Fictional fixtures only. Reports can expose unpublished metadata in real use. Agent/provider data handling still applies.",
-  "public_contents": "Exactly README.md, provenance.json, feed.xml, delivery-difference.epub, report.json and report.html; no paid skill code, scope resource, inspection snapshots, customer data or private operational records."
+  "public_contents": "Exactly README.md, provenance.json, feed.xml, delivery-difference.epub, report.json and report.html; no paid skill code, scope resource, inspection snapshots, customer data or private operational records.",
+  "marketplace_status_current": {
+    "service": "Agensi",
+    "status": "LIVE",
+    "published": true,
+    "currently_purchasable": true,
+    "price_usd": 15,
+    "pricing": "one-time",
+    "public_listing_url": "https://www.agensi.io/skills/editionreceipt-compare-onix-with-the-delivery-epub",
+    "skill_id": "8b856634-48e3-4424-9761-0bae87c40628",
+    "verified_at_utc": "2026-12-13T00:07:41.164Z",
+    "verification_source": "Signed-out public listing: matching skill ID, title, creator, USD15 purchase action and one-time pricing disclosure.",
+    "buyer_delivery_independently_verified": false,
+    "sales_or_revenue_inferred": false
+  }
 }
