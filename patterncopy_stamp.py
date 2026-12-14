@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import ssl
+import tempfile
 
 HOST = 'patterncopy-pdf.p.rapidapi.com'
 MAX_INPUT = 20 * 1048576
@@ -20,6 +21,20 @@ MAX_OUTPUT = 24 * 1048576
 
 class ClientError(ValueError):
     pass
+
+
+def check_output_folder(path):
+    """Catch missing or unwritable output folders before a metered upload."""
+    try:
+        parent = path.parent.resolve(strict=True)
+        if not parent.is_dir():
+            raise OSError()
+        with tempfile.TemporaryFile(prefix='.patterncopy-write-check-', dir=parent) as probe:
+            probe.write(b'0')
+            probe.flush()
+    except (OSError, RuntimeError):
+        raise ClientError('Use a writable existing output folder. Create missing folders '
+                          'and check permissions before retrying. No API request was sent.') from None
 
 
 def save_new(path, data):
@@ -108,6 +123,7 @@ def main():
     try:
         if args.output.exists() or args.output.is_symlink():
             raise ClientError('Choose a new output path; existing files are preserved.')
+        check_output_folder(args.output)
         if not args.pdf.is_file() or not 8 <= args.pdf.stat().st_size <= MAX_INPUT:
             raise ClientError('Input must be a local PDF of at most 20 MiB.')
         with args.pdf.open('rb') as source:

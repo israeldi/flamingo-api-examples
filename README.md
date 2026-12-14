@@ -149,6 +149,8 @@ The [PatternCopy layer check](https://israeldi.github.io/patterncopy/) compares 
 python3 patterncopy_stamp.py sample-pattern.pdf --text "Licensed to Alex Example - Order 1042" --output personalized.pdf
 ```
 
+Choose a new `--output` path in an existing writable folder. The client checks that folder before sending the request; later filesystem changes can still prevent saving.
+
 The example sends raw PDF bytes and base64-encoded JSON stamp options in a request header. It verifies the response’s required SHA-256 before saving a new PDF. Optional flags include `--position bottom-left`, `--font-size 9`, and `--margin 12`.
 
 The service retains supported optional-content layers and original page geometry. Open the result and check size toggles, stamp placement, and print scale for your source. A visible stamp is editable traceability, not DRM or a guarantee against copying.
