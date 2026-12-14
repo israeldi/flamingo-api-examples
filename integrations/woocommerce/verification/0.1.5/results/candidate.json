@@ -1,0 +1,166 @@
+{
+    "mode": "candidate",
+    "environment": {
+        "wordpress": "7.2",
+        "php": "8.4.28",
+        "database_class": "WP_SQLite_DB",
+        "wpdb_reported_version": "8.0.38",
+        "woocommerce": "11.3.2",
+        "plugin_check": "2.2.0",
+        "shelfrelay": "0.1.5",
+        "WP_DEBUG": true,
+        "outbound_requests_attempted_and_blocked": []
+    },
+    "tests": [
+        {
+            "name": "clean activation creates all three schemas",
+            "passed": true,
+            "detail": {
+                "jobs": [
+                    "id",
+                    "source_id",
+                    "settings_hash",
+                    "status",
+                    "auto_apply",
+                    "allow_existing",
+                    "file_path",
+                    "record_cursor",
+                    "total",
+                    "policy",
+                    "service_usage",
+                    "history_added",
+                    "message",
+                    "created_at",
+                    "updated_at"
+                ],
+                "items": [
+                    "id",
+                    "job_id",
+                    "position",
+                    "status",
+                    "xml",
+                    "result",
+                    "baseline_hash",
+                    "record_key",
+                    "isbn",
+                    "product_id",
+                    "attempts",
+                    "origin",
+                    "message"
+                ],
+                "states": [
+                    "id",
+                    "source_id",
+                    "record_key",
+                    "record_reference",
+                    "isbn",
+                    "product_id",
+                    "xml",
+                    "source_hash",
+                    "checked_on",
+                    "updated_at"
+                ]
+            }
+        },
+        {
+            "name": "queue cap preserves busy behavior and exposes prepare regression",
+            "passed": true,
+            "detail": {
+                "exception": "The queue is busy. Let the current job finish before adding another feed.",
+                "prepare_notices": []
+            }
+        },
+        {
+            "name": "second activation preserves schema and existing data",
+            "passed": true,
+            "detail": "All three schemas identical; saved job and item retained."
+        },
+        {
+            "name": "quoted job ID and cancellation compare-and-set remain exact",
+            "passed": true,
+            "detail": "Exact quoted\/percent ID matched; cancelled state remained terminal."
+        },
+        {
+            "name": "scheduled path stops when an active job already exists",
+            "passed": true,
+            "detail": "Active job selected; no outgoing request attempted."
+        },
+        {
+            "name": "rejected count retains manual approval while a clean automatic job advances",
+            "passed": true,
+            "detail": {
+                "rejected": "preview",
+                "clean_auto": "applying"
+            }
+        },
+        {
+            "name": "unchanged policy queues only overdue absent history; same\/future dates stay out",
+            "passed": true,
+            "detail": {
+                "queued": [
+                    "9780000000001"
+                ],
+                "excluded": "same date, later date, present ISBN, present record key, other source",
+                "second_pass_added": 0
+            }
+        },
+        {
+            "name": "changed policy queues absent history across dates and retains identity exclusions",
+            "passed": true,
+            "detail": {
+                "queued": [
+                    "9780000000001",
+                    "9780000000002",
+                    "9780000000003"
+                ],
+                "total_including_existing": 5
+            }
+        },
+        {
+            "name": "state lookup and applying-status guard preserve checkpoint recovery",
+            "passed": true,
+            "detail": {
+                "product_id": 10,
+                "item": "applied",
+                "job": "completed"
+            }
+        },
+        {
+            "name": "cancelled applying batch does not mutate preview records",
+            "passed": true,
+            "detail": "Per-item status guard returned before store mutation."
+        },
+        {
+            "name": "failed and rejected aggregation completes with exceptions intact",
+            "passed": true,
+            "detail": "Completed with exceptions. Supported products were applied; review the remaining records."
+        },
+        {
+            "name": "receipt renders status counts and second-page offset from real rows",
+            "passed": true,
+            "detail": "Page 2 shows only the 31st row; 30 preview \/ 1 rejected counts remain correct."
+        },
+        {
+            "name": "cleanup abbreviates completed receipts and removes only expired jobs\/items",
+            "passed": true,
+            "detail": "Expired queue rows removed; completed receipt shortened; retained source preserved."
+        },
+        {
+            "name": "worker still selects active work and honors consent without network access",
+            "passed": true,
+            "detail": "Consent guard preserved; no network attempt; lock released."
+        },
+        {
+            "name": "no prepare notices or plugin PHP errors occurred",
+            "passed": true,
+            "detail": {
+                "doing_it_wrong": 0,
+                "plugin_php_errors": 0
+            }
+        }
+    ],
+    "notices": [],
+    "php_errors": [],
+    "passed": 15,
+    "failed": 0
+}

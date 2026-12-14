@@ -1,0 +1,28 @@
+{
+  "preferredVersions": {
+    "php": "8.4",
+    "wp": "7.2"
+  },
+  "constants": {
+    "WP_DEBUG": true,
+    "WP_DEBUG_LOG": true,
+    "WP_DEBUG_DISPLAY": false,
+    "SAVEQUERIES": true,
+    "DISABLE_WP_CRON": true,
+    "WP_HTTP_BLOCK_EXTERNAL": true
+  },
+  "steps": [
+    {
+      "step": "activatePlugin",
+      "pluginPath": "woocommerce/woocommerce.php"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "plugin-check/plugin.php"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php $_GET['mode']='candidate'; ob_start(); require '/wordpress/qa/run.php'; $result=ob_get_clean(); file_put_contents('/qa-output/candidate.json',$result); echo 'ShelfRelay candidate result saved.\\n';"
+    }
+  ]
+}

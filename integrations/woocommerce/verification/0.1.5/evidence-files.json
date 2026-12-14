@@ -1,0 +1,72 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 11315,
+    "sha256": "ab16a6b112f6531ab2fd33a8a47c5c3f4b4bb52337c32a242479458b40a35641"
+  },
+  {
+    "path": "baseline-blueprint.json",
+    "bytes": 714,
+    "sha256": "e0106c1e64d98725006a63d5e6f59c31e3ea904b645faaecdfabfcd796a48b60"
+  },
+  {
+    "path": "candidate-blueprint.json",
+    "bytes": 717,
+    "sha256": "a0bc0753d38dada3e7760e69e37dab79e4938f89ed9ba563222087aa3a760282"
+  },
+  {
+    "path": "fixtures/plugin-check.php",
+    "bytes": 1867,
+    "sha256": "3d6908ea98d1b6e495f3a66813fbc08ead263355b40d689db72aa033443c94cc"
+  },
+  {
+    "path": "fixtures/run.php",
+    "bytes": 21292,
+    "sha256": "730db85b927c9ed224c477611cc77222280ebf0dd0feca4379b887b096b4827a"
+  },
+  {
+    "path": "plugin-check-blueprint.json",
+    "bytes": 686,
+    "sha256": "ca98943278e8e1e36b03685d0655c06b36ebd02a3ce99147cc957ab70b4667d2"
+  },
+  {
+    "path": "results/baseline.json",
+    "bytes": 3232,
+    "sha256": "a7049b09a7b7e3f4c735ecedd356373354a1c55d8fed918ad6bbfa227fa05cab"
+  },
+  {
+    "path": "results/candidate.json",
+    "bytes": 5715,
+    "sha256": "e874e3f2746b76aba0ce4b33b6914a692a86c79aa78b5cc7b6450a7327262bf7"
+  },
+  {
+    "path": "results/final-package-metadata-qualification.json",
+    "bytes": 1795,
+    "sha256": "ff082d8e2fdfa5af52b47568bd53e3d63e62360db07d063c1012e5f3b8e8e1ab"
+  },
+  {
+    "path": "results/plugin-check-cli-limitation.json",
+    "bytes": 1009,
+    "sha256": "388022ffcfe2134ab0e36472ed1a768297a9e014bb080323fd801f5ae6041f68"
+  },
+  {
+    "path": "results/plugin-check-static.json",
+    "bytes": 4170,
+    "sha256": "e3d6323a5692f93908f81c4d07cf29d739732ff2dd3d7feded0d7235aac1f373"
+  },
+  {
+    "path": "results/tested-candidate-files.json",
+    "bytes": 1346,
+    "sha256": "33485857a03162882de0b217214340b70e4054dfe81bc3777bdca75114217969"
+  },
+  {
+    "path": "results/upload-candidate-files.json",
+    "bytes": 1346,
+    "sha256": "fc1df6d9c54700a5c8eb4a6de66bb1a6a230d5c105837b2c5cff70d391f4a735"
+  },
+  {
+    "path": "wp-content/mu-plugins/shelfrelay-qa-network.php",
+    "bytes": 404,
+    "sha256": "36a4604f26105fefd68392ceaade9a26417b3e5cf35ed79a1b4e7e630e6ba865"
+  }
+]
