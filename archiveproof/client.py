@@ -11,6 +11,7 @@ import re
 import ssl
 import stat
 import sys
+import tempfile
 
 GATEWAY_HOST = 'archiveproof.p.rapidapi.com'
 PROFILES = ('1b', '2b', '2u', '3b', '3u', '4')
@@ -216,6 +217,20 @@ def verified_artifacts(receipt, operation, profile, sources):
         raise ClientError('Receipt is incomplete or failed an integrity check.') from exc
 
 
+def check_output_parent(directory):
+    """Catch missing or unwritable output parents before a metered upload."""
+    try:
+        parent = Path(directory).parent.resolve(strict=True)
+        if not parent.is_dir():
+            raise OSError()
+        with tempfile.TemporaryFile(prefix='.archiveproof-write-check-', dir=parent) as probe:
+            probe.write(b'0')
+            probe.flush()
+    except (OSError, RuntimeError):
+        raise ClientError('Use a writable existing output parent folder. Create missing folders '
+                          'and check permissions before retrying. No API request was sent.') from None
+
+
 def save_new_directory(directory, artifacts):
     directory = Path(directory)
     try:
@@ -223,7 +238,7 @@ def save_new_directory(directory, artifacts):
     except FileExistsError as exc:
         raise ClientError('Output directory already exists; choose a new directory. Existing work is preserved.') from exc
     except OSError as exc:
-        raise ClientError('Could not create the output directory; its parent must already exist.') from exc
+        raise ClientError('Could not create the output directory; its parent must still exist and be writable.') from exc
     created = []
     try:
         for name, data in artifacts.items():
@@ -261,6 +276,7 @@ def main(argv=None):
     try:
         if args.output_dir.exists() or args.output_dir.is_symlink():
             raise ClientError('Output directory already exists; choose a new directory. Existing work is preserved.')
+        check_output_parent(args.output_dir)
         names = ('input',) if args.operation == 'validate' else ('before', 'after')
         sources = {name: read_pdf(getattr(args, name)) for name in names}
         key = read_key_file(args.key_file) if args.key_file is not None else os.environ.get('RAPIDAPI_KEY', '')

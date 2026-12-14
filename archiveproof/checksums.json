@@ -4,8 +4,8 @@
     "sha256": "16993410c0d6ea45affa3769d18b2ebacf903017aee49fc6902ee82aa4180274"
   },
   "README.md": {
-    "bytes": 10729,
-    "sha256": "55bc86a9b15c054021ffb8b7100a846a671dc4e3ae6c1f995e33ee515220c844"
+    "bytes": 10925,
+    "sha256": "5102c1b1baf5d0bf6508735984f7774ffb6c534a27df63ad601b7e7f3f4070ad"
   },
   "archive-after.pdf": {
     "bytes": 22800,
@@ -16,8 +16,8 @@
     "sha256": "5c3eb511e4ea5d13378498cb0a568330a60d28eebc9804970ae7feb7d30cabe6"
   },
   "client.py": {
-    "bytes": 14601,
-    "sha256": "11d9d0b6746dd0430b4cf2dc27a380d6349a8ad1fa498d83a6840263116220f1"
+    "bytes": 15310,
+    "sha256": "bc8a67eb69bc6b6a443af5063aac1930abeb599f7d52a30334aba0a33806c03f"
   },
   "demo/after-verapdf.xml": {
     "bytes": 2237,
@@ -42,5 +42,9 @@
   "setup_key.py": {
     "bytes": 5299,
     "sha256": "53b412ee7918b6093c5d2d7604cf8bf8ad42e9c7a538492c90d15b2183b0445f"
+  },
+  "test_client_preflight.py": {
+    "bytes": 10359,
+    "sha256": "42a6cdfc8143a46480292ef51908523268601e4c32423fd33ba3d1b06be16c13"
   }
 }

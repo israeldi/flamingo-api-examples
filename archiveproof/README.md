@@ -18,7 +18,7 @@ Send once only after reviewing the request and plan allowance; importing does no
 
 ## Get the standalone files
 
-[Download the repository ZIP](https://github.com/israeldi/flamingo-api-examples/archive/refs/heads/main.zip), extract it, and open the `archiveproof/` folder. It contains [client.py](client.py), [setup_key.py](setup_key.py), both original PDFs, checksums and the saved comparison receipt. For a fixed revision, use the [reviewed source ZIP](https://github.com/israeldi/flamingo-api-examples/archive/54f7f8d0863d92a6a71c6ae47c3ff665c1d4f550.zip). Check [checksums.json](checksums.json) and inspect the client before running it. Run `python3 client.py --help` to check your local setup without an API key or request.
+[Download the repository ZIP](https://github.com/israeldi/flamingo-api-examples/archive/refs/heads/main.zip), extract it, and open the `archiveproof/` folder. It contains [client.py](client.py), [setup_key.py](setup_key.py), both original PDFs, checksums and the saved comparison receipt. Check [checksums.json](checksums.json) and inspect the client before running it. Run `python3 client.py --help` to check your local setup without an API key or request.
 
 The private-key-file setup and `--key-file` commands below require a supported POSIX environment, such as macOS or Linux. For native Windows, start with the [Postman quickstart above](#try-the-fictional-comparison-in-postman-no-python-setup). An execution environment that already has a privately configured `RAPIDAPI_KEY` can retain the existing environment-variable route.
 
@@ -54,7 +54,9 @@ python3 client.py compare archive-before.pdf archive-after.pdf --profile 2b --ke
 
 The after sample intentionally omits XMP metadata and is noncompliant: rule6.6.2.1/test1 is added. The comparison saves the complete receipt plus before/after XML reports. It is another request, not a step the first validation needs. HTTP200 means processing completed, including a noncompliant result.
 
-Choose a new output directory every time. The client checks source/report hashes, refuses redirects and preserves existing work. It never retries automatically; a timeout can still consume allowance. An explicit invalid key file fails locally without environment fallback. Malformed key values are refused before HTTP. Key-file/setup behavior passed offline fake-key checks; the complete recorded hosted-gateway demonstration follows.
+Choose a new output directory inside an existing writable parent folder. Before uploading, the client checks that parent with a temporary one-byte write and removes the probe; a missing or unwritable parent stops the command without an API request. The final output directory and files are still created exclusively. A later filesystem or permission change can prevent saving after processing.
+
+The client checks source/report hashes, refuses redirects and preserves existing work. It never retries automatically; a timeout can still consume allowance. An explicit invalid key file fails locally without environment fallback. Malformed key values are refused before HTTP. Key-file/setup behavior passed offline fake-key checks; the complete recorded hosted-gateway demonstration follows.
 
 Profiles:1b,2b,2u,3b,3u,4. Maximum4MiB perPDF,12MiBJSON,75seconds perjob. One comparison validates two PDFs in one request. Read [the full contract](CONTRACT.md) and current marketplace pricing before a batch. Separate RapidAPI bandwidth fees can apply.
 
