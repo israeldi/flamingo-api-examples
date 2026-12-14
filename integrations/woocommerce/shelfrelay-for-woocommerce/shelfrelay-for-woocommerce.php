@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ShelfRelay for WooCommerce
  * Description: Preview and schedule supported ONIX book-feed updates through the ShelfRelay normalization service.
- * Version: 0.1.3
+ * Version: 0.1.5
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -13,7 +13,7 @@
  */
 
 defined('ABSPATH') || exit;
-define('SHELFRELAY_VERSION', '0.1.3');
+define('SHELFRELAY_VERSION', '0.1.5');
 define('SHELFRELAY_API_BASE', 'https://shelfrelay-onix.p.rapidapi.com');
 define('SHELFRELAY_FILE', __FILE__);
 define('SHELFRELAY_PATH', plugin_dir_path(__FILE__));

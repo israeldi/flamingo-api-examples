@@ -1,0 +1,96 @@
+{
+    "wordpress": "7.2",
+    "php": "8.4.28",
+    "plugin_check": "2.2.0",
+    "scope": "All non-experimental static checks through the unmodified Plugin Check CLI_Runner API; runtime SQL behavior covered separately by run.php.",
+    "checks": [
+        "i18n_usage",
+        "php_error_reporting",
+        "code_obfuscation",
+        "plugin_content",
+        "file_type",
+        "plugin_header_fields",
+        "late_escaping",
+        "safe_redirect",
+        "plugin_updater",
+        "plugin_uninstall",
+        "plugin_review_phpcs",
+        "direct_db_queries",
+        "performant_wp_query_params",
+        "enqueued_scripts_in_footer",
+        "enqueued_resources",
+        "plugin_readme",
+        "localhost",
+        "no_unfiltered_uploads",
+        "trademarks",
+        "offloading_files",
+        "write_file",
+        "setting_sanitization",
+        "prefixing",
+        "direct_db",
+        "minified_files",
+        "direct_file_access",
+        "external_admin_menu_links",
+        "menu_image_icon",
+        "wp_functions_compatibility",
+        "ai_provider",
+        "react_usage"
+    ],
+    "errors": [],
+    "warnings": {
+        "includes\/class-shelfrelay.php": {
+            "47": {
+                "1": [
+                    {
+                        "message": "Use placeholders and $wpdb-&gt;prepare(); found interpolated variable $charset at         ) $charset;&quot;",
+                        "code": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+                        "link": "http:\/\/127.0.0.1:45491\/wp-admin\/plugin-editor.php?plugin=shelfrelay-for-woocommerce%2Fshelfrelay-for-woocommerce.php&file=shelfrelay-for-woocommerce%2Fincludes%2Fclass-shelfrelay.php&line=47",
+                        "docs": "",
+                        "severity": 5
+                    }
+                ]
+            },
+            "65": {
+                "1": [
+                    {
+                        "message": "Use placeholders and $wpdb-&gt;prepare(); found interpolated variable $charset at         ) $charset;&quot;",
+                        "code": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+                        "link": "http:\/\/127.0.0.1:45491\/wp-admin\/plugin-editor.php?plugin=shelfrelay-for-woocommerce%2Fshelfrelay-for-woocommerce.php&file=shelfrelay-for-woocommerce%2Fincludes%2Fclass-shelfrelay.php&line=65",
+                        "docs": "",
+                        "severity": 5
+                    }
+                ]
+            },
+            "80": {
+                "1": [
+                    {
+                        "message": "Use placeholders and $wpdb-&gt;prepare(); found interpolated variable $charset at         ) $charset;&quot;",
+                        "code": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+                        "link": "http:\/\/127.0.0.1:45491\/wp-admin\/plugin-editor.php?plugin=shelfrelay-for-woocommerce%2Fshelfrelay-for-woocommerce.php&file=shelfrelay-for-woocommerce%2Fincludes%2Fclass-shelfrelay.php&line=80",
+                        "docs": "",
+                        "severity": 5
+                    }
+                ]
+            }
+        },
+        "includes\/class-shelfrelay-store.php": {
+            "140": {
+                "13": [
+                    {
+                        "message": "Detected usage of meta_query, possible slow query.",
+                        "code": "WordPress.DB.SlowDBQuery.slow_db_query_meta_query",
+                        "link": "http:\/\/127.0.0.1:45491\/wp-admin\/plugin-editor.php?plugin=shelfrelay-for-woocommerce%2Fshelfrelay-for-woocommerce.php&file=shelfrelay-for-woocommerce%2Fincludes%2Fclass-shelfrelay-store.php&line=140",
+                        "docs": "",
+                        "severity": 5
+                    }
+                ]
+            }
+        }
+    },
+    "outbound_requests_attempted_and_blocked": [
+        "https:\/\/api.wordpress.org\/core\/version-check\/1.7\/",
+        "https:\/\/api.wordpress.org\/plugins\/info\/1.0\/woocommerce.json",
+        "https:\/\/api.wordpress.org\/core\/version-check\/1.7\/",
+        "https:\/\/api.wordpress.org\/core\/version-check\/1.7\/"
+    ]
+}

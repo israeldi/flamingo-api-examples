@@ -1,0 +1,97 @@
+{
+    "mode": "baseline",
+    "environment": {
+        "wordpress": "7.2",
+        "php": "8.4.28",
+        "database_class": "WP_SQLite_DB",
+        "wpdb_reported_version": "8.0.38",
+        "woocommerce": "11.3.2",
+        "plugin_check": "2.2.0",
+        "shelfrelay": "0.1.3",
+        "WP_DEBUG": true,
+        "outbound_requests_attempted_and_blocked": []
+    },
+    "tests": [
+        {
+            "name": "clean activation creates all three schemas",
+            "passed": true,
+            "detail": {
+                "jobs": [
+                    "id",
+                    "source_id",
+                    "settings_hash",
+                    "status",
+                    "auto_apply",
+                    "allow_existing",
+                    "file_path",
+                    "record_cursor",
+                    "total",
+                    "policy",
+                    "service_usage",
+                    "history_added",
+                    "message",
+                    "created_at",
+                    "updated_at"
+                ],
+                "items": [
+                    "id",
+                    "job_id",
+                    "position",
+                    "status",
+                    "xml",
+                    "result",
+                    "baseline_hash",
+                    "record_key",
+                    "isbn",
+                    "product_id",
+                    "attempts",
+                    "origin",
+                    "message"
+                ],
+                "states": [
+                    "id",
+                    "source_id",
+                    "record_key",
+                    "record_reference",
+                    "isbn",
+                    "product_id",
+                    "xml",
+                    "source_hash",
+                    "checked_on",
+                    "updated_at"
+                ]
+            }
+        },
+        {
+            "name": "queue cap preserves busy behavior and exposes prepare regression",
+            "passed": true,
+            "detail": {
+                "exception": "The queue is busy. Let the current job finish before adding another feed.",
+                "prepare_notices": [
+                    {
+                        "function": "wpdb::prepare",
+                        "message": "The query argument of wpdb::prepare() must have a placeholder.",
+                        "since": "3.9.0"
+                    }
+                ]
+            }
+        }
+    ],
+    "notices": [
+        {
+            "function": "wpdb::prepare",
+            "message": "The query argument of wpdb::prepare() must have a placeholder.",
+            "since": "3.9.0"
+        }
+    ],
+    "php_errors": [
+        {
+            "level": 1024,
+            "message": "Function wpdb::prepare was called <strong>incorrectly<\/strong>. The query argument of wpdb::prepare() must have a placeholder. Please see <a href=\"https:\/\/developer.wordpress.org\/advanced-administration\/debug\/debug-wordpress\/\">Debugging in WordPress<\/a> for more information. (This message was added in version 3.9.0.)",
+            "file": "\/wordpress\/wp-includes\/functions.php",
+            "line": 6374
+        }
+    ],
+    "passed": 2,
+    "failed": 0
+}

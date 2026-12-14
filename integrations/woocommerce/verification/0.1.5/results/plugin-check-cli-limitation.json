@@ -1,0 +1,17 @@
+{
+  "cli_command": "wp plugin check shelfrelay-for-woocommerce --require=/wordpress/wp-content/plugins/plugin-check/cli.php --format=json",
+  "cli_status": "Incomplete: PHP_CodeSniffer stdin compatibility failure before a complete result",
+  "observed_error": "TypeError: fclose(): Argument #1 ($stream) must be of type resource, false given",
+  "error_file": "plugin-check/vendor/squizlabs/php_codesniffer/src/Config.php",
+  "error_line": 466,
+  "cause": "PHP_CodeSniffer opens php://stdin; it returned false in the Playground emulated CLI.",
+  "static_alternative": "Unmodified Plugin Check CLI_Runner API initialized after WordPress loads; standard WordPress admin includes loaded by test fixture.",
+  "static_result": {
+    "completed_checks": 31,
+    "errors": 0,
+    "warnings": 4
+  },
+  "runtime_result": "Plugin Check runtime suite incomplete. Separate actual WordPress/SQLite plugin regression: 15 passed, 0 failed.",
+  "source_or_vendor_changes_for_checker": false,
+  "suppressed_findings": false
+}
