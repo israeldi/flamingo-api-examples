@@ -2,7 +2,7 @@
 Contributors: idiego612
 Tags: woocommerce, onix, books, catalog, import
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.1.5
 License: GPLv2 or later

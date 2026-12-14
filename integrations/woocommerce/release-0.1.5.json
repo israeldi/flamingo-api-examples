@@ -1,12 +1,12 @@
 {
   "product": "ShelfRelay for WooCommerce",
   "version": "0.1.5",
-  "status": "tested review candidate; WordPress.org upload pending",
+  "status": "uploaded to existing WordPress.org review; manual approval pending",
   "license": "GPL-2.0-or-later",
   "source_base_commit": "530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c",
   "zip": "downloads/shelfrelay-for-woocommerce-0.1.5.zip",
-  "zip_bytes": 42932,
-  "zip_sha256": "dc4430b1bfa04a0c920f90077bbe6994839591c9971caa852f267a1dee67e58a",
+  "zip_bytes": 42933,
+  "zip_sha256": "b49b68de858aa111b647e638387079877f04f3aacf2537581a40e7340a23afd1",
   "source_files_sha256": {
     "LICENSE.txt": "4f2416509c30c4f0c4de101cc30c571e3be33fdb5c42cabc0d2915e8ed5ea51e",
     "assets/admin.css": "96565eae7629c29febd5c181e8b5e2836662c2f6b6f57fc0074152999abfbf32",
@@ -15,7 +15,7 @@
     "includes/class-shelfrelay-feed.php": "8ba4df0bc51a720bcb41e10e13b6f2797a219619ed7bd0d62a81acd74260d0cf",
     "includes/class-shelfrelay-store.php": "a26b144db95648e3c98635dc9153f878828a5cef075c0cd1502d0c4fc50fcdbd",
     "includes/class-shelfrelay.php": "0edc9bb659f9fe4d74755ac841e343499d9f12b6264e8d2496f37d714f95163d",
-    "readme.txt": "ce377aa6663f1ea5e45959b8756bee358c49cd2f4bc6ce710f7230c84389a894",
+    "readme.txt": "789f6802a46fdab83e41821f926862f75793f4b372328962a1441cbad2ce4697",
     "shelfrelay-for-woocommerce.php": "f31b076e9fd7516bcbd8637d35e82c21af59a14bdc504c6a3fc43caa53089678"
   },
   "changes": [
@@ -42,9 +42,10 @@
     "reports": [
       "verification/0.1.5/results/candidate.json",
       "verification/0.1.5/results/baseline.json",
-      "verification/0.1.5/results/plugin-check-static.json"
+      "verification/0.1.5/results/plugin-check-static.json",
+      "verification/0.1.5/results/final-package-metadata-qualification.json"
     ],
-    "package": "Nine files, CRC pass, extracted bytes exactly match the runtime-tested source hashes.",
+    "package": "Nine files, CRC pass. All PHP, assets and license match the runtime-tested bytes; readme Tested up to updated from 7.1 to actual tested WordPress 7.2 after native upload validation.",
     "plugin_check": {
       "version": "2.2.0",
       "status": "31 non-experimental static checks completed through the unmodified Plugin Check API",
@@ -67,10 +68,21 @@
   },
   "distribution": {
     "wordpress_org_submission_slug": "shelfrelay-for-woocommerce",
-    "wordpress_org_candidate_uploaded": false,
+    "wordpress_org_candidate_uploaded": true,
     "wordpress_org_approved": false,
     "wordpress_org_review_reply_sent": false,
     "previous_zip": "downloads/shelfrelay-for-woocommerce-0.1.3.zip",
-    "previous_versions_preserved": true
+    "previous_versions_preserved": true,
+    "initial_upload_attempt": {
+      "accepted": false,
+      "reason": "outdated_tested_upto_header: 7.1 < 7.2",
+      "initial_zip_sha256": "dc4430b1bfa04a0c920f90077bbe6994839591c9971caa852f267a1dee67e58a",
+      "correction": "Readme header now states actual tested WordPress 7.2; no runtime-code changes."
+    },
+    "upload_date": "2026-12-14",
+    "upload_confirmation": "New version of ShelfRelay for WooCommerce uploaded for review.",
+    "native_upload_scan": "Accepted after correcting the Tested up to header to actual tested WordPress 7.2.",
+    "submitted_file": "shelfrelay-for-woocommerce-0.1.5.zip",
+    "submitted_version": "0.1.5"
   }
 }

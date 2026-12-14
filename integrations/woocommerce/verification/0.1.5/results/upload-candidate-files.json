@@ -1,0 +1,47 @@
+[
+  {
+    "path": "LICENSE.txt",
+    "bytes": 17985,
+    "sha256": "4f2416509c30c4f0c4de101cc30c571e3be33fdb5c42cabc0d2915e8ed5ea51e"
+  },
+  {
+    "path": "assets/admin.css",
+    "bytes": 6549,
+    "sha256": "96565eae7629c29febd5c181e8b5e2836662c2f6b6f57fc0074152999abfbf32"
+  },
+  {
+    "path": "assets/admin.js",
+    "bytes": 1220,
+    "sha256": "d530ef574aa75decad7fdad5af964f50733d5f0b12f7f3dc0cbc71532ed4eb22"
+  },
+  {
+    "path": "includes/class-shelfrelay-api.php",
+    "bytes": 3433,
+    "sha256": "a543f7890bf949d095f0e80d38b311ae98bf906f16aea461fa941362a03c027e"
+  },
+  {
+    "path": "includes/class-shelfrelay-feed.php",
+    "bytes": 10204,
+    "sha256": "8ba4df0bc51a720bcb41e10e13b6f2797a219619ed7bd0d62a81acd74260d0cf"
+  },
+  {
+    "path": "includes/class-shelfrelay-store.php",
+    "bytes": 12154,
+    "sha256": "a26b144db95648e3c98635dc9153f878828a5cef075c0cd1502d0c4fc50fcdbd"
+  },
+  {
+    "path": "includes/class-shelfrelay.php",
+    "bytes": 72203,
+    "sha256": "0edc9bb659f9fe4d74755ac841e343499d9f12b6264e8d2496f37d714f95163d"
+  },
+  {
+    "path": "readme.txt",
+    "bytes": 12598,
+    "sha256": "789f6802a46fdab83e41821f926862f75793f4b372328962a1441cbad2ce4697"
+  },
+  {
+    "path": "shelfrelay-for-woocommerce.php",
+    "bytes": 1319,
+    "sha256": "f31b076e9fd7516bcbd8637d35e82c21af59a14bdc504c6a3fc43caa53089678"
+  }
+]

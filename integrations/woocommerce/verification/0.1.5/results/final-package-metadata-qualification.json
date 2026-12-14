@@ -1,0 +1,41 @@
+{
+  "change_type": "metadata_only",
+  "upload_rejection_reported_by_parent": "outdated_tested_upto_header: 7.1 < 7.2",
+  "changed_file": "readme.txt",
+  "old_line": "Tested up to: 7.1",
+  "new_line": "Tested up to: 7.2",
+  "exact_single_line_replacement_verified": true,
+  "old_sha256": "ce377aa6663f1ea5e45959b8756bee358c49cd2f4bc6ce710f7230c84389a894",
+  "new_sha256": "789f6802a46fdab83e41821f926862f75793f4b372328962a1441cbad2ce4697",
+  "old_bytes": 12598,
+  "new_bytes": 12598,
+  "unchanged_files": [
+    "LICENSE.txt",
+    "assets/admin.css",
+    "assets/admin.js",
+    "includes/class-shelfrelay-api.php",
+    "includes/class-shelfrelay-feed.php",
+    "includes/class-shelfrelay-store.php",
+    "includes/class-shelfrelay.php",
+    "shelfrelay-for-woocommerce.php"
+  ],
+  "unchanged_php_files": [
+    "includes/class-shelfrelay-api.php",
+    "includes/class-shelfrelay-feed.php",
+    "includes/class-shelfrelay-store.php",
+    "includes/class-shelfrelay.php",
+    "shelfrelay-for-woocommerce.php"
+  ],
+  "runtime_tested_wordpress": "7.2",
+  "runtime_tests_repeated_after_metadata_change": false,
+  "runtime_scope": "Recorded 15 passing checks exercised unchanged PHP code and SQL behavior; original full-file hashes are preserved separately.",
+  "static_metadata_scope": "Earlier 31-check static result applies to original candidate. Remote version/metadata requests were blocked; no revised-header validation is claimed.",
+  "native_upload_validation": "Not established by this evidence; use actual native upload response.",
+  "zip_mutated_by_qa_agent": false,
+  "final_zip": {
+    "filename": "shelfrelay-for-woocommerce-0.1.5.zip",
+    "bytes": 42933,
+    "sha256": "b49b68de858aa111b647e638387079877f04f3aacf2537581a40e7340a23afd1",
+    "read_only_independently_verified": true
+  }
+}

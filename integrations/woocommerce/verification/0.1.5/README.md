@@ -4,9 +4,21 @@ Date: 2026-12-14. This folder records isolated local verification of the SQL ide
 
 ## Result
 
-The exact candidate in `results/tested-candidate-files.json` passed 15 of 15 checks with `WP_DEBUG=true`. The submitted 0.1.3 baseline reproduced the original `wpdb::prepare()` notice in the three-active-job queue-cap path; the corrected 0.1.5 candidate preserved the same queue-busy exception without that notice. Both baseline checks passed.
+The original 0.1.5 candidate in `results/tested-candidate-files.json` passed 15 of 15 checks with `WP_DEBUG=true`. The submitted 0.1.3 baseline reproduced the original `wpdb::prepare()` notice in the three-active-job queue-cap path; the corrected 0.1.5 candidate preserved the same queue-busy exception without that notice. Both baseline checks passed. A subsequent one-line readme metadata correction is qualified separately below; the historical run hashes and results remain unchanged.
 
 The candidate main-class SHA-256 is `0edc9bb659f9fe4d74755ac841e343499d9f12b6264e8d2496f37d714f95163d`. The baseline comes from repository commit `530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c`, under `integrations/woocommerce/shelfrelay-for-woocommerce`; its main-class SHA-256 is `5e6b455408d5f80f8bfe1c0cc3761d49a67375d7a622a08e7ebe95434e218952`.
+
+## Metadata-only upload correction
+
+The initial 0.1.5 upload was rejected with `outdated_tested_upto_header` because its readme still said `Tested up to: 7.1` while WordPress.org required 7.2. The actual runtime above already used WordPress 7.2, so the candidate readme was corrected to `Tested up to: 7.2`.
+
+An independent byte comparison confirmed that this is the sole change from the runtime-tested files. All eight other files, including all five PHP files, remain byte-identical. The readme retains the same 12,598-byte length; its SHA-256 changed from `ce377aa6663f1ea5e45959b8756bee358c49cd2f4bc6ce710f7230c84389a894` to `789f6802a46fdab83e41821f926862f75793f4b372328962a1441cbad2ce4697`.
+
+- `results/tested-candidate-files.json` preserves the original files actually exercised by the recorded runtime and static checks.
+- `results/upload-candidate-files.json` records the corrected candidate's current files.
+- `results/final-package-metadata-qualification.json` records the exact change and unchanged-file comparison.
+
+The runtime tests were not repeated for this metadata-only edit. The PHP code and SQL behavior covered by those tests are unchanged. The earlier static checker's remote version requests were blocked, so its result did not validate this header against current WordPress.org requirements. The rebuilt ZIP is 42,933 bytes with SHA-256 `b49b68de858aa111b647e638387079877f04f3aacf2537581a40e7340a23afd1`; this was independently read back. Acceptance of the revised ZIP must be recorded from the actual native upload response; this evidence does not claim it.
 
 ## Actual environment
 

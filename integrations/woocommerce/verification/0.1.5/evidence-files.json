@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 9586,
-    "sha256": "870cf2685780f1567442c690a100a4a49e55a2326a8fca566c014dbce5108c6c"
+    "bytes": 11315,
+    "sha256": "ab16a6b112f6531ab2fd33a8a47c5c3f4b4bb52337c32a242479458b40a35641"
   },
   {
     "path": "baseline-blueprint.json",
@@ -40,6 +40,11 @@
     "sha256": "e874e3f2746b76aba0ce4b33b6914a692a86c79aa78b5cc7b6450a7327262bf7"
   },
   {
+    "path": "results/final-package-metadata-qualification.json",
+    "bytes": 1795,
+    "sha256": "ff082d8e2fdfa5af52b47568bd53e3d63e62360db07d063c1012e5f3b8e8e1ab"
+  },
+  {
     "path": "results/plugin-check-cli-limitation.json",
     "bytes": 1009,
     "sha256": "388022ffcfe2134ab0e36472ed1a768297a9e014bb080323fd801f5ae6041f68"
@@ -53,6 +58,11 @@
     "path": "results/tested-candidate-files.json",
     "bytes": 1346,
     "sha256": "33485857a03162882de0b217214340b70e4054dfe81bc3777bdca75114217969"
+  },
+  {
+    "path": "results/upload-candidate-files.json",
+    "bytes": 1346,
+    "sha256": "fc1df6d9c54700a5c8eb4a6de66bb1a6a230d5c105837b2c5cff70d391f4a735"
   },
   {
     "path": "wp-content/mu-plugins/shelfrelay-qa-network.php",
