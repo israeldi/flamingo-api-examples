@@ -2,12 +2,13 @@
 
 Preview supported ONIX book-feed updates before applying them to a WooCommerce catalogue. The connector is free and licensed under GPLv2 or later. Processing requires a separate subscribed RapidAPI application key; review the current plans before an initial compatibility check.
 
-**[Download the installable review candidate — 0.1.3](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.3.zip)**
+**[Download the installable review candidate — 0.1.5](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/38e644f1a467f183fd1b4d2990b2b3e854ff39ff/integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.5.zip)**
 
-**Submitted review candidate — start on staging.** Version 0.1.3 was uploaded to the existing WordPress.org submission on November 24, 2026. Project/account verification and directory approval remain pending. [PR #1](https://github.com/israeldi/flamingo-api-examples/pull/1) remains a draft and is unmerged. The ZIP, source and qualification links below all point to the same frozen candidate commit. The [previous 0.1.2 ZIP](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.2.zip) is retained unchanged.
+**Submitted review candidate — start on staging.** WordPress.org accepted version 0.1.5 as an update to the existing submission on December 14, 2026, and the reviewer was notified. **Manual approval and directory publication remain pending.** [PR #4](https://github.com/israeldi/flamingo-api-examples/pull/4) records the correction. The ZIP, source, plugin readme and qualification links below point to the same frozen candidate commit. The [previous 0.1.3 ZIP](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/38e644f1a467f183fd1b4d2990b2b3e854ff39ff/integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.3.zip) is retained unchanged.
 
-- [Matching 0.1.3 plugin source and license](https://github.com/israeldi/flamingo-api-examples/tree/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/shelfrelay-for-woocommerce/)
-- [Version, checksums and qualification](https://github.com/israeldi/flamingo-api-examples/blob/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/release-0.1.3.json)
+- [Matching 0.1.5 plugin source and license](https://github.com/israeldi/flamingo-api-examples/tree/38e644f1a467f183fd1b4d2990b2b3e854ff39ff/integrations/woocommerce/shelfrelay-for-woocommerce/)
+- [Version, checksums and qualification](https://github.com/israeldi/flamingo-api-examples/blob/38e644f1a467f183fd1b4d2990b2b3e854ff39ff/integrations/woocommerce/release-0.1.5.json)
+- [Actual test results and limits](https://github.com/israeldi/flamingo-api-examples/tree/38e644f1a467f183fd1b4d2990b2b3e854ff39ff/integrations/woocommerce/verification/0.1.5/)
 - [Preview-first walkthrough](https://rapidapi.com/IsraelDiego/api/shelfrelay-onix/tutorials/import-onix-into-woocommerce%3A-a-preview-first-walkthrough)
 - [API plans and complete contract](https://rapidapi.com/IsraelDiego/api/shelfrelay-onix)
 - [Guide hub](https://flamingo-api-guides.flatemu1.chatgpt.site/onix-to-woocommerce/)
@@ -19,10 +20,10 @@ Preview supported ONIX book-feed updates before applying them to a WooCommerce c
 - [See how to keep merchant-managed WooCommerce stock counts](https://israeldi.github.io/shelfrelay-woocommerce-stock/).
 - [Watch the one-book ShelfRelay preview and follow its checkpoints](https://israeldi.github.io/products/shelfrelay-onix-demo/).
 
-The versioned ZIP is 42,841 bytes. Its SHA-256 is:
+The versioned ZIP is 42,933 bytes. Its SHA-256 is:
 
 ```text
-acab8fd59c403422054b8f8787ca4a84573ed320c7ddebf3bc79d57019dd029a
+b49b68de858aa111b647e638387079877f04f3aacf2537581a40e7340a23afd1
 ```
 
 ## Install and preview on staging
@@ -47,15 +48,21 @@ Connector feeds are plain XML, up to 25 MiB and 5,000 retained ISBN records. API
 
 Previews, scheduled date refreshes and retries consume allowance. Marketplace Requests and backend record/upload caps have separate accounting periods; platform bandwidth fees may also apply. Review current plans before scheduling a large catalogue.
 
-Supplier credentials stay on the WordPress host. Product XML, required previous source state and policy pass through RapidAPI and ShelfRelay. Keep application keys, supplier credentials and confidential catalogues out of public issues. See the included [matching 0.1.3 plugin readme](https://github.com/israeldi/flamingo-api-examples/blob/530123c2a7a2c3dc1ed0a4f80a909d9bb3a8b16c/integrations/woocommerce/shelfrelay-for-woocommerce/readme.txt) for retention, staging, scheduling and recovery details.
+Supplier credentials stay on the WordPress host. Product XML, required previous source state and policy pass through RapidAPI and ShelfRelay. Keep application keys, supplier credentials and confidential catalogues out of public issues. See the included [matching 0.1.5 plugin readme](https://github.com/israeldi/flamingo-api-examples/blob/38e644f1a467f183fd1b4d2990b2b3e854ff39ff/integrations/woocommerce/shelfrelay-for-woocommerce/readme.txt) for retention, staging, scheduling and recovery details.
 
 ## Release and verification status
 
-Version 0.1.3 replaces the direct file-upload move with WordPress upload handling while preserving private staging outside both web roots. It also identifies Israel Diego as the author and idiego612 as the WordPress.org contributor. The product name and slug are unchanged. See the versioned release record for focused verification and its limits.
+Version 0.1.5 prepares dynamic table identifiers in 27 SELECT queries and three activation statements, binds the retained-history policy/date conditions, and corrects the queue-cap `prepare()` call. It preserves the earlier WordPress upload-handling correction, private staging, product name, slug and service behavior.
 
-Historical qualification belongs to version 0.1.2: that source release passed 50 local WooCommerce web workflow checks, 16 private-staging checks, 31 connector contract checks and the official WordPress Plugin Check. Those results have not been rerun as a full suite for 0.1.3 and should not be read as new qualification of this candidate.
+The corrected PHP code passed **15 of 15 activation and SQL workflow checks**, using WordPress 7.2, PHP 8.4.28, WooCommerce 11.3.2 and `WP_DEBUG=true` in a clean Playground/SQLite installation. Two baseline checks passed; the queue-limit case reproduced the original prepare notice while confirming the same queue-busy outcome. The [complete evidence](https://github.com/israeldi/flamingo-api-examples/tree/38e644f1a467f183fd1b4d2990b2b3e854ff39ff/integrations/woocommerce/verification/0.1.5/) includes the exact tested and uploaded file hashes.
 
-This is direct GitHub distribution. **WordPress.org received 0.1.2 on October 31, 2026. Its November 2 review requested WordPress upload handling and clarification of the author identity.** The corrected 0.1.3 ZIP was uploaded to that existing submission on November 24, 2026, and the author clarification/review reply was sent in the original thread. The November 25 response requested further project/account evidence; the [published maintainer statement](wordpressorg-verification.md) is available for review. Manual approval and directory publication remain pending. Installing this connector does not change the hosted API runtime.
+Plugin Check 2.2.0 completed **31 static checks with 0 errors and 4 unsuppressed warnings**. Three warnings concern the WordPress-generated charset/collation clause used during table creation; the fourth concerns an unchanged product-metadata query's possible performance cost. The checker’s WordPress.org metadata requests were blocked by the test guard, and its CLI runtime suite was incomplete under the emulated CLI. Native MySQL and live external-service processing were not qualified.
+
+The first upload check rejected the old `Tested up to: 7.1` header. Only that readme line changed to **7.2**, the version actually tested, before the accepted upload. All five PHP files, both assets and the license remained byte-identical. The runtime and static results therefore describe that same code; the [metadata qualification](https://github.com/israeldi/flamingo-api-examples/blob/38e644f1a467f183fd1b4d2990b2b3e854ff39ff/integrations/woocommerce/verification/0.1.5/results/final-package-metadata-qualification.json) records the subsequent readme change.
+
+Earlier full-workflow results belong to version 0.1.2. That source release passed 50 local WooCommerce web workflow checks, 16 private-staging checks, 31 connector contract checks and the official WordPress Plugin Check. Those historical suites are separate from the focused 0.1.5 checks above.
+
+This is direct GitHub distribution. WordPress.org received 0.1.2 on October 31 and the upload-handling correction 0.1.3 on November 24, 2026. The December 8 SQL review led to this 0.1.5 package, which was accepted for review on December 14; a response was sent in the original reviewer conversation. The earlier [dated maintainer statement](wordpressorg-verification.md) remains available. **Manual approval and directory publication remain pending.** Installing this connector does not change the hosted API runtime.
 
 Israel Diego publishes the connector and processing service. This repository's introductory documentation was prepared with AI assistance.
 
