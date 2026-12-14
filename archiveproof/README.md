@@ -18,7 +18,7 @@ Send once only after reviewing the request and plan allowance; importing does no
 
 ## Get the standalone files
 
-[Download the repository ZIP](https://github.com/israeldi/flamingo-api-examples/archive/refs/heads/main.zip), extract it, and open the `archiveproof/` folder. It contains [client.py](client.py), [setup_key.py](setup_key.py), both original PDFs, checksums and the saved comparison receipt. Check [checksums.json](checksums.json) and inspect the client before running it. Run `python3 client.py --help` to check your local setup without an API key or request.
+[Download the repository ZIP](https://github.com/israeldi/flamingo-api-examples/archive/refs/heads/main.zip), extract it, and open the `archiveproof/` folder. It contains [client.py](client.py), [setup_key.py](setup_key.py), both original PDFs, checksums and the saved comparison receipt. For a fixed revision containing the destination preflight fix, use the [reviewed source ZIP](https://github.com/israeldi/flamingo-api-examples/archive/7cf131f87ecfd9ad25af5e6a0ede6ae79b2c271b.zip). Check [checksums.json](checksums.json) and inspect the client before running it. Run `python3 client.py --help` to check your local setup without an API key or request.
 
 The private-key-file setup and `--key-file` commands below require a supported POSIX environment, such as macOS or Linux. For native Windows, start with the [Postman quickstart above](#try-the-fictional-comparison-in-postman-no-python-setup). An execution environment that already has a privately configured `RAPIDAPI_KEY` can retain the existing environment-variable route.
 
