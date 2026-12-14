@@ -13,6 +13,7 @@ import json
 import os
 import re
 import ssl
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -159,6 +160,21 @@ def optimize(archive, budget_bytes, mode, *, key, host, connection_factory=None)
         connection.close()
 
 
+def check_output_folders(paths):
+    """Catch missing or unwritable output folders before a metered upload."""
+    try:
+        parents = {path.parent.resolve(strict=True) for path in paths}
+        if any(not parent.is_dir() for parent in parents):
+            raise OSError()
+        for parent in parents:
+            with tempfile.TemporaryFile(prefix='.creativepack-write-check-', dir=parent) as probe:
+                probe.write(b'0')
+                probe.flush()
+    except (OSError, RuntimeError):
+        raise ClientError('Use writable existing output folders. Create missing folders '
+                          'and check permissions before retrying. No API request was sent.') from None
+
+
 def save_new_outputs(output_path, report_path, output, report):
     output_path, report_path = Path(output_path), Path(report_path)
     if output_path.resolve() == report_path.resolve():
@@ -207,6 +223,7 @@ def main():
         for path in (args.output, args.report):
             if path.exists() or path.is_symlink():
                 raise ClientError('Output paths must be new; existing files were preserved.')
+        check_output_folders((args.output, args.report))
         if args.output.resolve() == args.report.resolve():
             raise ClientError('Choose two different new output paths.')
         if not args.archive.is_file() or not 0 < args.archive.stat().st_size <= MAX_ZIP:
