@@ -10,7 +10,7 @@ A PowerPoint deck can contain two stored versions of a number: the chart cache a
 
 This original video visualizes the recorded fictional 20-versus-999 finding below. It has no audio and does not show a new checker run or a PowerPoint rendering test. AI assisted the demonstration. The source files and full receipt remain linked below.
 
-[Explore the recorded evidence in your browser](https://chartreceipt-demo.idiego612.chatgpt.site/). This static reader presents the existing fictional receipt, including the 20-versus-999 finding, coverage and unchanged downloads; it does not run the checker.
+[Check your deck's structure in your browser](https://chartreceipt-demo.idiego612.chatgpt.site/#deck-structure) before purchase, or explore the existing fictional receipt. The free structure check identifies referenced native chart parts and embedded-workbook relationship candidates. It does not compare values or guarantee that the paid check will complete. Selected files stay in your browser for this check. The recorded 20-versus-999 finding, coverage and original downloads remain separate.
 
 Follow the [PowerPoint chart evidence walkthrough](https://israeldi.github.io/chartreceipt/) to trace the differing values from the chart cache and the embedded workbook.
 
@@ -44,7 +44,7 @@ Three references were checked: the series name, categories and numeric values. S
 - [Complete JSON receipt](samples/mismatch.json)
 - [Sample provenance and SHA-256 identities](samples/provenance.json)
 
-These samples demonstrate the result. To check another deck, use the purchased skill through your Agensi-connected agent.
+These samples demonstrate the result. To compare chart and workbook values in another deck, use the purchased skill through your Agensi-connected agent.
 
 ## What the reports mean
 
