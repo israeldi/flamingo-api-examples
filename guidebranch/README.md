@@ -12,7 +12,7 @@ Read the [GuideBranch walkthrough](https://israeldi.github.io/guidebranch/) for 
 
 ## Watch the 45-second walkthrough
 
-[Open the video](guidebranch-not-sure-45s.mp4) · [English captions and timed transcript](guidebranch-not-sure.en.srt)
+[Watch on YouTube](https://www.youtube.com/shorts/xkY62DZufsA) · [Open the video](guidebranch-not-sure-45s.mp4) · [English captions and timed transcript](guidebranch-not-sure.en.srt)
 
 This silent, caption-led walkthrough combines the original fictional TableNest screenshot with labeled explanatory diagrams. It illustrates **Not sure → Ask the support owner**, clearing later answers when an earlier answer changes, and saving the current answer path locally as Markdown or JSON.
 
