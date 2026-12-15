@@ -12,6 +12,18 @@ Check authorized PDF bytes against an explicit PDF/A profile, or compare rule-le
 
 Import the [ArchiveProof OpenAPI description](openapi.yaml) to inspect the request fields and receipt schemas for single-PDF validation and before/after comparison. The description uses the public RapidAPI consumer gateway. The [full contract](CONTRACT.md) explains how to interpret the results.
 
+## When there is no PDF/A validation report
+
+Keep the input hash, requested PDF/A profile, validator version, and processing error with your migration records. The presence of a readable PDF or a zero count of recorded rule failures cannot supply a missing conformance verdict.
+
+| Evidence available for this input and profile | What to record |
+| --- | --- |
+| Complete report with a compliant result | Compliant for the tested profile |
+| Complete report with a noncompliant result | Noncompliant for the tested profile. Save the failed rules and original report. |
+| Parser error, timeout, or absent report | Validation evidence unavailable. Keep the error for diagnosis and leave the conformance verdict open. |
+
+In the [saved fictional comparison](demo/receipt.json), the after document has a noncompliant verdict and an [original XML report](demo/after-verapdf.xml) containing the failed rule. For an example of a parser error that prevented a report from being produced, see [veraPDF’s upstream issue](https://github.com/veraPDF/veraPDF-library/issues/1657).
+
 ## Try the fictional comparison in Postman (no Python setup)
 
 Open the [public ArchiveProof collection](https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/collection/74c66hf/archiveproof-fictional-pdf-a-comparison?sideView=agentMode) and fork it into your own workspace, or choose **Import → paste URL** in your workspace and import this [ArchiveProof collection JSON](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/postman/archiveproof.postman_collection.json). Its single comparison request embeds the original fictional before/after PDFs in a raw JSON body and selects PDF/A-2b. No local file picker is required. Review the [current ArchiveProof listing and plan](https://rapidapi.com/IsraelDiego/api/archiveproof) and configure your subscribed `rapidapi_key` as a local value only, leaving the shared value empty.

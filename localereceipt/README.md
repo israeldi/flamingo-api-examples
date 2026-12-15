@@ -10,6 +10,16 @@ Follow the [LocaleReceipt JSON review guide](https://israeldi.github.io/localere
 
 For the fictional greeting in these files, run a free, separate [named-placeholder check](https://gist.github.com/israeldi/c1c655ffe4efd068a6e169f347ab5f21) to see what happens when a translation drops, renames, or repeats `{name}`. The example checks simple named placeholders and complements LocaleReceipt’s source and translation review.
 
+## Check the target file before a fallback obscures a missing key
+
+A fallback locale can supply text on screen while the requested language still lacks a key. Check the target bundle directly during release review. In the fictional example, the [current English source](proof-current.json) adds `retry` and the [French bundle](proof-fr.json) lacks it. Save both files in the same directory and run this check with `jq`.
+
+```sh
+jq 'has("retry")' proof-current.json proof-fr.json
+```
+
+The two lines should read `true` then `false`. The [recorded LocaleReceipt](receipt.json) marks `/retry` as a missing translation. Review the French copy before release and test your application’s configured fallback separately. [i18next fallback documentation](https://www.i18next.com/principles/fallback)
+
 ## Video walkthrough
 
 [Watch the 55-second caption-led walkthrough](https://www.youtube.com/shorts/QdhIFlu61LE) of the four fictional rows below. It visualizes the recorded LocaleReceipt 0.1.0 standalone helper output (verification dated 2026-11-02 UTC), not a buyer session or a new run. Created by Israel Diego with AI assistance.
