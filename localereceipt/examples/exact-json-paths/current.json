@@ -1,0 +1,5 @@
+{
+  "checkout": {"button": "Start free trial"},
+  "checkout.button": "Pay by card",
+  "labels": {"a/b": "VAT receipt", "a~b": "Order reference"}
+}

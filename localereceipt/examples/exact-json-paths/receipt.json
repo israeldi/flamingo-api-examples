@@ -1,0 +1,111 @@
+{
+  "inputs": {
+    "current": {
+      "bytes": 147,
+      "name": "current.json",
+      "nodes": 7,
+      "sha256": "7360d583e225fc593858bea501359c45379f3bb86b469d22229402ac04bb04cc",
+      "string_leaves": 4
+    },
+    "previous": {
+      "bytes": 131,
+      "name": "previous.json",
+      "nodes": 7,
+      "sha256": "915e752a8551329e7eae0609450e72bed78fac96520bbd738e0592314c1b3fcd",
+      "string_leaves": 4
+    },
+    "targets": [
+      {
+        "bytes": 130,
+        "label": "fr",
+        "name": "fr.json",
+        "nodes": 7,
+        "sha256": "d5646cdb4e7f0015d06d7c8699dacd2c0ce4dec89d5afb231170c863299390a6",
+        "string_leaves": 4
+      }
+    ]
+  },
+  "policy": {
+    "approval": "not_granted",
+    "comparison": "exact_decoded_JSON_strings_and_node_kinds",
+    "originals_modified": false,
+    "runtime_compatibility": "not_assessed",
+    "selected_targets_only": true,
+    "strings": "opaque",
+    "template_validation": "not_assessed",
+    "translation_quality": "not_assessed"
+  },
+  "product_version": "0.1.0",
+  "schema_version": "localereceipt.review.v1",
+  "source_summary": {
+    "added": 0,
+    "changed": 3,
+    "current_keys": 4,
+    "previous_keys": 4,
+    "removed": 0,
+    "structure_changes": 0,
+    "unchanged": 1
+  },
+  "structure_changes": [],
+  "targets": [
+    {
+      "label": "fr",
+      "rows": [
+        {
+          "current_kind": "string",
+          "current_text": "Start free trial",
+          "pointer": "/checkout/button",
+          "previous_kind": "string",
+          "previous_text": "Pay now",
+          "reasons": [
+            "source_changed"
+          ],
+          "source_change": "changed",
+          "target_kind": "string",
+          "target_state": "present",
+          "target_text": "Payer maintenant"
+        },
+        {
+          "current_kind": "string",
+          "current_text": "Order reference",
+          "pointer": "/labels/a~0b",
+          "previous_kind": "string",
+          "previous_text": "Order number",
+          "reasons": [
+            "source_changed",
+            "target_empty"
+          ],
+          "source_change": "changed",
+          "target_kind": "string",
+          "target_state": "empty",
+          "target_text": ""
+        },
+        {
+          "current_kind": "string",
+          "current_text": "VAT receipt",
+          "pointer": "/labels/a~1b",
+          "previous_kind": "string",
+          "previous_text": "Receipt",
+          "reasons": [
+            "source_changed"
+          ],
+          "source_change": "changed",
+          "target_kind": "string",
+          "target_state": "present",
+          "target_text": "Reçu"
+        }
+      ],
+      "summary": {
+        "added_source_rows": 0,
+        "changed_source_rows": 3,
+        "removed_source_rows": 0,
+        "rows_needing_review": 3,
+        "target_empty": 1,
+        "target_extra": 0,
+        "target_missing": 0,
+        "target_structure_mismatch": 0,
+        "unchanged_present": 1
+      }
+    }
+  ]
+}

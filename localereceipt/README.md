@@ -20,6 +20,10 @@ jq 'has("retry")' proof-current.json proof-fr.json
 
 The two lines should read `true` then `false`. The [recorded LocaleReceipt](receipt.json) marks `/retry` as a missing translation. Review the French copy before release and test your application’s configured fallback separately. [i18next fallback documentation](https://www.i18next.com/principles/fallback)
 
+## Find the exact key when two JSON paths look alike
+
+[Try the exact JSON paths example](examples/exact-json-paths/README.md). Use its fictional inputs and offline receipt to see which checkout label changed, and find the right target values when two keys contain a slash or a tilde.
+
 ## Video walkthrough
 
 [Watch the 55-second caption-led walkthrough](https://www.youtube.com/shorts/QdhIFlu61LE) of the four fictional rows below. It visualizes the recorded LocaleReceipt 0.1.0 standalone helper output (verification dated 2026-11-02 UTC), not a buyer session or a new run. Created by Israel Diego with AI assistance.

@@ -1,0 +1,5 @@
+{
+  "checkout": {"button": "Payer maintenant"},
+  "checkout.button": "Payer par carte",
+  "labels": {"a/b": "Reçu", "a~b": ""}
+}
