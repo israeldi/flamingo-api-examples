@@ -38,6 +38,18 @@ jq '.pairs[] as $pair
 
 The sample returns one difference for ISBN `9780000000019`. The ONIX path points to the second record’s title, **The Quiet Lantern**. The EPUB path points to `EPUB/content.opf`, which contains **The Orchard Handbook — Earlier Draft**. The command reads the saved receipt offline. Open the full JSON to see the result of every check.
 
+## Check the files before a distributor handoff
+
+An EPUB can be regenerated under the same filename after a comparison. Verify the files you are about to send against the hashes in your saved receipt. Download [verify-inputs.py](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/main/editionreceipt/verify-inputs.py) and run it with Python 3.10 or later. Try it first from the folder with the fictional sample and the script.
+
+```sh
+python3 verify-inputs.py report.json 9780000000019 feed.xml delivery-difference.epub
+```
+
+The included ONIX and EPUB both print `MATCH`. For your handoff, pass your own receipt, the ebook ISBN from that receipt, and the actual ONIX and EPUB files you intend to send. `DIFFERENT BYTES` means the file changed or you selected a different copy. Run a fresh comparison on the intended files before sending, then review the metadata findings in its report. The checker runs offline and reads the files without modifying them.
+
+Use the exit code in your release script. Code `0` means both files match, `1` means at least one file differs, and `2` means the checker could not verify the pair.
+
 ## First request and agent workflow
 
 After purchasing the skill, use an Agensi-connected, file-capable agent that is permitted to read the supplied files, create reports and run Python 3.10 or later. The checker uses Python’s standard library, needs no pip packages, and makes no network calls. Your agent/provider’s data handling and execution charges still apply.
