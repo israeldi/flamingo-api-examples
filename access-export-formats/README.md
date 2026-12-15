@@ -62,4 +62,10 @@ Retired Parts -> tables/1.csv: 0 rows
 JSON first two notes: [None, '']
 ```
 
+## Export an Access snapshot
+
+When you are ready to extract supported local tables from an authorized MDB or ACCDB, [open Access File Extractor on RapidAPI](https://rapidapi.com/IsraelDiego/api/access-file-extractor) and review the current plan before making a request. Start with a healthy snapshot within the 40 MiB input limit. Use the manifest to check table names, column order, and row counts before importing the result. The fictional files above can be inspected without an account or an API call.
+
 Use the [Access File Extractor operation guide](https://israeldi.github.io/flamingo-api-operations/#access-export) to choose an export format for your own supported MDB or ACCDB. The [CSV and JSON guide](https://flamingo-api-guides.flatemu1.chatgpt.site/access-to-csv-json/) covers compatibility and making a first request. Follow the [offline Access-to-SQLite walkthrough](https://israeldi.github.io/access-to-sqlite/) if your next step is loading typed rows into SQLite.
+
+[Follow revisions to the Access export examples (Atom)](https://github.com/israeldi/flamingo-api-examples/commits/main/access-export-formats.atom) in your feed reader.
