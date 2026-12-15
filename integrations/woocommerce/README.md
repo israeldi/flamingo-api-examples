@@ -2,6 +2,10 @@
 
 Preview supported ONIX book-feed updates before applying them to a WooCommerce catalogue. The connector is free and licensed under GPLv2 or later. Processing requires a separate subscribed RapidAPI application key; review the current plans before an initial compatibility check.
 
+Start with the [free one-book stock preview challenge](https://israeldi.github.io/shelfrelay-stock-preview-challenge/). Choose who owns stock status and see how each setting affects a fictional WooCommerce product. The exercise runs entirely in your browser.
+
+Follow [ShelfRelay connector updates](https://github.com/israeldi/flamingo-api-examples/commits/main/integrations/woocommerce.atom) in an Atom reader for changes to this connector and staging guide.
+
 **[Download the installable review candidate — 0.1.5](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/38e644f1a467f183fd1b4d2990b2b3e854ff39ff/integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.5.zip)**
 
 **Submitted review candidate — start on staging.** WordPress.org accepted version 0.1.5 as an update to the existing submission on December 14, 2026, and the reviewer was notified. **Manual approval and directory publication remain pending.** [PR #4](https://github.com/israeldi/flamingo-api-examples/pull/4) records the correction. The ZIP, source, plugin readme and qualification links below point to the same frozen candidate commit. The [previous 0.1.3 ZIP](https://raw.githubusercontent.com/israeldi/flamingo-api-examples/38e644f1a467f183fd1b4d2990b2b3e854ff39ff/integrations/woocommerce/downloads/shelfrelay-for-woocommerce-0.1.3.zip) is retained unchanged.
