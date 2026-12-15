@@ -2,6 +2,8 @@
 
 Check authorized PDF bytes against an explicit PDF/A profile, or compare rule-level findings before and after a change. Receive a new receipt and original veraPDF XML reports. Python 3.10+ and a working HTTPS trust store are required; no local Java or additional Flamingo MCP server is needed.
 
+**[Try the same-page PDF/A exercise](https://israeldi.github.io/archiveproof/same-page/).** Compare the two identical page renders, reveal the recorded PDF/A-2b results, and open the original validation reports.
+
 **API published:** [ArchiveProof on RapidAPI](https://rapidapi.com/IsraelDiego/api/archiveproof). The publication setting was verified after reload. The authenticated Synology origin passes strict TLS and denial checks. The published standalone client completed five HTTP 200 requests through the real RapidAPI gateway on the saved Basic five-request plan; the sixth request received an explicit platform monthly HTTP 429. The [public pricing page](https://rapidapi.com/IsraelDiego/api/archiveproof/pricing) was visible in a signed-out browser on December 6, 2026; paid checkout was not exercised. The complete original-fixture evidence is linked below.
 
 **52-second walkthrough:** [Watch the silent recorded example](https://www.youtube.com/shorts/8BYAbATHOCc) for the original fictional PDF/A-2b samples. The video explains the saved before/after results and metadata failure using the [original receipt and XML evidence](#complete-recorded-gateway-demonstration); it shows no new API execution.
