@@ -20,6 +20,8 @@ Follow the [PowerPoint chart evidence walkthrough](https://israeldi.github.io/ch
 
 [Follow revisions to the ChartReceipt examples (Atom)](https://github.com/israeldi/flamingo-api-examples/commits/main/chartreceipt.atom) in your feed reader.
 
+Follow [new spreadsheet and Office file checks](https://israeldi.github.io/portfolio-release-feed/office/) for worked Excel, PowerPoint, Access, and invoice examples.
+
 ## First check
 
 1. Use your Agensi buyer account and an Agensi-connected agent that can access your purchased skill. The agent needs permitted terminal execution of **Python 3.10+**, permission to read the chosen PPTX, and permission to create report files.

@@ -69,3 +69,5 @@ When you are ready to extract supported local tables from an authorized MDB or A
 Use the [Access File Extractor operation guide](https://israeldi.github.io/flamingo-api-operations/#access-export) to choose an export format for your own supported MDB or ACCDB. The [CSV and JSON guide](https://flamingo-api-guides.flatemu1.chatgpt.site/access-to-csv-json/) covers compatibility and making a first request. Follow the [offline Access-to-SQLite walkthrough](https://israeldi.github.io/access-to-sqlite/) if your next step is loading typed rows into SQLite.
 
 [Follow revisions to the Access export examples (Atom)](https://github.com/israeldi/flamingo-api-examples/commits/main/access-export-formats.atom) in your feed reader.
+
+Follow [new spreadsheet and Office file checks](https://israeldi.github.io/portfolio-release-feed/office/) for worked Excel, PowerPoint, Access, and invoice examples.

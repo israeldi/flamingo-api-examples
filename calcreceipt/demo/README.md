@@ -12,6 +12,8 @@ The explorer presents the same November 1, 2026 record and offers byte-identical
 
 Next, [classify two fictional cells that both show `#REF!` in the browser](https://israeldi.github.io/calcreceipt/identify-the-formula-error/). Check which saved cell is text and which is a formula error.
 
+Follow [new spreadsheet and Office file checks](https://israeldi.github.io/portfolio-release-feed/office/) for worked Excel, PowerPoint, Access, and invoice examples.
+
 ## Process your own workbook
 
 The recorded example below is free to inspect. When you need to refresh supported formula caches in your own XLSX files, CalcReceipt is available through RapidAPI:
