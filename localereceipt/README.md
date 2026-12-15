@@ -4,11 +4,11 @@ LocaleReceipt turns a source-language JSON update into a translation handoff. Co
 
 This directory contains original fictional inputs and actual generated reports. The paid Agensi skill supplies its instructions and helper through Agensi; reusable skill source is not included here.
 
-[Get LocaleReceipt on Agensi](https://www.agensi.io/skills/localereceipt-translation-update-handoff) to prepare a handoff for your own source and translation files. Check the listing for current price and supported inputs.
-
 Follow the [LocaleReceipt JSON review guide](https://israeldi.github.io/localereceipt/) to see how four keys can produce findings for changed, missing, and retired translation entries.
 
 For the fictional greeting in these files, run a free, separate [named-placeholder check](https://gist.github.com/israeldi/c1c655ffe4efd068a6e169f347ab5f21) to see what happens when a translation drops, renames, or repeats `{name}`. The example checks simple named placeholders and complements LocaleReceipt’s source and translation review.
+
+[Subscribe to LocaleReceipt example updates (Atom)](https://github.com/israeldi/flamingo-api-examples/commits/main/localereceipt.atom) in a feed reader.
 
 ## Check the target file before a fallback obscures a missing key
 
@@ -23,6 +23,8 @@ The two lines should read `true` then `false`. The [recorded LocaleReceipt](rece
 ## Find the exact key when two JSON paths look alike
 
 [Try the exact JSON paths example](examples/exact-json-paths/README.md). Use its fictional inputs and offline receipt to see which checkout label changed, and find the right target values when two keys contain a slash or a tilde.
+
+[Get LocaleReceipt on Agensi](https://www.agensi.io/skills/localereceipt-translation-update-handoff) to prepare a handoff for your own source and translation files. Check the listing for current price and supported inputs.
 
 ## Video walkthrough
 
