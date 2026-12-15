@@ -8,8 +8,8 @@ Start with the job you want to automate. The examples in this repository use fic
 | Check that a particular ebook delivery matches its ONIX record | [EditionReceipt](https://www.agensi.io/skills/editionreceipt-compare-onix-with-the-delivery-epub) | [Compare a fictional ONIX feed and delivery EPUB](editionreceipt/) |
 | Hand off translation updates after a JSON source file changes | [LocaleReceipt](https://www.agensi.io/skills/localereceipt-translation-update-handoff) | [See source changes, missing keys and current translations](localereceipt/) |
 | Give support readers an interactive guide that follows your approved procedure | [GuideBranch](https://www.agensi.io/skills/guidebranch-support-sops-to-interactive-guides) | [Try the free interactive example](https://guidebranch-demo.idiego612.chatgpt.site) · [Compare a fictional support SOP with its interactive guide](guidebranch/) |
-| Prepare a review packet for a customer quote with source references | [QuoteRound](https://www.agensi.io/skills/quoteround-source-backed-customer-quote-reviews) | See the listing for supported inputs. |
-| Prepare instructions for kit assembly and packing | [KitGather](https://www.agensi.io/skills/kitgather-kit-assembly-packing-handoff) | See the listing for supported inputs. |
+| Prepare a review packet for a customer quote with source references | [QuoteRound](https://www.agensi.io/skills/quoteround-source-backed-customer-quote-reviews) | [Review a fictional interview](https://israeldi.github.io/quoteround/#review-a-fictional-interview). See the listing for supported inputs. |
+| Prepare instructions for kit assembly and packing | [KitGather](https://www.agensi.io/skills/kitgather-kit-assembly-packing-handoff) | [Work a fictional packing batch](https://israeldi.github.io/kitgather/#work-an-original-fictional-batch). See the listing for supported inputs. |
 | Prepare a native PowerShell counterpart to a Bash installer | [InstallTwin](https://www.agensi.io/skills/installtwin-bash-installers-to-native-powershell) | See the listing for supported inputs. |
 
 ## Prepare a Windows release and its support guide
