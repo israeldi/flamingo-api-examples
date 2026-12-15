@@ -66,6 +66,8 @@ The bounded comparison covers classic native PowerPoint charts with supported si
 
 Formula-cache freshness requires review: ChartReceipt does not calculate formulas. Text labels or titles referring to numeric worksheet cells require review because their formatting is not evaluated. Modern chartEx, multi-level/pivot/extended structures, unsupported named, union, two-dimensional or external ranges, and missing or ambiguous data can leave unresolved coverage.
 
+If chart evidence leads back to a formula-backed cell in the embedded workbook, [try the saved-cell-type exercise](https://github.com/israeldi/israeldi/blob/main/calcreceipt-cache-types/README.md) to see how identical-looking values can carry different types. It uses a separate fictional workbook and a local read-only Python check.
+
 A chart and its embedded worksheet can agree while both still carry an old formula result. The [PowerPoint chart and Excel formula check guide](https://israeldi.github.io/powerpoint-excel-chart-checks/#check-the-formula-and-chart-values-separately) uses fictional values to show what each check can establish.
 
 Selected limits are 24 MiB per PPTX, 500 slides, 100 unique referenced classic chart parts and 50,000 planned comparison points per deck. Additional ZIP, XML, worksheet and reference limits apply; consult the scope reference delivered with the skill. Limit failures never become `MATCH`.

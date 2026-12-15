@@ -26,6 +26,8 @@ A values-only reader can encounter an old or missing stored result even when for
 
 **Reproduce the readback in Python:** [Download the tested openpyxl 3.1.5 example (ZIP)](openpyxl-readback.zip). The December 8, 2026 read-only test opens the two original fictional workbooks with both formula and stored-value modes, checks all ten preserved formulas and the XML cache elements, and verifies the original SHA-256 hashes. It reads `999` before and `12` after in Results!A1. Results!A5 returns Python `None` both before and after, but its cell type and XML distinguish a missing cache from an explicit empty string. Results!A6 is a typed calculation error, whereas Results!A9 is ordinary error-looking text. Review the included script and run it in an isolated environment with openpyxl 3.1.5. The ZIP includes the exact fixtures and actual JSON readback. No workbook upload, new API call or calculation is performed by this test; it is not a customer result or Excel-parity test.
 
+To practice identifying an error without reusing the full demo workbook, [compare two cells that both read as `#REF!`](https://github.com/israeldi/israeldi/blob/main/calcreceipt-cache-types/README.md). The free example includes a fictional XLSX and a local Python check that reads saved values and cell types without recalculating or uploading the workbook.
+
 ## Inspect the existing files without a key
 
 - [Original fictional source workbook](../sample.xlsx): 1,822 bytes, with two stale caches and eight missing caches.
