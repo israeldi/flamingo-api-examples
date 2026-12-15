@@ -6,6 +6,8 @@ EditionReceipt compares supported metadata in a selected ONIX ebook product with
 
 ## See the result
 
+**[Download the free fictional example ZIP](editionreceipt-fictional-example.zip)** with both sample inputs, both recorded reports, provenance and this guide. Extract it and open `report.html` in your browser to see how the ISBN matched while the main title differed. You can inspect the recorded example offline.
+
 **[Explore the free browser walkthrough](https://editionreceipt-demo.idiego612.chatgpt.site/)** to inspect the same recorded fictional comparison, select individual fields and download the unchanged evidence. This walkthrough displays the recorded result; it does not upload or check your files.
 
 Follow the [ONIX and EPUB comparison guide](https://israeldi.github.io/editionreceipt/) to identify the ebook ISBN and trace the title difference between the feed and delivery file.
