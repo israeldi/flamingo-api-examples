@@ -11,6 +11,8 @@ Read the [Flamingo API guides](https://flamingo-api-guides.flatemu1.chatgpt.site
 - **Review four sample API responses.** [Replay Access File Extractor, CreativePack, CalcReceipt, and ArchiveProof in Postman Runtime](postman/verify-receipts/) using local fixtures. Check the modeled Access manifest and verify the decoded ZIP, XLSX, and XML files with SHA-256. The replay needs no RapidAPI key.
 - **See the WooCommerce workflows.** Compare the [original and stamped sewing-pattern PDF](https://israeldi.github.io/patterncopy/) to see how its size layers behave. Watch the [one-book ONIX preview](https://israeldi.github.io/products/shelfrelay-onix-demo/) to see the ISBN, price, and availability a merchant reviews before applying updates.
 
+[Follow API quickstart and WooCommerce connector releases in your feed reader](https://github.com/israeldi/flamingo-api-examples/releases.atom) or [browse the release archive](https://github.com/israeldi/flamingo-api-examples/releases).
+
 | Task | API | Example or integration |
 | --- | --- | --- |
 | Export MDB/ACCDB local tables to a CSV ZIP or typed JSON | [Access File Extractor](https://rapidapi.com/IsraelDiego/api/access-file-extractor) | [Python example](access_extract.py) · [Full guide](https://flamingo-api-guides.flatemu1.chatgpt.site/access-to-csv-json/) · [Compare a CSV ZIP and typed JSON offline](access-export-formats/) · [OpenAPI](access-export-formats/openapi.yaml) · [Compare plans](https://rapidapi.com/IsraelDiego/api/access-file-extractor/pricing) · [Watch the export comparison](https://israeldi.github.io/products/access-file-extractor-demo/) |
