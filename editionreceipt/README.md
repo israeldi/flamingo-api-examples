@@ -23,6 +23,21 @@ Follow the [ONIX and EPUB comparison guide](https://israeldi.github.io/editionre
 
 To view the report, download `report.html` and open the downloaded file in your local browser. GitHub’s file view shows the HTML source; it does not host this file as a webpage. Use its raw/download control to save the file. The supplied HTML is self-contained and needs no report server.
 
+## Read the saved differences as JSON
+
+Open the [recorded report in your browser](https://editionreceipt-demo.idiego612.chatgpt.site/evidence/report), or download the [sample `report.json`](report.json) and run this with `jq` from the folder where you saved it.
+
+```sh
+jq '.pairs[] as $pair
+  | $pair.checks[]
+  | select(.status == "DIFFERENCE")
+  | {isbn: $pair.requested_isbn, field,
+     onix: [.onix[] | {value, path}],
+     epub: [.epub[] | {value, path}]}' report.json
+```
+
+The sample returns one difference for ISBN `9780000000019`. The ONIX path points to the second record’s title, **The Quiet Lantern**. The EPUB path points to `EPUB/content.opf`, which contains **The Orchard Handbook — Earlier Draft**. The command reads the saved receipt offline. Open the full JSON to see the result of every check.
+
 ## First request and agent workflow
 
 After purchasing the skill, use an Agensi-connected, file-capable agent that is permitted to read the supplied files, create reports and run Python 3.10 or later. The checker uses Python’s standard library, needs no pip packages, and makes no network calls. Your agent/provider’s data handling and execution charges still apply.
