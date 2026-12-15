@@ -2,11 +2,15 @@
 
 This free worked example shows the output of **GuideBranch — Support SOPs to Interactive Guides**. TableNest and its support procedure are fictional. No customer files or paid builder source are included. This sample was built with GuideBranch 0.1.2.
 
-[Get GuideBranch on Agensi](https://www.agensi.io/skills/guidebranch-support-sops-to-interactive-guides) to build a guide from your own approved support procedure. Check the listing for current price, inputs and requirements.
-
 [Try the free interactive example in your browser](https://guidebranch-demo.idiego612.chatgpt.site). Choose a path, change an earlier answer, and save your current path as Markdown or JSON. No signup or local server is required; JavaScript must be enabled.
 
 Read the [GuideBranch walkthrough](https://israeldi.github.io/guidebranch/) for the nine answer paths in the TableNest example, including when to ask the support owner.
+
+[Replay a corrected answer](https://israeldi.github.io/guidebranch/replay-a-corrected-answer/) and compare the original, corrected, and escalation JSON summaries.
+
+[Subscribe to GuideBranch example updates (Atom)](https://github.com/israeldi/flamingo-api-examples/commits/main/guidebranch.atom) to follow changes to this example and its supporting files.
+
+[Get GuideBranch on Agensi](https://www.agensi.io/skills/guidebranch-support-sops-to-interactive-guides) to build a guide from your own approved support procedure. Check the listing for current price, inputs and requirements.
 
 ![GuideBranch example on a desktop browser](desktop.jpg)
 
