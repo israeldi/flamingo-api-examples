@@ -2,6 +2,12 @@
 
 A PowerPoint deck can contain two stored versions of a number: the chart cache and the XLSX workbook embedded behind it. ChartReceipt compares supported references and returns exact evidence while preserving the original deck.
 
+## Try the free browser check
+
+[Open the ChartReceipt structure preview](https://chartreceipt-demo.idiego612.chatgpt.site/#deck-structure). Select **Try a native chart** or **Try a picture of a chart** to see what the browser finds in two similar-looking fictional slides. Both samples open without selecting a file. [See the two decks and what to look for](https://israeldi.github.io/chartreceipt-two-slides-one-workbook/).
+
+The free structure check identifies referenced native chart parts and embedded-workbook relationship candidates. It does not compare values or guarantee that the paid check will complete. Selected files stay in your browser for this check. The recorded 20-versus-999 finding, coverage and original downloads remain separate.
+
 [Get ChartReceipt on Agensi — $9 one-time](https://www.agensi.io/skills/chartreceipt-powerpoint-chart-data-checker). Check the listing for current price, purchase terms and supported scope.
 
 ## 40-second recorded example
@@ -9,8 +15,6 @@ A PowerPoint deck can contain two stored versions of a number: the chart cache a
 [View or download the caption-led demonstration (MP4)](media/chartreceipt-recorded-evidence-40s.mp4) · [English subtitles (SRT)](media/chartreceipt-recorded-evidence.en.srt)
 
 This original video visualizes the recorded fictional 20-versus-999 finding below. It has no audio and does not show a new checker run or a PowerPoint rendering test. AI assisted the demonstration. The source files and full receipt remain linked below.
-
-[Check your deck's structure in your browser](https://chartreceipt-demo.idiego612.chatgpt.site/#deck-structure) before purchase, or explore the existing fictional receipt. The free structure check identifies referenced native chart parts and embedded-workbook relationship candidates. It does not compare values or guarantee that the paid check will complete. Selected files stay in your browser for this check. The recorded 20-versus-999 finding, coverage and original downloads remain separate.
 
 Follow the [PowerPoint chart evidence walkthrough](https://israeldi.github.io/chartreceipt/) to trace the differing values from the chart cache and the embedded workbook.
 
