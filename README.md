@@ -52,7 +52,7 @@ The [LocaleReceipt walkthrough](https://israeldi.github.io/localereceipt/) shows
 
 ## Check a troubleshooting guide
 
-The [GuideBranch walkthrough](https://israeldi.github.io/guidebranch/) checks all nine answer paths in the published fictional TableNest support guide.
+The [GuideBranch walkthrough](https://israeldi.github.io/guidebranch/) checks all nine answer paths in the published fictional TableNest support guide. [Replay a corrected answer](https://israeldi.github.io/guidebranch/replay-a-corrected-answer/) to compare the original, corrected, and uncertain JSON results.
 
 ## Inspect the PDF/A and XLSX results before trying an API
 
