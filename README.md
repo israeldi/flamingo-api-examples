@@ -6,6 +6,11 @@ Use the [Agensi workflow guide](PAID-WORKFLOWS.md) to choose a skill and see wor
 
 Read the [Flamingo API guides](https://flamingo-api-guides.flatemu1.chatgpt.site/) for the full workflow and compatibility notes. The [Flamingo API catalog](https://israeldi.github.io/apis.json) indexes the six listings, customer gateways, available OpenAPI contracts, and Postman quickstarts. The [repository copy](apis.json) supports catalog readers that start here.
 
+## Check a worked example before setup
+
+- **Review four sample API responses.** [Replay Access File Extractor, CreativePack, CalcReceipt, and ArchiveProof in Postman Runtime](postman/verify-receipts/) using local fixtures. Check the modeled Access manifest and verify the decoded ZIP, XLSX, and XML files with SHA-256. The replay needs no RapidAPI key.
+- **See the WooCommerce workflows.** Compare the [original and stamped sewing-pattern PDF](https://israeldi.github.io/patterncopy/) to see how its size layers behave. Watch the [one-book ONIX preview](https://israeldi.github.io/products/shelfrelay-onix-demo/) to see the ISBN, price, and availability a merchant reviews before applying updates.
+
 | Task | API | Example or integration |
 | --- | --- | --- |
 | Export MDB/ACCDB local tables to a CSV ZIP or typed JSON | [Access File Extractor](https://rapidapi.com/IsraelDiego/api/access-file-extractor) | [Python example](access_extract.py) · [Full guide](https://flamingo-api-guides.flatemu1.chatgpt.site/access-to-csv-json/) · [Compare a CSV ZIP and typed JSON offline](access-export-formats/) · [OpenAPI](access-export-formats/openapi.yaml) · [Compare plans](https://rapidapi.com/IsraelDiego/api/access-file-extractor/pricing) · [Watch the export comparison](https://israeldi.github.io/products/access-file-extractor-demo/) |
@@ -61,8 +66,6 @@ You can download those examples without an API key. Choose an API plan and use y
 [Download the six OpenAPI specs and Postman collections](https://github.com/israeldi/flamingo-api-examples/releases/tag/quickstarts-2026-12-12) as a single ZIP with the published SHA-256 checksum.
 
 Use the [file upload troubleshooting guide](https://israeldi.github.io/flamingo-postman-request-bodies/) to check the request body, Content-Type, and bytes for all six APIs. Its local example needs no API key.
-
-[Replay Access File Extractor, CreativePack, CalcReceipt, and ArchiveProof locally in Postman Runtime](postman/verify-receipts/). Check the modeled Access manifest and verify the decoded ZIP, XLSX, and XML files with SHA-256.
 
 Choose one of the six imported collections in the [public Postman workspace](https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/overview), including [CalcReceipt](https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/collection/59374683-6bc11098-b4ba-4715-9ce8-ebbb89c86754?sideView=agentMode) and [ArchiveProof](https://www.postman.com/idiego612-5459945/flamingo-apis-quickstarts/collection/74c66hf/archiveproof-fictional-pdf-a-comparison?sideView=agentMode), or download a [collection JSON file](postman/) and import it into your own workspace. Keep your subscribed app key as a local value, leave shared values blank, and send one chosen request. Access, PatternCopy and CalcReceipt need local selection of the linked synthetic file; CreativePack, ShelfRelay and ArchiveProof embed their demonstration input.
 
