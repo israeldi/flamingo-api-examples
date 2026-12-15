@@ -14,6 +14,8 @@ This original video visualizes the recorded fictional 20-versus-999 finding belo
 
 Follow the [PowerPoint chart evidence walkthrough](https://israeldi.github.io/chartreceipt/) to trace the differing values from the chart cache and the embedded workbook.
 
+[Follow revisions to the ChartReceipt examples (Atom)](https://github.com/israeldi/flamingo-api-examples/commits/main/chartreceipt.atom) in your feed reader.
+
 ## First check
 
 1. Use your Agensi buyer account and an Agensi-connected agent that can access your purchased skill. The agent needs permitted terminal execution of **Python 3.10+**, permission to read the chosen PPTX, and permission to create report files.
